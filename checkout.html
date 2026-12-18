@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Review your Sacchi Flyier order and delivery details.">
+  <title>Checkout | Sacchi Flyier</title>
+  <link rel="stylesheet" href="/checkout.css">
+  <script src="/cart.js" defer></script>
+  <script src="/checkout.js" defer></script>
+</head>
+<body id="top">
+  <header class="checkout-header">
+    <a href="/" class="checkout-logo">SACCHI FLYIER</a>
+    <div class="checkout-header-right">
+      <a href="index.html" id="returnToProduct">← Return to Store</a>
+    </div>
+  </header>
+
+  <main class="checkout-container">
+    <section class="checkout-main">
+      <div class="checkout-intro">
+        <span class="checkout-eyebrow">ALMOST YOURS</span>
+        <h1>Checkout</h1>
+        <p>Review your order and enter your delivery information.</p>
+      </div>
+
+      <div id="checkout-message" class="checkout-message" aria-live="polite" role="status"></div>
+
+      <form id="checkout-form" class="checkout-form">
+        <section class="checkout-section">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <div>
+              <h2>Contact Information</h2>
+              <p>Where should we contact you?</p>
+            </div>
+          </div>
+          <div class="checkout-field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="checkout-field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Your phone number" autocomplete="tel" required>
+          </div>
+        </section>
+
+        <section class="checkout-section">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <div>
+              <h2>Delivery Address</h2>
+              <p>India is not currently an available destination.</p>
+            </div>
+          </div>
+          <div class="checkout-field">
+            <label for="country">Country / Region</label>
+            <select id="country" name="country" autocomplete="country" required>
+              <option value="">Loading countries…</option>
+            </select>
+            <p class="checkout-field-note" id="checkout-currency-note" aria-live="polite">Your displayed prices will use the selected country's currency when a reference exchange rate is available.</p>
+          </div>
+          <div class="checkout-field">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Full name" autocomplete="name" required>
+          </div>
+          <div class="checkout-field">
+            <label for="address">Street Address</label>
+            <input type="text" id="address" name="address" placeholder="House number and street" autocomplete="address-line1" required>
+          </div>
+          <div class="checkout-field">
+            <label for="apartment">Apartment, Suite, etc. <span class="optional-label">Optional</span></label>
+            <input type="text" id="apartment" name="apartment" placeholder="Apartment, suite, unit" autocomplete="address-line2">
+          </div>
+          <div class="checkout-row">
+            <div class="checkout-field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" placeholder="City" autocomplete="address-level2" required>
+            </div>
+            <div class="checkout-field">
+              <label for="state">State / Province / Region</label>
+              <input type="text" id="state" name="state" placeholder="State or province" autocomplete="address-level1" required>
+            </div>
+          </div>
+          <div class="checkout-field">
+            <label for="postal">Postal / ZIP Code</label>
+            <input type="text" id="postal" name="postal" placeholder="Postal code" autocomplete="postal-code" required>
+          </div>
+        </section>
+
+        <div class="checkout-notice" role="note">
+          <strong>Test checkout only.</strong> Payment processing and live order submission are not connected. Submitting this form will not place an order or collect payment.
+        </div>
+
+        <button type="submit" id="place-order-button" class="checkout-button" disabled>
+          <span>CONTINUE TO ORDER REVIEW</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </section>
+
+    <aside class="checkout-summary" aria-labelledby="order-summary-title">
+      <div class="summary-header">
+        <div>
+          <span class="checkout-eyebrow">ORDER DETAILS</span>
+          <h2 id="order-summary-title">Your Order</h2>
+        </div>
+        <span class="summary-badge"><span id="checkout-quantity">0</span> ITEMS</span>
+      </div>
+
+      <div id="checkout-items" class="checkout-items" aria-live="polite"></div>
+      <div class="summary-divider"></div>
+
+      <div class="checkout-summary-line">
+        <span>Total Items</span>
+        <strong id="checkout-quantity-summary">0</strong>
+      </div>
+      <div class="checkout-summary-line">
+        <span>Product Subtotal</span>
+        <strong id="checkout-subtotal">—</strong>
+      </div>
+      <div class="checkout-summary-line">
+        <span>Shipping</span>
+        <strong id="checkout-shipping">Included where shown on product page</strong>
+      </div>
+      <div class="checkout-summary-total">
+        <span>Estimated Total</span>
+        <strong id="checkout-total">—</strong>
+      </div>
+      <p class="checkout-shipping-note">Product prices should include the selected destination's CJ shipping cost. Destinations without a valid shipping rate must be marked unavailable on the product page. Exchange rates are reference rates and may differ from the final payment provider's rate.</p>
+
+      <div class="checkout-notice" role="note" aria-label="Customs duties and taxes">
+        <strong>Customs Duties &amp; Taxes</strong>
+        <p>Orders may be subject to import duties, taxes, or customs charges depending on the destination country's regulations. These charges are not included in the product or shipping price and, if applied by customs, must be paid by the customer.</p>
+        <p>Sacchi Flyier is not responsible for additional customs charges imposed by the destination country's authorities.</p>
+      </div>
+
+      <p class="checkout-rate-note" id="checkout-rate-date" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <footer class="checkout-footer">
+    <p>© <span data-current-year></span> SACCHI FLYIER</p>
+    <p>FLY BEYOND LIMIT</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll("[data-current-year]").forEach(element => {
+      element.textContent = new Date().getFullYear();
+    });
+    const returnPage = localStorage.getItem("sacchiFlyierReturnPage");
+    const returnLink = document.getElementById("returnToProduct");
+    if (returnLink && returnPage && !returnPage.includes("checkout")) {
+      returnLink.href = returnPage;
+      returnLink.textContent = "← Return to Product";
+    }
+  </script>
+</body>
+</html>
