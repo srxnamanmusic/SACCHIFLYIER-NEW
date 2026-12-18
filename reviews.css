@@ -1,0 +1,322 @@
+
+/* =========================================
+   SACCHI FLYIER — CUSTOMER REVIEWS
+   Luxury Black & White Design
+========================================= */
+
+.sf-reviews {
+  background: #050505;
+  color: #f5f5f2;
+  padding: 100px 5.5%;
+  border-top: 1px solid rgba(255,255,255,.15);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.sf-reviews-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Section heading */
+
+.sf-reviews .section-label {
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.sf-reviews h2 {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #fff;
+}
+
+.sf-reviews-intro {
+  max-width: 620px;
+  margin-top: 17px;
+  color: #999;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Rating summary */
+
+.sf-review-summary {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 42px;
+  padding: 27px 30px;
+  border: 1px solid #292929;
+  background: #0c0c0c;
+}
+
+.sf-review-score {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 55px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+
+.sf-review-stars {
+  color: #e8c66b;
+  font-size: 23px;
+  letter-spacing: 4px;
+}
+
+.sf-review-count {
+  color: #888;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+/* Empty reviews message */
+
+.sf-review-empty {
+  margin-top: 20px;
+  padding: 28px;
+  background: #0b0b0b;
+  border: 1px dashed #383838;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.sf-review-empty strong {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+/* Review form container */
+
+.sf-review-form-wrap {
+  margin-top: 55px;
+  padding: 38px;
+  background: #0d0d0d;
+  border: 1px solid #292929;
+}
+
+.sf-review-form-wrap h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.sf-review-form-wrap > p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 9px;
+  margin-bottom: 30px;
+}
+
+/* Form layout */
+
+.sf-review-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 23px 20px;
+}
+
+.sf-review-form .sf-full {
+  grid-column: 1 / -1;
+}
+
+.sf-review-form label {
+  display: block;
+  color: #ddd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* Input fields */
+
+.sf-review-form input:not([type="hidden"]),
+.sf-review-form textarea {
+  width: 100%;
+  background: #050505;
+  border: 1px solid #383838;
+  border-radius: 0;
+  color: #fff;
+  padding: 15px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s, background .2s;
+}
+
+.sf-review-form input:not([type="hidden"]) {
+  height: 52px;
+}
+
+.sf-review-form textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.sf-review-form input:focus,
+.sf-review-form textarea:focus {
+  border-color: #fff;
+  background: #101010;
+}
+
+.sf-review-form input::placeholder,
+.sf-review-form textarea::placeholder {
+  color: #666;
+}
+
+/* Star rating selector */
+
+.sf-star-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sf-star {
+  border: 0;
+  background: transparent;
+  color: #555;
+  font-size: 34px;
+  cursor: pointer;
+  padding: 2px;
+  transition: color .2s, transform .2s;
+}
+
+.sf-star:hover {
+  color: #e8c66b;
+  transform: scale(1.12);
+}
+
+.sf-star.selected {
+  color: #e8c66b;
+}
+
+.sf-star-label {
+  color: #888;
+  font-size: 11px;
+  margin-left: 12px;
+}
+
+/* Submit button */
+
+.sf-review-form button[type="submit"] {
+  width: 100%;
+  min-height: 55px;
+  background: #fff;
+  color: #050505;
+  border: 1px solid #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.sf-review-form button[type="submit"]:hover {
+  background: #dcdcdc;
+  transform: translateY(-2px);
+}
+
+/* Status message */
+
+.sf-review-note {
+  color: #888;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 13px;
+}
+
+/* Published review cards - for dynamic reviews */
+
+.sf-review-card {
+  padding: 25px;
+  margin-top: 16px;
+  background: #0c0c0c;
+  border: 1px solid #292929;
+}
+
+.sf-review-card h4 {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sf-review-card .sf-review-stars {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.sf-review-card p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+/* Responsive design */
+
+@media (max-width: 700px) {
+  .sf-reviews {
+    padding: 70px 18px;
+  }
+
+  .sf-review-form-wrap {
+    padding: 25px 18px;
+  }
+
+  .sf-review-form {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sf-review-form .sf-full {
+    grid-column: auto;
+  }
+
+  .sf-review-summary {
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .sf-review-score {
+    font-size: 45px;
+  }
+
+  .sf-review-stars {
+    font-size: 19px;
+  }
+
+  .sf-review-empty {
+    padding: 23px 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sf-review-form-wrap {
+    padding: 22px 14px;
+  }
+
+  .sf-review-star {
+    font-size: 28px;
+  }
+}
