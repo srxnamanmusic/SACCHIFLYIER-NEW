@@ -271,6 +271,107 @@ a{ text-decoration:none!important }
   .tagline{letter-spacing:3px!important}
 }
 
+
+/* ===== PREVIOUS SACCHI FLYIER STOREFRONT LAYOUT ===== */
+.hero{
+  min-height:clamp(510px,66vh,700px)!important;
+  height:auto!important;
+  padding:55px 4.5vw!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:left!important;
+}
+.hero:before{
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.99) 0%,rgba(0,0,0,.92) 27%,rgba(0,0,0,.56) 48%,rgba(0,0,0,.06) 100%),
+    linear-gradient(0deg,rgba(0,0,0,.38),rgba(0,0,0,.08)),
+    url('streetwear.jpg') center 35%/cover no-repeat!important;
+  filter:grayscale(1) contrast(1.08)!important;
+}
+.hero:after{display:none!important}
+.hero-content{
+  width:min(54%,760px)!important;
+  max-width:760px!important;
+  margin:0!important;
+  text-align:left!important;
+}
+.hero-small-title{font-size:11px!important;letter-spacing:5px!important;margin-bottom:18px!important}
+.hero h1{
+  font-size:clamp(90px,11.5vw,174px)!important;
+  line-height:.78!important;
+  letter-spacing:-.045em!important;
+  max-width:720px!important;
+}
+.tagline{font-size:15px!important;letter-spacing:4px!important;margin:17px 0 18px!important}
+.hero-description{font-size:13px!important;max-width:420px!important}
+.hero-buttons{margin-top:25px!important;justify-content:flex-start!important}
+.hero-buttons .button{min-width:168px!important}
+.sf-benefits{
+  min-height:86px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:center;
+  padding:12px 5vw;
+  background:#080808;
+  border-top:1px solid rgba(255,255,255,.18);
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+.sf-benefit{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  padding:8px 16px;
+  border-right:1px solid rgba(255,255,255,.18);
+}
+.sf-benefit:last-child{border-right:0}
+.sf-benefit-icon{font-size:27px;color:#f2f0ea;line-height:1}
+.sf-benefit strong{
+  display:block;color:#f4f2ed;font-size:11px;font-weight:700;
+  letter-spacing:.8px;margin-bottom:4px
+}
+.sf-benefit small{display:block;color:#aaa;font-size:10px;letter-spacing:.1px}
+#shop.section{padding-top:34px!important}
+#shop .section-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  margin:0 0 24px!important;
+}
+#shop .section-heading .section-label{display:none!important}
+#shop .section-heading h2{font-family:var(--sf-body)!important;font-size:20px!important;font-weight:800!important;letter-spacing:3px!important}
+#shop .section-heading p:not(.section-label){font-size:10px!important}
+#shop .product-grid{gap:15px!important}
+#shop .product-image{aspect-ratio:4/4.6!important}
+@media(max-width:850px){
+  .hero{min-height:560px!important;padding:55px 5vw!important}
+  .hero-content{width:66%!important}
+  .hero h1{font-size:clamp(82px,13vw,135px)!important}
+  .sf-benefits{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 3vw}
+  .sf-benefit:nth-child(2){border-right:0}
+  .sf-benefit:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.15)}
+}
+@media(max-width:620px){
+  .hero{min-height:560px!important;padding:55px 6vw!important}
+  .hero:before{
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.68) 58%,rgba(0,0,0,.25)),
+      linear-gradient(0deg,#070707 0%,transparent 45%),
+      url('streetwear.jpg') 62% center/cover no-repeat!important;
+  }
+  .hero-content{width:100%!important;max-width:500px!important}
+  .hero h1{font-size:clamp(78px,19vw,118px)!important}
+  .hero-small-title{font-size:9px!important;letter-spacing:3px!important}
+  .hero-buttons{flex-direction:row!important}
+  .hero-buttons .button{width:auto!important;min-width:0!important;padding:0 17px!important}
+  .sf-benefits{padding:8px 2vw}
+  .sf-benefit{justify-content:flex-start;padding:10px 8px;gap:9px}
+  .sf-benefit-icon{font-size:21px}
+  .sf-benefit strong{font-size:9px}
+  .sf-benefit small{font-size:8px}
+  #shop .section-heading{display:block!important}
+  #shop .section-heading p:not(.section-label){margin-top:8px!important}
+}
+
 </style>
 </head>
 
@@ -380,10 +481,30 @@ a{ text-decoration:none!important }
 
             </div>
 
+
         </section>
 
+        <!-- ================= STORE BENEFITS ================= -->
+        <section class="sf-benefits" aria-label="Shopping benefits">
+            <div class="sf-benefit">
+                <span class="sf-benefit-icon" aria-hidden="true">♧</span>
+                <div><strong>FREE SHIPPING</strong><small>On all orders above ₹1999</small></div>
+            </div>
+            <div class="sf-benefit">
+                <span class="sf-benefit-icon" aria-hidden="true">↗</span>
+                <div><strong>EASY RETURNS</strong><small>14 days return policy</small></div>
+            </div>
+            <div class="sf-benefit">
+                <span class="sf-benefit-icon" aria-hidden="true">◇</span>
+                <div><strong>SECURE PAYMENT</strong><small>100% secure checkout</small></div>
+            </div>
+            <div class="sf-benefit">
+                <span class="sf-benefit-icon" aria-hidden="true">♧</span>
+                <div><strong>24/7 SUPPORT</strong><small>We're here to help</small></div>
+            </div>
+        </section>
 
-        <!-- ================= SHOP ================= -->
+        <!-- ================= SHOP / NEW ARRIVALS ================= -->
 
         <section id="shop" class="section">
 
