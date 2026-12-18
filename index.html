@@ -372,6 +372,53 @@ a{ text-decoration:none!important }
   #shop .section-heading p:not(.section-label){margin-top:8px!important}
 }
 
+
+/* ===== HERO COMPOSITION: OVERSIZED BRAND + THREE-PERSON PHOTO ===== */
+.hero{
+  min-height:clamp(520px,66vh,690px)!important;
+  padding:55px 4.5vw!important;
+  align-items:center!important;
+}
+.hero:before{
+  background:
+    linear-gradient(90deg,#050505 0%,rgba(5,5,5,.98) 30%,rgba(5,5,5,.76) 48%,rgba(5,5,5,.12) 100%),
+    url('streetwear.jpg') 72% center/auto 100% no-repeat!important;
+  filter:grayscale(1) contrast(1.05)!important;
+}
+.hero-content{
+  width:56%!important;
+  max-width:790px!important;
+  margin:0!important;
+}
+.hero h1{
+  font-size:clamp(105px,13.5vw,198px)!important;
+  line-height:.75!important;
+  letter-spacing:-.055em!important;
+}
+.hero-small-title{margin-bottom:20px!important}
+.tagline{font-size:15px!important;letter-spacing:4px!important;margin-top:22px!important}
+@media(max-width:850px){
+  .hero{min-height:570px!important}
+  .hero-content{width:68%!important}
+  .hero h1{font-size:clamp(90px,15vw,145px)!important}
+  .hero:before{
+    background:
+      linear-gradient(90deg,#050505 0%,rgba(5,5,5,.94) 36%,rgba(5,5,5,.5) 70%,rgba(5,5,5,.2)),
+      url('streetwear.jpg') 72% center/auto 100% no-repeat!important;
+  }
+}
+@media(max-width:620px){
+  .hero{min-height:560px!important;padding:48px 6vw!important}
+  .hero-content{width:100%!important}
+  .hero h1{font-size:clamp(82px,19vw,120px)!important}
+  .hero:before{
+    background:
+      linear-gradient(90deg,rgba(5,5,5,.96),rgba(5,5,5,.68)),
+      url('streetwear.jpg') 68% center/cover no-repeat!important;
+  }
+  .nav-links a{font-size:12px!important}
+}
+
 </style>
 </head>
 
@@ -404,10 +451,7 @@ a{ text-decoration:none!important }
 
                 <a href="#home">Home</a>
                 <a href="#shop">Shop</a>
-                <a href="#categories">Categories</a>
-                <a href="#new-arrivals">New Arrivals</a>
                 <a href="#our-story">Our Story</a>
-                <a href="#about">About</a>
                 <a href="#contact">Contact</a>
 
             </div>
@@ -456,7 +500,7 @@ a{ text-decoration:none!important }
                 </h1>
 
                 <p class="tagline">
-                    Fly Beyond Limits.
+                    FLY-BEYOND LIMITS.
                 </p>
 
                 <p class="hero-description">
