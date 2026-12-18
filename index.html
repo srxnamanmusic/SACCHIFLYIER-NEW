@@ -1943,3 +1943,53 @@ a{ text-decoration:none!important }
   .sf-review-form button[type="submit"]{font-size:25px!important}
   .sf-star-picker .sf-star{font-size:48px!important}
 }
+
+
+/* Extra-large customer review form sizing */
+.sf-review-form-wrap h3{
+  font-size:clamp(52px,6vw,68px)!important;
+  line-height:1.08!important;
+}
+.sf-review-form-wrap>p{
+  font-size:clamp(32px,3vw,38px)!important;
+  line-height:1.45!important;
+}
+.sf-review-form label{
+  font-size:clamp(32px,2.8vw,36px)!important;
+  line-height:1.25!important;
+  margin-bottom:16px!important;
+}
+.sf-review-form input:not([type="hidden"]),
+.sf-review-form textarea{
+  font-size:34px!important;
+  line-height:1.4!important;
+  padding:24px!important;
+  min-height:82px!important;
+}
+.sf-review-form textarea{min-height:240px!important}
+.sf-star-picker .sf-star{
+  font-size:72px!important;
+  padding:6px 10px!important;
+}
+.sf-star-picker .sf-star-label{
+  font-size:32px!important;
+}
+.sf-review-form button[type="submit"]{
+  font-size:clamp(32px,3vw,38px)!important;
+  padding:26px 38px!important;
+  min-height:92px!important;
+}
+.sf-review-form .sf-review-note{
+  font-size:clamp(28px,2.5vw,32px)!important;
+  line-height:1.45!important;
+}
+@media(max-width:600px){
+  .sf-review-form-wrap h3{font-size:48px!important}
+  .sf-review-form-wrap>p,
+  .sf-review-form label,
+  .sf-review-form input:not([type="hidden"]),
+  .sf-review-form textarea,
+  .sf-star-picker .sf-star-label,
+  .sf-review-form button[type="submit"]{font-size:28px!important}
+  .sf-star-picker .sf-star{font-size:60px!important}
+}
