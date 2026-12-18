@@ -419,6 +419,164 @@ a{ text-decoration:none!important }
   .nav-links a{font-size:12px!important}
 }
 
+
+/* ===== EXACT REFERENCE LAYOUT — CENTERED SACCHI FLYIER HERO ===== */
+.site-header{
+ position:relative!important;top:auto!important;
+ background:#050505!important;
+ border-bottom:1px solid rgba(255,255,255,.12)!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+}
+.announcement{
+ height:73px!important;
+ background:#050505!important;color:#f4f4f4!important;
+ border-top:1px solid rgba(255,255,255,.12)!important;
+ border-bottom:1px solid rgba(255,255,255,.12)!important;
+}
+.announcement p{
+ color:#f2f2f2!important;font-size:12px!important;
+ font-weight:800!important;letter-spacing:3px!important;
+}
+.navbar{
+ height:91px!important;min-height:91px!important;
+ max-width:none!important;padding:0 6.1vw!important;
+ display:grid!important;grid-template-columns:1fr auto 1fr!important;
+ align-items:center!important;
+}
+.logo{
+ justify-self:start!important;color:#f5f5f5!important;
+ font-family:var(--sf-body)!important;font-size:26px!important;
+ font-weight:900!important;letter-spacing:2px!important;
+}
+.menu-toggle{display:none!important}
+.nav-links{
+ display:flex!important;align-items:center!important;
+ justify-content:center!important;gap:34px!important;
+ position:static!important;background:transparent!important;
+ padding:0!important;border:0!important;
+}
+.nav-links a{
+ color:#e0e0e0!important;font-size:14px!important;
+ font-weight:700!important;letter-spacing:0!important;
+ text-transform:none!important;white-space:nowrap!important;
+}
+.nav-links a:after{display:none!important}
+.nav-links a:hover{color:#aaa!important}
+.nav-actions{
+ justify-self:end!important;display:flex!important;
+ align-items:center!important;gap:12px!important;
+}
+.nav-actions button{
+ width:49px!important;height:49px!important;
+ border-radius:50%!important;background:#111!important;
+ border:1px solid rgba(255,255,255,.15)!important;
+ color:#eee!important;font-size:17px!important;
+}
+.hero{
+ min-height:calc(100svh - 164px)!important;
+ height:clamp(680px,calc(100svh - 164px),850px)!important;
+ padding:45px 24px 55px!important;
+ display:flex!important;align-items:center!important;
+ justify-content:center!important;text-align:center!important;
+ position:relative!important;isolation:isolate!important;
+ overflow:hidden!important;background:#080808!important;
+}
+.hero:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;
+ background:
+  radial-gradient(ellipse at 50% 44%,rgba(255,255,255,.055) 0%,rgba(255,255,255,.018) 35%,transparent 67%),
+  linear-gradient(180deg,#090909 0%,#080808 75%,#050505 100%)!important;
+ filter:none!important;transform:none!important;
+}
+.hero:after{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ width:min(690px,76vw)!important;height:min(690px,76vw)!important;
+ left:50%!important;top:48%!important;transform:translate(-50%,-50%)!important;
+ border:1px solid rgba(255,255,255,.045)!important;border-radius:50%!important;
+ opacity:1!important;background:none!important;pointer-events:none!important;
+}
+.hero-content{
+ width:100%!important;max-width:1050px!important;
+ margin:0 auto!important;padding:0!important;
+ text-align:center!important;z-index:2!important;
+}
+.hero-small-title{
+ color:#c9c9c9!important;font-size:13px!important;
+ font-weight:800!important;letter-spacing:6px!important;
+ margin:0 0 36px!important;
+}
+.hero h1{
+ margin:0 auto!important;
+ font-family:Arial,Helvetica,sans-serif!important;
+ font-size:clamp(125px,15.7vw,205px)!important;
+ font-weight:1000!important;line-height:.84!important;
+ letter-spacing:-.065em!important;text-align:center!important;
+ color:#fff!important;
+ background:linear-gradient(180deg,#fff 0%,#f8f8f8 40%,#777 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+ text-shadow:none!important;
+}
+.tagline{
+ color:#d5d5d5!important;font-size:17px!important;
+ font-weight:600!important;letter-spacing:5px!important;
+ margin:22px 0 43px!important;
+}
+.hero-description{
+ color:#bcbcbc!important;font-size:18px!important;
+ line-height:1.6!important;max-width:none!important;
+ margin:0 auto!important;
+}
+.hero-buttons{
+ display:flex!important;justify-content:center!important;
+ align-items:center!important;gap:17px!important;margin-top:42px!important;
+}
+.hero-buttons .button{
+ min-height:59px!important;padding:0 35px!important;
+ border-radius:5px!important;font-size:14px!important;
+ letter-spacing:1px!important;
+}
+.hero-buttons .button:first-child{
+ background:#f5f5f5!important;color:#080808!important;
+ border:1px solid #f5f5f5!important;box-shadow:none!important;
+}
+.hero-buttons .secondary-button{
+ background:transparent!important;color:#f5f5f5!important;
+ border:1px solid #ddd!important;box-shadow:none!important;
+}
+.hero-buttons .button:hover{transform:translateY(-2px)!important}
+@media(max-width:1100px){
+ .navbar{padding:0 4vw!important}
+ .nav-links{gap:18px!important}
+ .nav-links a{font-size:12px!important}
+ .logo{font-size:22px!important}
+}
+@media(max-width:850px){
+ .navbar{display:flex!important;justify-content:space-between!important}
+ .menu-toggle{display:block!important}
+ .nav-links{display:none!important;position:absolute!important;top:91px!important;left:0!important;right:0!important;z-index:20!important;padding:22px 6vw!important;background:#080808!important;align-items:flex-start!important;gap:20px!important}
+ .nav-links.active{display:flex!important}
+ .hero{height:auto!important;min-height:calc(100svh - 164px)!important}
+ .hero h1{font-size:clamp(100px,17vw,150px)!important}
+ .hero-description{font-size:15px!important}
+}
+@media(max-width:620px){
+ .announcement{height:48px!important}
+ .announcement p{font-size:9px!important;letter-spacing:2.5px!important}
+ .navbar{height:76px!important;min-height:76px!important}
+ .logo{font-size:19px!important}
+ .nav-actions button{width:40px!important;height:40px!important}
+ .nav-links{top:76px!important;flex-direction:column!important}
+ .hero{min-height:calc(100svh - 124px)!important;padding:55px 18px!important}
+ .hero:after{width:92vw!important;height:92vw!important}
+ .hero-small-title{font-size:9px!important;letter-spacing:3px!important;margin-bottom:30px!important}
+ .hero h1{font-size:clamp(72px,18.5vw,112px)!important;line-height:.88!important}
+ .tagline{font-size:12px!important;letter-spacing:3px!important;margin:23px 0 28px!important}
+ .hero-description{font-size:13px!important;max-width:350px!important}
+ .hero-buttons{flex-direction:column!important;gap:12px!important;margin-top:28px!important}
+ .hero-buttons .button{width:min(100%,310px)!important;min-height:52px!important}
+}
+
 </style>
 </head>
 
@@ -451,7 +609,10 @@ a{ text-decoration:none!important }
 
                 <a href="#home">Home</a>
                 <a href="#shop">Shop</a>
+                <a href="#categories">Categories</a>
+                <a href="#new-arrivals">New Arrivals</a>
                 <a href="#our-story">Our Story</a>
+                <a href="#about">About</a>
                 <a href="#contact">Contact</a>
 
             </div>
