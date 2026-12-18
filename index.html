@@ -1,19 +1,1361 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <meta name="robots" content="noindex,follow">
-  <title>SACCHI FLYIER — FLY-BEYOND LIMITS.</title>
-  <meta http-equiv="refresh" content="0; url=store.html">
-  <link rel="canonical" href="store.html">
-  <script>
-    window.location.replace(new URL("store.html", window.location.href).href);
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sacchi Flyier | FLY BEYOND LIMITS</title>
+
+    <meta
+        name="description"
+        content="Sacchi Flyier — fashion, lifestyle and products for those who move different."
+    >
+
+    <meta
+        name="keywords"
+        content="Sacchi Flyier, fashion, clothing, lifestyle, streetwear, online store"
+    >
+
+    
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reviews.css">
+
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/logo.png">
+
+
+<style id="sacchi-landing-inspired-store-theme">
+/* STORE PAGE — MATCH THE SACCHI FLYIER LANDING PAGE */
+:root{--sf-bg:#050505;--sf-white:#f5f5f2;--sf-muted:#a1a1a1;--sf-line:rgba(255,255,255,.15);--sf-display:'Barlow Condensed',Impact,sans-serif;--sf-body:'DM Sans',Arial,sans-serif}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--sf-bg)!important;color:var(--sf-white)!important;font-family:var(--sf-body)!important;overflow-x:hidden}
+.site-header{position:sticky!important;top:0!important;z-index:100!important;background:rgba(5,5,5,.92)!important;backdrop-filter:blur(18px)!important;border-bottom:1px solid var(--sf-line)!important;box-shadow:none!important}
+.announcement{height:32px!important;background:#f2f2ee!important;color:#080808!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.announcement p{font-size:9px!important;font-weight:800!important;letter-spacing:3px!important}
+.navbar{min-height:76px!important;padding:0 6vw!important;background:transparent!important}
+.logo{font-weight:900!important;letter-spacing:2.5px!important;font-size:18px!important}
+.nav-links{gap:22px!important}
+.nav-links a{font-size:10px!important;color:#c7c7c7!important;letter-spacing:1px!important;text-transform:uppercase!important;transition:.25s!important}
+.nav-links a:hover{color:#fff!important}
+.nav-actions button{background:transparent!important;border:1px solid var(--sf-line)!important;color:#fff!important;border-radius:0!important}
+.hero{min-height:calc(100svh - 108px)!important;position:relative!important;display:flex!important;align-items:center!important;isolation:isolate!important;overflow:hidden!important;padding:9vh 8vw!important;background:#050505!important}
+.hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.82) 42%,rgba(0,0,0,.2) 100%),linear-gradient(0deg,#050505 0%,transparent 28%),url('streetwear.jpg') center 42%/cover no-repeat!important;filter:saturate(.15)!important}
+.hero:after{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;opacity:.18!important;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)!important;background-size:72px 72px!important}
+.hero-content{max-width:850px!important;position:relative!important;z-index:2!important;padding:0!important}
+.hero-small-title,.section-label{font-size:10px!important;font-weight:800!important;letter-spacing:5px!important;color:#ffffff!important}
+.hero h1{font-family:var(--sf-display)!important;font-size:clamp(92px,17vw,230px)!important;font-weight:900!important;line-height:.73!important;letter-spacing:-.025em!important;text-transform:uppercase!important;color:#ffffff!important;background:none!important;-webkit-background-clip:border-box!important;-webkit-text-fill-color:#ffffff!important;text-shadow:0 18px 70px rgba(0,0,0,.6)!important}
+.tagline{font-size:clamp(16px,2vw,24px)!important;font-weight:800!important;letter-spacing:7px!important;margin:38px 0 14px!important;opacity:1!important}
+.hero-description{max-width:430px!important;color:#b0b0b0!important;font-size:13px!important;line-height:1.9!important}
+.hero-buttons{display:flex!important;gap:13px!important;flex-wrap:wrap!important;margin-top:34px!important}
+.button,.secondary-button{min-height:52px!important;padding:0 27px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.8px!important;text-transform:uppercase!important;border:1px solid #eee!important;border-radius:0!important;transition:.3s!important}
+.hero-buttons .button:first-child,.section .button,.newsletter-form button{background:#f3f3ef!important;color:#050505!important;box-shadow:0 7px 0 #888,0 14px 30px #0008!important;transform:translateY(-3px)!important}
+.hero-buttons .button:hover,.section .button:hover{transform:translateY(1px)!important;box-shadow:0 3px 0 #888,0 9px 20px #0008!important}
+.hero-buttons .secondary-button{background:#08080855!important;color:#fff!important}
+.section{padding:95px 6vw!important}
+.section-heading{display:flex!important;align-items:end!important;justify-content:space-between!important;gap:30px!important;margin:0 2vw 38px!important;text-align:left!important}
+.section-heading h2,.newsletter-content h2,.social-section h2{font-family:var(--sf-display)!important;font-size:clamp(48px,7vw,92px)!important;line-height:.88!important;text-transform:uppercase!important;letter-spacing:normal!important}
+.section-heading p:not(.section-label){color:#999!important;font-size:11px!important;max-width:260px!important;line-height:1.8!important}
+.product-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.product-card{background:#101010!important;border:1px solid var(--sf-line)!important;border-radius:0!important;overflow:hidden!important;box-shadow:none!important;transition:transform .3s,border-color .3s!important}
+.product-card:hover{transform:translateY(-5px)!important;border-color:rgba(255,255,255,.45)!important}
+.product-image{aspect-ratio:4/5!important;overflow:hidden!important;background:#111!important}
+.product-image img{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .6s!important}
+.product-card:hover .product-image img{transform:scale(1.04)!important}
+.product-info{padding:20px 18px 16px!important}
+.product-info h3{font-family:var(--sf-display)!important;font-size:26px!important;line-height:1!important;text-transform:uppercase!important;letter-spacing:.3px!important}
+.product-info p{font-size:10px!important;color:#999!important;letter-spacing:1px!important;margin-top:9px!important}
+.product-card .add-cart{margin:0 18px 18px!important;padding:14px 12px!important;background:#f2f2ee!important;color:#050505!important;border:1px solid #fff!important;border-radius:0!important;box-shadow:0 5px 0 #777!important;font-size:10px!important;font-weight:900!important;letter-spacing:2px!important;text-transform:uppercase!important}
+.categories-section{padding-top:80px!important}
+.category-grid{display:grid!important;grid-template-columns:1.15fr 1fr 1fr!important;gap:14px!important}
+.category-card{height:500px!important;position:relative!important;overflow:hidden!important;background:#151515!important;border:0!important;border-radius:0!important;padding:0!important;display:block!important}
+.category-card:nth-child(4){height:350px!important}
+.category-card:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 62%)!important}
+.category-image{width:100%!important;height:100%!important;object-fit:cover!important;filter:grayscale(1)!important;transition:transform .8s,filter .8s!important}
+.category-card:hover .category-image{transform:scale(1.06)!important;filter:grayscale(.25)!important}
+.category-card span,.category-card h3,.category-card p{position:absolute!important;z-index:2!important;left:25px!important;right:20px!important;color:#fff!important}
+.category-card span{bottom:105px!important;font-size:9px!important;letter-spacing:3px!important;color:#bbb!important}
+.category-card h3{bottom:50px!important;font-family:var(--sf-display)!important;font-size:52px!important;text-transform:uppercase!important;line-height:.95!important}
+.category-card p{bottom:25px!important;font-size:9px!important;letter-spacing:1.5px!important;color:#ccc!important}
+.arrival-banner,.featured-section,.story-section{background:#0c0c0c!important;border:1px solid var(--sf-line)!important;border-radius:0!important}
+.arrival-banner{padding:65px 8vw!important;min-height:360px!important;background:radial-gradient(circle at 80% 50%,#343434 0,transparent 32%),linear-gradient(115deg,#171717,#070707)!important}
+.arrival-banner h2,.featured-content h2,.story-text h2{font-family:var(--sf-display)!important;font-size:clamp(56px,8vw,110px)!important;line-height:.88!important;text-transform:uppercase!important}
+.arrival-banner p,.featured-content p,.story-text p,.about-grid p{color:#aaa!important;font-size:12px!important;line-height:1.9!important}
+.featured-section{margin:0 6vw 90px!important;padding:80px 8vw!important;min-height:400px!important;background:radial-gradient(circle at 80% 50%,#343434 0,transparent 32%),linear-gradient(115deg,#171717,#070707)!important}
+.featured-content{max-width:650px!important}
+.story-section{margin:0 6vw 70px!important;padding:80px 8vw!important}
+.about-grid{gap:14px!important}
+.about-grid>div{padding:28px!important;background:#111!important;border:1px solid var(--sf-line)!important;border-radius:0!important}
+.about-grid h3{font-family:var(--sf-display)!important;font-size:32px!important;text-transform:uppercase!important}
+.newsletter-section{background:#f2f2ee!important;color:#050505!important;padding:85px 8vw!important}
+.newsletter-content h2{color:#050505!important}
+.newsletter-content p,.newsletter-content small{color:#666!important}
+.newsletter-form input{border:1px solid #aaa!important;border-radius:0!important;background:#fff!important;color:#000!important}
+.newsletter-form button{border-radius:0!important;border:1px solid #000!important}
+.sf-reviews{background:#080808!important;color:#fff!important;padding:80px 6vw!important}
+.sf-reviews-inner{max-width:1100px!important}
+.sf-reviews h2{font-family:var(--sf-display)!important;font-size:clamp(48px,7vw,90px)!important;text-transform:uppercase!important}
+.sf-review-empty,.sf-review-form-wrap{border-radius:0!important;background:#111!important;border:1px solid var(--sf-line)!important}
+.contact-section{background:#050505!important}
+.contact-grid{gap:40px!important}
+.contact-details,.contact-form{background:#101010!important;border:1px solid var(--sf-line)!important;border-radius:0!important;padding:28px!important}
+.contact-form input,.contact-form textarea,.contact-form select{background:#080808!important;color:#fff!important;border:1px solid var(--sf-line)!important;border-radius:0!important}
+.social-section{padding:80px 6vw!important}
+.social-links a{border-radius:0!important;background:linear-gradient(145deg,#151515,#070707)!important;border:1px solid var(--sf-line)!important}
+.site-footer{background:#050505!important;border-top:1px solid var(--sf-line)!important;padding:55px 6vw 25px!important}
+.footer-grid{gap:35px!important}
+.footer-column a{color:#999!important}
+.footer-bottom{border-top:1px solid var(--sf-line)!important;margin-top:35px!important;padding-top:25px!important}
+.legal-links a{color:#888!important}
+@media(max-width:850px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.category-grid{grid-template-columns:1fr 1fr!important}.category-card:first-child{grid-column:span 2;height:420px!important}.category-card{height:350px!important}.section-heading{display:block!important}.section-heading p:not(.section-label){margin-top:14px!important}}
+@media(max-width:620px){.navbar{min-height:66px!important;padding:0 5vw!important}.nav-links{display:none!important;position:absolute!important;top:66px!important;left:0!important;right:0!important;padding:22px 6vw!important;background:#080808!important;border-bottom:1px solid var(--sf-line)!important;flex-direction:column!important;align-items:flex-start!important}.nav-links.active{display:flex!important}.nav-links a{font-size:11px!important}.hero{min-height:92svh!important;padding:80px 7vw!important}.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.55)),linear-gradient(0deg,#050505 0%,transparent 40%),url('streetwear.jpg') center/cover no-repeat!important}.hero-small-title{font-size:8px!important;letter-spacing:3px!important}.hero h1{font-size:clamp(84px,23vw,145px)!important;letter-spacing:-.04em!important}.tagline{letter-spacing:4px!important;font-size:15px!important;margin-top:30px!important}.hero-description{font-size:12px!important}.hero-buttons{flex-direction:column!important}.hero-buttons .button{width:100%!important}.section{padding:75px 5vw!important}.section-heading h2,.newsletter-content h2,.social-section h2{font-size:62px!important}.product-grid{gap:9px!important}.product-info{padding:14px 12px 12px!important}.product-info h3{font-size:22px!important}.product-card .add-cart{margin:0 12px 12px!important;padding:12px 8px!important}.category-grid{gap:9px!important}.category-card:first-child{height:390px!important}.category-card{height:285px!important}.category-card span{left:15px!important;bottom:88px!important}.category-card h3{left:15px!important;bottom:43px!important;font-size:38px!important}.category-card p{left:15px!important;bottom:18px!important;font-size:8px!important}.arrival-banner{padding:55px 8vw!important}.featured-section,.story-section{margin:0 5vw 70px!important;padding:60px 8vw!important}.newsletter-section{padding:70px 7vw!important}.contact-grid{grid-template-columns:1fr!important}.contact-details,.contact-form{padding:20px!important}.footer-grid{grid-template-columns:1fr 1fr!important}.footer-brand{grid-column:1/-1!important}.footer-bottom{flex-direction:column!important}.legal-links{flex-direction:column!important;gap:8px!important}}
+@media(max-width:480px){.announcement p{font-size:8px!important;letter-spacing:2px!important}.product-grid{grid-template-columns:1fr 1fr!important}.product-info h3{font-size:20px!important}.category-card:first-child{height:350px!important}.footer-grid{grid-template-columns:1fr!important}.footer-brand{grid-column:auto!important}}
+</style>
 </head>
+
 <body>
-  <p>Redirecting to the Sacchi Flyier store…</p>
-  <p><a href="store.html">Continue to the store</a></p>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="announcement">
+            <p>WELCOME TO SACCHI FLYIER</p>
+        </div>
+
+        <nav class="navbar">
+
+            <a href="#home" class="logo">
+                SACCHI FLYIER
+            </a>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open menu"
+            >
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="#home">Home</a>
+                <a href="#shop">Shop</a>
+                <a href="#categories">Categories</a>
+                <a href="#new-arrivals">New Arrivals</a>
+                <a href="#our-story">Our Story</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <button
+                    type="button"
+                    id="searchButton"
+                    aria-label="Search"
+                >
+                    🔍
+                </button>
+
+                <button
+                    type="button"
+                    id="cartButton"
+                    aria-label="Shopping Cart"
+                >
+                    🛒
+                    <span id="cartCount">0</span>
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HOME ================= -->
+
+    <main>
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-small-title">
+                    WELCOME TO THE WORLD OF
+                </p>
+
+                <h1>
+                    SACCHI<br>
+                    FLYIER
+                </h1>
+
+                <p class="tagline">
+                    Fly Beyond Limits.
+                </p>
+
+                <p class="hero-description">
+                    Built for those who dream bigger,
+                    move different and create their own way.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#shop" class="button">
+                        Shop Now
+                    </a>
+
+                    <a
+                        href="#our-story"
+                        class="button secondary-button"
+                    >
+                        Discover Our Story
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SHOP ================= -->
+
+        <section id="shop" class="section">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    DISCOVER
+                </p>
+
+                <h2>
+                    Shop Sacchi Flyier
+                </h2>
+
+                <p>
+                    Explore products selected for style,
+                    confidence and everyday life.
+                </p>
+
+            </div>
+
+
+            <div class="product-grid">
+
+                
+<!-- ================= PRODUCT ONE ================= -->
+
+<article class="product-card">
+
+    <a
+        href="product1.html"
+        style="text-decoration: none; color: inherit; display: block;"
+    >
+
+        <div class="product-image">
+
+            <img
+                src="product1.jpg"
+                alt="Light Luxury High-grade Micro Inlaid Zircon Chain Earrings"
+            >
+
+        </div>
+
+        <div class="product-info">
+
+            <h3>
+                Light Luxury High-grade Micro Inlaid Chain Earrings
+            </h3>
+
+            <p>
+                Gold Plated
+            </p>
+
+        </div>
+
+    </a>
+
+    <a
+        href="product1.html"
+        class="add-cart"
+        style="display: block; text-align: center; text-decoration: none;"
+    >
+        Buy Now
+    </a>
+
+</article>
+
+            <!-- ================= PRODUCT TWO ================= -->
+
+<article class="product-card">
+
+    <a
+        href="product2.html"
+        style="text-decoration:none; color:inherit; display:block;"
+    >
+
+        <div class="product-image">
+
+            <img
+                src="product2-main.jpg"
+                alt="Fleece Stand Collar Zip-Up Jacket"
+            >
+
+        </div>
+
+        <div class="product-info">
+
+            <h3>
+                Fleece Stand Collar Zip-Up Jacket
+            </h3>
+
+            <p>
+                Streetwear / Urban Fashion
+            </p>
+
+        </div>
+
+    </a>
+
+    <a
+        href="product2.html"
+        class="add-cart"
+        style="display:block; text-align:center; text-decoration:none;"
+    >
+        Buy Now
+    </a>
+
+</article>
+
+
+<!-- ================= PRODUCT THREE ================= -->
+
+<article class="product-card">
+
+    <a
+        href="product3.html"
+        style="text-decoration: none; color: inherit; display: block;"
+    >
+
+        <div class="product-image">
+
+            <img
+                src="product3-main.jpg"
+                alt="E-Ink Screen Phone Case for iPhone"
+            
+            >
+
+        </div>
+
+        <div class="product-info">
+
+            <h3>
+                E-Ink Screen Phone Case
+            </h3>
+
+            <p>
+                Available for iPhone 12–17 Series
+            </p>
+
+        </div>
+
+    </a>
+
+    <a
+        href="product3.html"
+        class="add-cart"
+        style="display: block; text-align: center; text-decoration: none;"
+    >
+        Buy Now
+    </a>
+
+</article>
+
+<!-- ================= PRODUCT FOUR ================= -->
+<article class="product-card">
+  <a href="product4.html"
+     style="text-decoration: none; color: inherit; display: block;">
+
+    <div class="product-image">
+      <img
+        src="product4-main.jpeg"
+        alt="NARY Luxury Skeleton Mechanical Watch with Silver Bracelet, Black Dial and Gold Details"
+      >
+    </div>
+
+    <div class="product-info">
+      <h3>NARY Luxury Skeleton Mechanical Watch</h3>
+      <p>Silver / Black / Gold</p>
+    </div>
+
+  </a>
+
+  <a href="product4.html"
+     class="add-cart"
+     style="display: block; text-align: center; text-decoration: none;">
+    Buy Now
+  </a>
+</article>
+
+            </div>
+        </section>
+
+        <!-- ================= CATEGORIES ================= -->
+        <!-- ================= CATEGORIES ================= -->
+
+        <section
+            id="categories"
+            class="section categories-section"
+        >
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    EXPLORE
+                </p>
+
+                <h2>
+                    Categories
+                </h2>
+
+                <p>
+                    Find your style. Find your way.
+                </p>
+
+            </div>
+
+            
+<div class="category-grid">
+
+    <a href="fashion.html" class="category-card">
+    <img src="fashion.jpg"
+         alt="Fashion collection"
+         class="category-image">
+    <span>01</span>
+    <h3>Fashion</h3>
+    <p>Express your style.</p>
+</a>
+
+    <a href="streetwear.html" class="category-card">
+    <img src="streetwear.jpg"
+         alt="Streetwear collection"
+         class="category-image">
+    <span>02</span>
+    <h3>Streetwear</h3>
+    <p>Own your style. Move Different.</p>
+</a>
+
+    <a href="accessories.html" class="category-card">
+        <img src="accessories.jpg"
+             alt="Accessories collection"
+             class="category-image">
+        <span>03</span>
+        <h3>Accessories</h3>
+        <p>Complete your look your way.</p>
+    </a>
+
+</div>
+
+        </section>
+
+
+        <!-- ================= NEW ARRIVALS ================= -->
+
+        <section
+            id="new-arrivals"
+            class="section"
+        >
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    JUST DROPPED
+                </p>
+
+                <h2>
+                    New Arrivals
+                </h2>
+
+                <p>
+                    New products and collections coming to Sacchi Flyier.
+                </p>
+
+            </div>
+
+            <div class="arrival-banner">
+
+                <div>
+
+                    <p>
+                        THE NEXT DROP
+                    </p>
+
+                    <h2>
+                        COMING SOON
+                    </h2>
+
+                    <p>
+                        Stay connected for our latest collection.
+                    </p>
+
+                    <a
+                        href="#newsletter"
+                        class="button"
+                    >
+                        Stay Updated
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FEATURED ================= -->
+
+        <section class="featured-section">
+
+            <div class="featured-content">
+
+                <p class="section-label">
+                    SACCHI FLYIER
+                </p>
+
+                <h2>
+                    Made to Move Different.
+                </h2>
+
+                <p>
+                    We believe style is more than what you wear.
+                    It's how you think, how you move and how you
+                    create your own path.
+                </p>
+
+                <a
+                    href="#about"
+                    class="button"
+                >
+                    Learn More
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= OUR STORY ================= -->
+
+        <section
+            id="our-story"
+            class="section story-section"
+        >
+
+            <div class="story-content">
+
+                <div class="story-text">
+
+                    <p class="section-label">
+                        OUR STORY
+                    </p>
+
+                    <h2>
+                        More Than A Name.
+                    </h2>
+
+                    <p>
+                        Sacchi Flyier was created with a simple idea:
+                        you don't have to follow the crowd.
+                    </p>
+
+                    <p>
+                        We are building a space where fashion,
+                        lifestyle and individuality come together.
+                    </p>
+
+                    <p>
+                        From the products we discover to the
+                        experiences we create, everything is about
+                        moving forward and creating your own direction.
+                    </p>
+
+                    <p>
+                        This is only the beginning.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section
+            id="about"
+            class="section about-section"
+        >
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    ABOUT SACCHI FLYIER
+                </p>
+
+                <h2>
+                    Our Vision
+                </h2>
+
+            </div>
+
+            <div class="about-grid">
+
+                <div>
+
+                    <h3>
+                        Our Mission
+                    </h3>
+
+                    <p>
+                        To bring products and experiences that
+                        inspire confidence, individuality and
+                        creativity.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Our Values
+                    </h3>
+
+                    <p>
+                        Originality. Ambition. Confidence.
+                        Creativity. Progress.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Our Future
+                    </h3>
+
+                    <p>
+                        We are building Sacchi Flyier one step
+                        at a time, with a vision to grow beyond
+                        a store into a lifestyle community.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NEWSLETTER ================= -->
+
+        <section
+            id="newsletter"
+            class="newsletter-section"
+        >
+
+            <div class="newsletter-content">
+
+                <p class="section-label">
+                    STAY CONNECTED
+                </p>
+
+                <h2>
+                    Join The Flyier List.
+                </h2>
+
+                <p>
+                    Get updates about new products, drops,
+                    collections and everything coming next.
+                </p>
+
+                <form
+                    id="newsletterForm"
+                    class="newsletter-form"
+                >
+
+                    <input
+                        type="email"
+                        id="newsletterEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                    >
+                        Subscribe
+                    </button>
+
+                </form>
+
+                <small>
+                    By subscribing, you agree to receive updates
+                    from Sacchi Flyier.
+                </small>
+
+            </div>
+
+        </section>
+
+
+<!-- ================= CUSTOMER REVIEWS ================= -->
+<section class="sf-reviews" id="customer-reviews">
+  <div class="sf-reviews-inner">
+    <p class="section-label">CUSTOMER FEEDBACK</p>
+    <h2>Reviews & Experiences</h2>
+    <p class="sf-reviews-intro">Your experience matters to us. Shop with confidence and share your honest feedback after your order arrives.</p>
+    <div class="sf-review-summary">
+      <div class="sf-review-score">—</div>
+      <div><div class="sf-review-stars" aria-label="No ratings yet">☆☆☆☆☆</div><div class="sf-review-count">No customer ratings yet</div></div>
+    </div>
+    <div class="sf-review-empty"><strong>Real experiences only.</strong>We publish genuine feedback and never create or invent customer testimonials. Reviews are checked before publication.</div>
+    <div class="sf-review-form-wrap">
+      <h3>Write a Review</h3>
+      <p>Share your experience with Sacchi Flyier. Our team will review your feedback before publication.</p>
+      <form class="sf-review-form" data-sf-review-form data-product="Sacchi Flyier Homepage">
+        <div><label for="sf-home-name">Your name</label><input id="sf-home-name" name="customerName" autocomplete="name" maxlength="80" required></div>
+        <div><label for="sf-home-email">Email address</label><input id="sf-home-email" name="customerEmail" type="email" autocomplete="email" required></div>
+        <div class="sf-full"><label>Your rating</label><input type="hidden" id="sf-home-rating" name="rating" value=""><div class="sf-star-picker" role="radiogroup" aria-label="Choose a rating" data-rating-picker="sf-home-rating"><button type="button" class="sf-star" data-value="1" aria-label="1 star">★</button><button type="button" class="sf-star" data-value="2" aria-label="2 stars">★</button><button type="button" class="sf-star" data-value="3" aria-label="3 stars">★</button><button type="button" class="sf-star" data-value="4" aria-label="4 stars">★</button><button type="button" class="sf-star" data-value="5" aria-label="5 stars">★</button><span class="sf-star-label">Select a rating</span></div></div>
+        <div class="sf-full"><label for="sf-home-review">Your review</label><textarea id="sf-home-review" name="reviewText" minlength="10" maxlength="1500" placeholder="Tell us about your experience..." required></textarea></div>
+        <div class="sf-full"><button type="submit">SUBMIT REVIEW</button><p class="sf-review-note" data-sf-review-status>Submitting opens your email app so you can send your review to Sacchi Flyier. Reviews are not published automatically.</p></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+        <!-- ================= CONTACT ================= -->
+
+        <section
+            id="contact"
+            class="section contact-section"
+        >
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    GET IN TOUCH
+                </p>
+
+                <h2>
+                    Contact Us
+                </h2>
+
+                <p>
+                    Have a question, idea or collaboration request?
+                    We'd love to hear from you.
+                </p>
+
+            </div>
+
+
+            <div class="contact-grid">
+
+
+                <div class="contact-details">
+
+                    <h3>
+                        Let's Talk
+                    </h3>
+
+                    <p>
+                        Send us a message and we'll get back to you.
+                    </p>
+
+
+                    <div class="contact-item">
+
+                        <strong>
+                            Email
+                        </strong>
+
+                        <p>
+                           info@sacchiflyier.in
+                        </p>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <strong>
+                            Location
+                        </strong>
+
+                        <p>
+                            India
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    id="contactForm"
+                    class="contact-form"
+                >
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Your Name"
+                        autocomplete="name"
+                        required
+                    >
+
+
+                    <div class="phone-field">
+
+                        <select
+                            name="country_code"
+                            required
+                        >
+
+                          <!-- A -->
+<option value="+93">AF Afghanistan (+93)</option>
+<option value="+355">AL Albania (+355)</option>
+<option value="+213">DZ Algeria (+213)</option>
+<option value="+1-684">AS American Samoa (+1-684)</option>
+<option value="+376">AD Andorra (+376)</option>
+<option value="+244">AO Angola (+244)</option>
+<option value="+1-264">AI Anguilla (+1-264)</option>
+<option value="+1-268">AG Antigua and Barbuda (+1-268)</option>
+<option value="+54">AR Argentina (+54)</option>
+<option value="+374">AM Armenia (+374)</option>
+<option value="+297">AW Aruba (+297)</option>
+<option value="+61">AU Australia (+61)</option>
+<option value="+43">AT Austria (+43)</option>
+<option value="+994">AZ Azerbaijan (+994)</option>
+
+<!-- B -->
+<option value="+1-242">BS Bahamas (+1-242)</option>
+<option value="+973">BH Bahrain (+973)</option>
+<option value="+880">BD Bangladesh (+880)</option>
+<option value="+1-246">BB Barbados (+1-246)</option>
+<option value="+375">BY Belarus (+375)</option>
+<option value="+32">BE Belgium (+32)</option>
+<option value="+501">BZ Belize (+501)</option>
+<option value="+229">BJ Benin (+229)</option>
+<option value="+975">BT Bhutan (+975)</option>
+<option value="+591">BO Bolivia (+591)</option>
+<option value="+55">BR Brazil (+55)</option>
+<option value="+673">BN Brunei (+673)</option>
+<option value="+359">BG Bulgaria (+359)</option>
+
+<!-- C -->
+<option value="+855">KH Cambodia (+855)</option>
+<option value="+1">CA Canada (+1)</option>
+<option value="+86">CN China (+86)</option>
+<option value="+57">CO Colombia (+57)</option>
+<option value="+506">CR Costa Rica (+506)</option>
+<option value="+385">HR Croatia (+385)</option>
+<option value="+53">CU Cuba (+53)</option>
+<option value="+357">CY Cyprus (+357)</option>
+<option value="+420">CZ Czechia (+420)</option>
+
+<!-- D -->
+<option value="+45">DK Denmark (+45)</option>
+<option value="+253">DJ Djibouti (+253)</option>
+<option value="+1-767">DM Dominica (+1-767)</option>
+<option value="+1-809">DO Dominican Republic (+1-809)</option>
+
+<!-- E -->
+<option value="+593">EC Ecuador (+593)</option>
+<option value="+20">EG Egypt (+20)</option>
+<option value="+503">SV El Salvador (+503)</option>
+<option value="+372">EE Estonia (+372)</option>
+<option value="+251">ET Ethiopia (+251)</option>
+
+<!-- F -->
+<option value="+679">FJ Fiji (+679)</option>
+<option value="+358">FI Finland (+358)</option>
+<option value="+33">FR France (+33)</option>
+
+<!-- G -->
+<option value="+241">GA Gabon (+241)</option>
+<option value="+220">GM Gambia (+220)</option>
+<option value="+995">GE Georgia (+995)</option>
+<option value="+49">DE Germany (+49)</option>
+<option value="+233">GH Ghana (+233)</option>
+<option value="+30">GR Greece (+30)</option>
+<option value="+502">GT Guatemala (+502)</option>
+
+<!-- H -->
+<option value="+509">HT Haiti (+509)</option>
+<option value="+504">HN Honduras (+504)</option>
+<option value="+852">HK Hong Kong (+852)</option>
+<option value="+36">HU Hungary (+36)</option>
+
+<!-- I -->
+<option value="+354">IS Iceland (+354)</option>
+<option value="+62">ID Indonesia (+62)</option>
+<option value="+98">IR Iran (+98)</option>
+<option value="+964">IQ Iraq (+964)</option>
+<option value="+353">IE Ireland (+353)</option>
+<option value="+972">IL Israel (+972)</option>
+<option value="+39">IT Italy (+39)</option>
+
+<!-- J -->
+<option value="+1-876">JM Jamaica (+1-876)</option>
+<option value="+81">JP Japan (+81)</option>
+<option value="+962">JO Jordan (+962)</option>
+
+<!-- K -->
+<option value="+7">KZ Kazakhstan (+7)</option>
+<option value="+254">KE Kenya (+254)</option>
+<option value="+82">KR South Korea (+82)</option>
+<option value="+965">KW Kuwait (+965)</option>
+<option value="+996">KG Kyrgyzstan (+996)</option>
+
+<!-- L -->
+<option value="+856">LA Laos (+856)</option>
+<option value="+371">LV Latvia (+371)</option>
+<option value="+961">LB Lebanon (+961)</option>
+<option value="+266">LS Lesotho (+266)</option>
+<option value="+231">LR Liberia (+231)</option>
+<option value="+218">LY Libya (+218)</option>
+<option value="+423">LI Liechtenstein (+423)</option>
+<option value="+370">LT Lithuania (+370)</option>
+<option value="+352">LU Luxembourg (+352)</option>
+
+<!-- M -->
+<option value="+853">MO Macao (+853)</option>
+<option value="+261">MG Madagascar (+261)</option>
+<option value="+60">MY Malaysia (+60)</option>
+<option value="+960">MV Maldives (+960)</option>
+<option value="+356">MT Malta (+356)</option>
+<option value="+52">MX Mexico (+52)</option>
+<option value="+377">MC Monaco (+377)</option>
+<option value="+976">MN Mongolia (+976)</option>
+<option value="+212">MA Morocco (+212)</option>
+<option value="+258">MZ Mozambique (+258)</option>
+<option value="+95">MM Myanmar (+95)</option>
+
+<!-- N -->
+<option value="+264">NA Namibia (+264)</option>
+<option value="+977">NP Nepal (+977)</option>
+<option value="+31">NL Netherlands (+31)</option>
+<option value="+64">NZ New Zealand (+64)</option>
+<option value="+505">NI Nicaragua (+505)</option>
+<option value="+234">NG Nigeria (+234)</option>
+<option value="+850">KP North Korea (+850)</option>
+<option value="+47">NO Norway (+47)</option>
+
+<!-- O -->
+<option value="+968">OM Oman (+968)</option>
+
+<!-- P -->
+<option value="+92">PK Pakistan (+92)</option>
+<option value="+970">PS Palestine (+970)</option>
+<option value="+507">PA Panama (+507)</option>
+<option value="+675">PG Papua New Guinea (+675)</option>
+<option value="+595">PY Paraguay (+595)</option>
+<option value="+51">PE Peru (+51)</option>
+<option value="+63">PH Philippines (+63)</option>
+<option value="+48">PL Poland (+48)</option>
+<option value="+351">PT Portugal (+351)</option>
+
+<!-- Q -->
+<option value="+974">QA Qatar (+974)</option>
+
+<!-- R -->
+<option value="+40">RO Romania (+40)</option>
+<option value="+7">RU Russia (+7)</option>
+<option value="+250">RW Rwanda (+250)</option>
+
+<!-- S -->
+<option value="+966">SA Saudi Arabia (+966)</option>
+<option value="+221">SN Senegal (+221)</option>
+<option value="+381">RS Serbia (+381)</option>
+<option value="+65">SG Singapore (+65)</option>
+<option value="+421">SK Slovakia (+421)</option>
+<option value="+386">SI Slovenia (+386)</option>
+<option value="+27">ZA South Africa (+27)</option>
+<option value="+34">ES Spain (+34)</option>
+<option value="+94">LK Sri Lanka (+94)</option>
+<option value="+249">SD Sudan (+249)</option>
+<option value="+46">SE Sweden (+46)</option>
+<option value="+41">CH Switzerland (+41)</option>
+<option value="+963">SY Syria (+963)</option>
+
+<!-- T -->
+<option value="+886">TW Taiwan (+886)</option>
+<option value="+992">TJ Tajikistan (+992)</option>
+<option value="+66">TH Thailand (+66)</option>
+<option value="+228">TG Togo (+228)</option>
+<option value="+216">TN Tunisia (+216)</option>
+<option value="+90">TR Turkey (+90)</option>
+<option value="+993">TM Turkmenistan (+993)</option>
+
+<!-- U -->
+<option value="+256">UG Uganda (+256)</option>
+<option value="+380">UA Ukraine (+380)</option>
+<option value="+971">AE UAE (+971)</option>
+<option value="+44">GB UK (+44)</option>
+<option value="+1">US USA (+1)</option>
+<option value="+598">UY Uruguay (+598)</option>
+<option value="+998">UZ Uzbekistan (+998)</option>
+
+<!-- V -->
+<option value="+379">VA Vatican City (+379)</option>
+<option value="+58">VE Venezuela (+58)</option>
+<option value="+84">VN Vietnam (+84)</option>
+
+<!-- Y -->
+<option value="+967">YE Yemen (+967)</option>
+
+<!-- Z -->
+<option value="+260">ZM Zambia (+260)</option>
+<option value="+263">ZW Zimbabwe (+263)</option>
+
+                        </select>
+
+
+                        <input
+                            type="tel"
+                            name="phone"
+                            placeholder="Your Phone Number"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Your Email"
+                        autocomplete="email"
+                        required
+                    >
+
+
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Subject"
+                    >
+
+
+                    <textarea
+                        name="message"
+                        rows="6"
+                        placeholder="Your Message"
+                        required
+                    ></textarea>
+
+
+                    <button
+                        type="submit"
+                        class="button"
+                    >
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SOCIAL ================= -->
+
+        <section class="social-section">
+
+            <p class="section-label">
+                FOLLOW THE JOURNEY
+            </p>
+
+            <h2>
+                Find Us Online
+            </h2>
+
+            <div class="social-links" aria-label="Sacchi Flyier social media">
+
+                <a href="https://www.instagram.com/sacchiflyier?stkn=NHpkdDNxYmU5dWFl"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Visit Sacchi Flyier on Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+
+                <a href="https://www.facebook.com/share/17vZFWQsRo/?mibextid=wwXIfr"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Visit Sacchi Flyier on Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/>
+                    </svg>
+                    <span>Facebook</span>
+                </a>
+
+                <a href="https://youtube.com/@sacchi_flyier"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Visit Sacchi Flyier on YouTube" title="YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4z"/>
+                    </svg>
+                    <span>YouTube</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= CART PANEL ================= -->
+
+    <aside
+        id="cartPanel"
+        class="cart-panel"
+        aria-hidden="true"
+    >
+
+        <div class="cart-header">
+
+            <h2>
+                Your Cart
+            </h2>
+
+            <button
+                type="button"
+                id="closeCart"
+                aria-label="Close cart"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div id="cartItems">
+
+            <p>
+                Your cart is empty.
+            </p>
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <strong>
+                Cart
+            </strong>
+
+            <span id="cartTotal">
+                $0.00
+            </span>
+
+
+            <button
+                type="button"
+                class="button"
+                id="checkoutButton"
+            >
+                Checkout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <div
+        id="searchOverlay"
+        class="search-overlay"
+        aria-hidden="true"
+    >
+
+        <button
+            type="button"
+            id="closeSearch"
+            aria-label="Close search"
+        >
+            ✕
+        </button>
+
+        <div class="search-box">
+
+            <h2>
+                Search Sacchi Flyier
+            </h2>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search products..."
+                autocomplete="off"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-grid">
+
+
+            <div class="footer-brand">
+
+                <h2>
+                    SACCHI FLYIER
+                </h2>
+
+                <p>
+                    Move different. Create your own way.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Explore
+                </h3>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#shop">
+                    Shop
+                </a>
+
+                <a href="#categories">
+                    Categories
+                </a>
+
+                <a href="#new-arrivals">
+                    New Arrivals
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Company
+                </h3>
+
+                <a href="#our-story">
+                    Our Story
+                </a>
+
+                <a href="#about">
+                    About
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+                <a href="#newsletter">
+                    Newsletter
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Follow Us
+                </h3>
+
+                <div class="social-links footer-social-links">
+                    <a href="https://www.instagram.com/sacchiflyier?stkn=NHpkdDNxYmU5dWFl" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a>
+                    <a href="https://www.facebook.com/share/17vZFWQsRo/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg><span>Facebook</span></a>
+                    <a href="https://youtube.com/@sacchi_flyier" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4z"/></svg><span>YouTube</span></a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+
+    <!-- your existing footer content -->
+
+    <p>
+        © 2026 Sacchi Flyier. All rights reserved.
+    </p>
+
+    <div class="legal-links">
+
+        <a href="privacy.html">Privacy Policy</a>
+
+        <a href="terms.html">Terms & Conditions</a>
+
+        <a href="refund.html">Return & Refund Policy</a>
+
+        <a href="cancellation.html">Cancellation Policy</a>
+
+        <a href="shipping-policy.html">Shipping Policy</a>
+   
+        <a href="cookie.html">Cookie Policy</a>
+   
+        <a href="disclaimer.html">Disclaimer</a>
+   
+        <a href="contact.html">Contact Us</a>
+
+        <a href="about.html">About Us</a>
+    
+    </div>
+    
+    
+    </div>
+
+</div>
+            
+</footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script src="reviews.js"></script>
+
+    
 </body>
 </html>
