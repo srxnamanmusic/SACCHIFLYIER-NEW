@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion | Sacchi Flyier</title>
+    <link rel="stylesheet" href="style.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style id="sacchi-landing-design-match">
+      :root{--sf-bg:#050505;--sf-white:#f5f5f2;--sf-line:rgba(255,255,255,.15);--sf-display:'Barlow Condensed',Impact,sans-serif;--sf-body:'DM Sans',Arial,sans-serif}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--sf-bg);color:var(--sf-white);font-family:var(--sf-body)}
+      a{color:inherit;text-decoration:none}
+      .site-header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--sf-line);padding:0 6vw}
+      .navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+      .navbar .logo{font-family:var(--sf-body);font-size:18px;font-weight:900;letter-spacing:2.5px;color:#fff}
+      .navbar>a:last-child{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border:1px solid #eee;padding:12px 18px;color:#fff;transition:.25s}
+      .navbar>a:last-child:hover{background:#fff;color:#050505}
+      .section{max-width:1600px;margin:auto;padding:85px 6vw 110px}
+      .section-heading{margin:0 2vw 42px}
+      .section-heading h1{font-family:var(--sf-display);font-size:clamp(64px,10vw,128px);font-weight:900;line-height:.82;letter-spacing:-.02em;text-transform:uppercase;color:#f5f5f2;margin:0 0 18px}
+      .section-heading p{font-family:var(--sf-body);font-size:12px;line-height:1.8;letter-spacing:3px;text-transform:uppercase;color:#aaa}
+      .section-heading .section-label{color:#fff}
+      .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+      .product-card{min-width:0;background:#0b0b0b;border:1px solid var(--sf-line);overflow:hidden;transition:transform .35s,border-color .35s,background .35s}
+      .product-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.55);background:#111}
+      .product-image{height:auto;aspect-ratio:4/4.5;overflow:hidden;background:#151515}
+      .product-image img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .7s,filter .7s}
+      .product-card:hover .product-image img{transform:scale(1.045);filter:grayscale(.2)}
+      .product-info{padding:22px 22px 24px}
+      .product-info h3{font-family:var(--sf-display);font-size:clamp(25px,2.5vw,34px);line-height:.98;font-weight:800;text-transform:uppercase;margin:0 0 12px;color:#f5f5f2}
+      .product-info p{font-family:var(--sf-body);font-size:11px;line-height:1.8;color:#aaa;margin:8px 0}
+      .product-info .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:15px;padding:0 22px;background:#f3f3ef;color:#050505;border:1px solid #f3f3ef;font-family:var(--sf-body);font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;box-shadow:0 6px 0 #888;transition:.25s}
+      .product-info .button:hover{transform:translateY(3px);box-shadow:0 2px 0 #888;background:#fff}
+      @media(max-width:950px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:70px 5vw 85px}}
+      @media(max-width:600px){.site-header{padding:0 5vw}.navbar{min-height:66px}.navbar .logo{font-size:15px;letter-spacing:2px}.navbar>a:last-child{font-size:9px;padding:10px 12px}.section{padding:58px 5vw 75px}.section-heading{margin:0 1vw 28px}.section-heading h1{font-size:clamp(58px,17vw,88px)}.section-heading p{font-size:9px;letter-spacing:2px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-info{padding:14px 12px 17px}.product-info h3{font-size:23px}.product-info p{font-size:10px;line-height:1.65}.product-info .button{min-height:40px;padding:0 14px;font-size:9px;letter-spacing:1px}}
+      @media(max-width:380px){.product-grid{grid-template-columns:1fr}.product-info h3{font-size:29px}}
+    </style></head>
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">SACCHI FLYIER</a>
+            <a href="index.html" class="button">← Back to Store</a>
+        </nav>
+    </header>
+
+    <main class="section">
+        <div class="section-heading">
+            <p class="section-label">SACCHI FLYIER</p>
+            <h1>Fashion Collection</h1>
+            <p>Move Different. Dress Different.</p>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- ================= FASHION PRODUCT ONE ================= -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-1.jpg" alt="Men's Loose-Fitting Lapel Button-Down Shirt">
+                </div>
+                <div class="product-info">
+                    <h3>Men's Loose-Fitting Lapel Button-Down Shirt</h3>
+                    <p>Relaxed-fit button-down shirt with a lapel collar.</p>
+                    <p><strong>Selected variant:</strong> Cuba Leader 01SD — 2XL</p>
+                    <a href="fashion1.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-2.jpg" alt="Fashion product 2">
+                </div>
+                <div class="product-info">
+                    <h3>Fashion Graffiti Letter Short Sleeve Men Clothing</h3>
+                    <p>Graffiti-print short sleeve T-shirt for a casual streetwear look.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJYH206053308HS</p>
+                    <a href="fashion2.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-3.jpg" alt="Fashion product 3">
+                </div>
+                <div class="product-info">
+                    <h3>Loose Fried Color Distressed Cotton Tide Brand High Street Half Sleeve Couple Tops</h3>
+                    <p>Distressed high-street style half-sleeve top with a relaxed fit.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJYH149565224XC</p>
+                    <a href="fashion3.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-4.jpg" alt="Fashion product 4">
+                </div>
+                <div class="product-info">
+                    <h3>European And American New Style High-End Professional Suit Set</h3>
+                    <p>Elegant double-breasted blazer with wide-leg pants in a two-piece set.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJTZ353454405EV</p>
+                    <a href="fashion4.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-5.jpg" alt="Fashion product 5">
+                </div>
+                <div class="product-info">
+                    <h3>Summer Casual Shorts Men's Cotton Loose</h3>
+                    <p>Relaxed cotton casual shorts for everyday summer wear.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJXX180224417QJ</p>
+                    <a href="fashion5.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-6.jpg" alt="Fashion product 6">
+                </div>
+                <div class="product-info">
+                    <h3>Men's Waffle-Weave Half-Zip Kangaroo Pocket Drawstring Hoodie</h3>
+                    <p>Waffle-textured half-zip hoodie with kangaroo pocket and drawstring styling.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJWY327501452ZA</p>
+                    <a href="fashion6.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-7.jpg" alt="Fashion product 7">
+                </div>
+                <div class="product-info">
+                    <h3>2026 New Plaid Medium Length Woolen Coat</h3>
+                    <p>Medium-length plaid wool-look coat for colder weather.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJWC310008805EV</p>
+                    <a href="fashion7.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-8.jpg" alt="Fashion product 8">
+                </div>
+                <div class="product-info">
+                    <h3>New Floral-cuffed Top And Wide-leg Pants Set</h3>
+                    <p>Floral-cuffed top paired with wide-leg pants for a coordinated look.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJTZ322583621UF</p>
+                    <a href="fashion8.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://oss-cf.cjdropshipping.com/product/2024/12/10/02/fba9674a-94a7-4c21-98c4-289116f49077_fine.jpeg" alt="Artificial Woolen Necktie Korean Casual Accessories">
+                </div>
+                <div class="product-info">
+                    <h3>Artificial Woolen Necktie Korean Casual Accessories</h3>
+                    <p>Korean-style casual wool-look necktie accessory.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJYD223881301AZ</p>
+                    <a href="fashion9.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-10.jpg" alt="Black Casual Linen Shirt — 3XL">
+                </div>
+                <div class="product-info">
+                    <h3>Black Casual Linen Shirt — 3XL</h3>
+                    <p>Black long-sleeve casual linen shirt, selected variant size 3XL.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJXX206815005EV</p>
+                    <a href="fashion10.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://cf.cjdropshipping.com/203107/876159544204.jpg" alt="Fashion Mini Backpack Black">
+                </div>
+                <div class="product-info">
+                    <h3>Fashion Mini Backpack</h3>
+                    <p>Compact PU leather mini backpack with a practical multi-pocket interior.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJBHNSNS09863</p>
+                    <a href="fashion11.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="fashion-12.jpg" alt="Handbag Outdoor Fashion Cloth Bag in floral linen">
+                </div>
+                <div class="product-info">
+                    <h3>Handbag Outdoor Fashion Cloth Bag</h3>
+                    <p>Floral linen handbag with a hemp-texture lining and button opening.</p>
+                    <p class="product-sku"><strong>SKU:</strong> CJNS176887205EV</p>
+                    <a href="fashion12.html" class="button fashion-buy-now">Buy Now</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+</body>
+</html>
