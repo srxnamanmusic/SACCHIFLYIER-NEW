@@ -114,6 +114,163 @@ body{background:var(--sf-bg)!important;color:var(--sf-white)!important;font-fami
 @media(max-width:850px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.category-grid{grid-template-columns:1fr 1fr!important}.category-card:first-child{grid-column:span 2;height:420px!important}.category-card{height:350px!important}.section-heading{display:block!important}.section-heading p:not(.section-label){margin-top:14px!important}}
 @media(max-width:620px){.navbar{min-height:66px!important;padding:0 5vw!important}.nav-links{display:none!important;position:absolute!important;top:66px!important;left:0!important;right:0!important;padding:22px 6vw!important;background:#080808!important;border-bottom:1px solid var(--sf-line)!important;flex-direction:column!important;align-items:flex-start!important}.nav-links.active{display:flex!important}.nav-links a{font-size:11px!important}.hero{min-height:92svh!important;padding:80px 7vw!important}.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.55)),linear-gradient(0deg,#050505 0%,transparent 40%),url('streetwear.jpg') center/cover no-repeat!important}.hero-small-title{font-size:8px!important;letter-spacing:3px!important}.hero h1{font-size:clamp(84px,23vw,145px)!important;letter-spacing:-.04em!important}.tagline{letter-spacing:4px!important;font-size:15px!important;margin-top:30px!important}.hero-description{font-size:12px!important}.hero-buttons{flex-direction:column!important}.hero-buttons .button{width:100%!important}.section{padding:75px 5vw!important}.section-heading h2,.newsletter-content h2,.social-section h2{font-size:62px!important}.product-grid{gap:9px!important}.product-info{padding:14px 12px 12px!important}.product-info h3{font-size:22px!important}.product-card .add-cart{margin:0 12px 12px!important;padding:12px 8px!important}.category-grid{gap:9px!important}.category-card:first-child{height:390px!important}.category-card{height:285px!important}.category-card span{left:15px!important;bottom:88px!important}.category-card h3{left:15px!important;bottom:43px!important;font-size:38px!important}.category-card p{left:15px!important;bottom:18px!important;font-size:8px!important}.arrival-banner{padding:55px 8vw!important}.featured-section,.story-section{margin:0 5vw 70px!important;padding:60px 8vw!important}.newsletter-section{padding:70px 7vw!important}.contact-grid{grid-template-columns:1fr!important}.contact-details,.contact-form{padding:20px!important}.footer-grid{grid-template-columns:1fr 1fr!important}.footer-brand{grid-column:1/-1!important}.footer-bottom{flex-direction:column!important}.legal-links{flex-direction:column!important;gap:8px!important}}
 @media(max-width:480px){.announcement p{font-size:8px!important;letter-spacing:2px!important}.product-grid{grid-template-columns:1fr 1fr!important}.product-info h3{font-size:20px!important}.category-card:first-child{height:350px!important}.footer-grid{grid-template-columns:1fr!important}.footer-brand{grid-column:auto!important}}
+
+/* ===== SACCHI FLYIER — PREMIUM STORE REFINEMENT ===== */
+:root{
+  --sf-bg:#070707;
+  --sf-white:#f4f2ed;
+  --sf-muted:#a6a39d;
+  --sf-line:rgba(226,219,205,.16);
+  --sf-gold:#c7ad7a;
+}
+body{background:#070707!important;color:var(--sf-white)!important}
+a{ text-decoration:none!important }
+.site-header{
+  background:rgba(7,7,7,.96)!important;
+  border-bottom:1px solid rgba(199,173,122,.22)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.28)!important;
+}
+.announcement{
+  height:29px!important;
+  background:#e9e5dc!important;
+  color:#171613!important;
+}
+.announcement p{letter-spacing:4px!important;font-size:8px!important}
+.navbar{min-height:82px!important;max-width:1500px!important;margin:auto!important}
+.logo{
+  color:#f4f2ed!important;
+  font-size:22px!important;
+  letter-spacing:3px!important;
+  text-decoration:none!important;
+}
+.logo:hover{color:var(--sf-gold)!important}
+.nav-links{gap:clamp(13px,2vw,30px)!important}
+.nav-links a{
+  color:#d0cdc6!important;
+  font-size:9px!important;
+  letter-spacing:1.7px!important;
+  text-decoration:none!important;
+  position:relative!important;
+}
+.nav-links a:after{
+  content:""!important;position:absolute!important;left:0!important;right:100%!important;bottom:-8px!important;
+  height:1px!important;background:var(--sf-gold)!important;transition:right .25s ease!important;
+}
+.nav-links a:hover:after{right:0!important}
+.nav-actions button{
+  border:1px solid rgba(199,173,122,.42)!important;
+  background:#111!important;
+  transition:all .25s ease!important;
+}
+.nav-actions button:hover{background:#c7ad7a!important;color:#080808!important}
+.hero{
+  min-height:min(850px,calc(100svh - 110px))!important;
+  padding:clamp(70px,9vw,140px) 8vw!important;
+  background:#080808!important;
+}
+.hero:before{
+  background:
+    linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.78) 38%,rgba(5,5,5,.22) 100%),
+    linear-gradient(0deg,#070707 0%,transparent 35%),
+    url('streetwear.jpg') center 38%/cover no-repeat!important;
+  filter:grayscale(1) contrast(1.08)!important;
+  transform:scale(1.015)!important;
+}
+.hero:after{
+  opacity:.07!important;
+  background-size:90px 90px!important;
+}
+.hero-content{max-width:920px!important}
+.hero-small-title,.section-label{
+  color:var(--sf-gold)!important;
+  letter-spacing:5px!important;
+  font-size:9px!important;
+}
+.hero h1{
+  font-size:clamp(76px,13.4vw,190px)!important;
+  line-height:.78!important;
+  letter-spacing:-.035em!important;
+  text-shadow:0 14px 55px rgba(0,0,0,.5)!important;
+}
+.tagline{
+  color:#f4f2ed!important;
+  font-size:clamp(13px,1.5vw,19px)!important;
+  letter-spacing:5px!important;
+  margin:34px 0 13px!important;
+}
+.hero-description{color:#c0bdb6!important;max-width:450px!important}
+.button,.secondary-button{
+  min-height:50px!important;
+  letter-spacing:2px!important;
+  transition:all .28s ease!important;
+}
+.hero-buttons .button:first-child,.section .button,.newsletter-form button{
+  background:#e9e5dc!important;color:#111!important;border:1px solid #e9e5dc!important;
+  box-shadow:0 5px 0 #9b8a6a,0 15px 34px rgba(0,0,0,.3)!important;
+}
+.hero-buttons .button:first-child:hover,.section .button:hover{
+  background:var(--sf-gold)!important;border-color:var(--sf-gold)!important;
+}
+.hero-buttons .secondary-button{
+  border-color:rgba(233,229,220,.55)!important;background:rgba(8,8,8,.45)!important;
+}
+.section{max-width:1600px!important;margin-inline:auto!important}
+.section-heading{margin-bottom:45px!important}
+.section-heading h2,.newsletter-content h2,.social-section h2{
+  letter-spacing:-1.5px!important;color:#f2f0ea!important;
+}
+.product-card{
+  background:linear-gradient(160deg,#151515,#0b0b0b)!important;
+  border:1px solid rgba(199,173,122,.15)!important;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease!important;
+}
+.product-card:hover{
+  border-color:rgba(199,173,122,.55)!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.35)!important;
+}
+.product-image{background:#101010!important}
+.product-image img{filter:saturate(.88)!important}
+.product-card .add-cart{
+  background:#e9e5dc!important;color:#111!important;border:0!important;
+  box-shadow:0 3px 0 #9b8a6a!important;letter-spacing:1.8px!important;
+}
+.category-card{border:1px solid rgba(199,173,122,.12)!important}
+.category-card:after{
+  background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.18) 65%,rgba(0,0,0,.04))!important;
+}
+.category-card h3{letter-spacing:-.5px!important}
+.arrival-banner,.featured-section,.story-section{
+  border:1px solid rgba(199,173,122,.2)!important;
+  box-shadow:0 20px 60px rgba(0,0,0,.18)!important;
+}
+.newsletter-section{background:#e9e5dc!important}
+.newsletter-content h2{color:#111!important}
+.sf-reviews{border-top:1px solid var(--sf-line)!important}
+.contact-details,.contact-form{
+  background:linear-gradient(145deg,#151515,#0b0b0b)!important;
+  border-color:rgba(199,173,122,.2)!important;
+}
+.site-footer{border-top:1px solid rgba(199,173,122,.28)!important}
+.footer-brand h2{letter-spacing:2px!important}
+@media(max-width:850px){
+  .navbar{padding-inline:5vw!important}
+  .hero h1{font-size:clamp(76px,15vw,145px)!important}
+}
+@media(max-width:620px){
+  .announcement{height:27px!important}
+  .navbar{min-height:68px!important}
+  .logo{font-size:18px!important;letter-spacing:2px!important}
+  .hero{min-height:88svh!important;padding:76px 7vw!important}
+  .hero:before{
+    background:
+      linear-gradient(90deg,rgba(5,5,5,.9),rgba(5,5,5,.48)),
+      linear-gradient(0deg,#070707 0%,transparent 42%),
+      url('streetwear.jpg') 58% center/cover no-repeat!important;
+  }
+  .hero h1{font-size:clamp(76px,20vw,125px)!important}
+  .tagline{letter-spacing:3px!important}
+}
+
 </style>
 </head>
 
