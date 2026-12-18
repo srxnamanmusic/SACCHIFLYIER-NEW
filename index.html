@@ -614,6 +614,44 @@ a{ text-decoration:none!important }
  .nav-actions #cartButton #cartCount{top:-4px!important;right:-3px!important;min-width:17px!important;height:17px!important;font-size:9px!important}
 }
 
+
+/* ===== HERO BRAND WORDMARK LEGIBILITY ===== */
+.hero-content{max-width:1120px!important;padding:0 16px!important}
+.hero-small-title{
+ display:block!important;width:100%!important;
+ font-size:clamp(10px,1vw,13px)!important;
+ line-height:1.5!important;letter-spacing:clamp(2px,.42vw,6px)!important;
+ margin:0 auto 30px!important;padding:0 8px!important;
+ color:#dedede!important;text-align:center!important;
+}
+.hero h1.hero-brand-title{
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;max-width:100%!important;
+ margin:0 auto!important;padding:0!important;
+ font-family:Arial,Helvetica,sans-serif!important;
+ font-size:clamp(76px,13.2vw,184px)!important;
+ font-weight:900!important;line-height:.88!important;
+ letter-spacing:-.045em!important;
+ white-space:normal!important;overflow:visible!important;
+ text-align:center!important;
+}
+.hero h1.hero-brand-title span{
+ display:block!important;width:100%!important;
+ white-space:nowrap!important;overflow:visible!important;
+ text-align:center!important;
+}
+.tagline{margin-top:25px!important}
+@media(max-width:850px){
+ .hero-content{max-width:100%!important;padding:0 8px!important}
+ .hero h1.hero-brand-title{font-size:clamp(72px,14vw,132px)!important;letter-spacing:-.04em!important}
+}
+@media(max-width:620px){
+ .hero-small-title{font-size:9px!important;letter-spacing:2.5px!important;margin-bottom:26px!important}
+ .hero h1.hero-brand-title{font-size:clamp(62px,17.5vw,108px)!important;line-height:.92!important;letter-spacing:-.035em!important}
+ .tagline{margin-top:22px!important}
+}
+
 </style>
 </head>
 
@@ -695,9 +733,9 @@ a{ text-decoration:none!important }
                     WELCOME TO THE WORLD OF
                 </p>
 
-                <h1>
-                    SACCHI<br>
-                    FLYIER
+                <h1 class="hero-brand-title" aria-label="Sacchi Flyier">
+                    <span>SACCHI</span>
+                    <span>FLYIER</span>
                 </h1>
 
                 <p class="tagline">
