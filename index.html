@@ -716,12 +716,19 @@ a{ text-decoration:none!important }
 
 
 
-/* Make the social section heading more compact */
-.social-section h2{
-  font-size:clamp(18px,2vw,24px)!important;
+/* Keep the original heading size and make social links/icons compact */
+.social-links a{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding:9px 13px!important;
+  font-size:12px!important;
   line-height:1.2!important;
-  letter-spacing:-.4px!important;
-  margin:8px 0 18px!important;
+}
+.social-links a svg{
+  width:18px!important;
+  height:18px!important;
+  flex:0 0 18px!important;
 }
 </style>
 </head>
