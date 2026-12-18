@@ -577,6 +577,43 @@ a{ text-decoration:none!important }
  .hero-buttons .button{width:min(100%,310px)!important;min-height:52px!important}
 }
 
+
+/* ===== MATCH REFERENCE CART BUTTON AND COUNT BADGE ===== */
+.nav-actions #cartButton{
+ position:relative!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:49px!important;height:49px!important;
+ padding:0!important;border-radius:50%!important;
+ background:#111!important;
+ border:1px solid rgba(255,255,255,.15)!important;
+ color:#f2f2f2!important;
+ overflow:visible!important;
+}
+.nav-actions #cartButton .sf-cart-icon{
+ display:block!important;width:21px!important;height:21px!important;
+ fill:none!important;stroke:#ededed!important;stroke-width:1.45!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.nav-actions #cartButton #cartCount{
+ position:absolute!important;
+ top:-5px!important;right:-3px!important;
+ min-width:19px!important;height:19px!important;
+ padding:0 4px!important;border-radius:50%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:#fff!important;color:#111!important;
+ border:1px solid #fff!important;
+ font-family:Arial,sans-serif!important;font-size:10px!important;
+ font-weight:800!important;line-height:1!important;
+ box-shadow:0 1px 4px rgba(0,0,0,.35)!important;
+}
+@media(max-width:620px){
+ .nav-actions #cartButton{width:40px!important;height:40px!important}
+ .nav-actions #cartButton .sf-cart-icon{width:18px!important;height:18px!important}
+ .nav-actions #cartButton #cartCount{top:-4px!important;right:-3px!important;min-width:17px!important;height:17px!important;font-size:9px!important}
+}
+
 </style>
 </head>
 
@@ -632,7 +669,10 @@ a{ text-decoration:none!important }
                     id="cartButton"
                     aria-label="Shopping Cart"
                 >
-                    🛒
+                    <svg class="sf-cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/>
+                        <path d="M9 20h.01M18 20h.01"/>
+                    </svg>
                     <span id="cartCount">0</span>
                 </button>
 
