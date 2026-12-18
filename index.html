@@ -652,6 +652,68 @@ a{ text-decoration:none!important }
  .tagline{margin-top:22px!important}
 }
 
+
+/* ===== CONTACT: DETAILS LEFT, MESSAGE FORM RIGHT ===== */
+.contact-section{padding-top:90px!important;padding-bottom:95px!important}
+.contact-section>.section-heading{max-width:1200px!important;margin:0 auto 42px!important;text-align:left!important}
+.contact-grid{
+ display:grid!important;
+ grid-template-columns:minmax(280px,.82fr) minmax(420px,1.18fr)!important;
+ gap:30px!important;align-items:stretch!important;
+ max-width:1200px!important;margin:0 auto!important;
+}
+.contact-details,.contact-form{
+ box-sizing:border-box!important;min-width:0!important;
+ padding:clamp(24px,3vw,42px)!important;
+ background:linear-gradient(145deg,#141414,#090909)!important;
+ border:1px solid rgba(255,255,255,.13)!important;
+ border-radius:3px!important;
+}
+.contact-details h3{font-size:clamp(25px,3vw,34px)!important;margin:0 0 12px!important}
+.contact-details>p{color:#aaa!important;line-height:1.7!important;margin-bottom:32px!important}
+.contact-item.sf-contact-detail{
+ display:flex!important;align-items:flex-start!important;gap:16px!important;
+ padding:18px 0!important;margin:0!important;
+ border-bottom:1px solid rgba(255,255,255,.1)!important;
+}
+.contact-item.sf-contact-detail:last-child{border-bottom:0!important}
+.sf-contact-symbol{
+ flex:0 0 42px!important;width:42px!important;height:42px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:1px solid rgba(255,255,255,.2)!important;border-radius:50%!important;
+ color:#eee!important;font-size:19px!important;
+}
+.sf-contact-detail strong{
+ display:block!important;color:#f5f5f5!important;
+ font-size:11px!important;letter-spacing:1.5px!important;
+ text-transform:uppercase!important;margin:2px 0 7px!important;
+}
+.sf-contact-detail p{margin:0!important;color:#aaa!important;font-size:14px!important;line-height:1.7!important}
+.sf-contact-detail a{color:#ddd!important;text-decoration:none!important}
+.sf-contact-detail a:hover{color:#fff!important;text-decoration:underline!important}
+.contact-form{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
+.contact-form input,.contact-form textarea,.contact-form select{
+ width:100%!important;min-width:0!important;box-sizing:border-box!important;
+ padding:15px 16px!important;background:#080808!important;
+ border:1px solid rgba(255,255,255,.17)!important;
+ color:#f5f5f5!important;border-radius:2px!important;
+}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{
+ outline:none!important;border-color:#aaa!important;
+}
+.contact-form .phone-field{display:grid!important;grid-template-columns:minmax(125px,.42fr) minmax(0,1fr)!important;gap:10px!important}
+.contact-form textarea{resize:vertical!important;min-height:150px!important}
+.contact-form .button{justify-self:start!important;min-width:175px!important}
+@media(max-width:800px){
+ .contact-grid{grid-template-columns:1fr!important}
+ .contact-section>.section-heading{padding-left:20px!important;padding-right:20px!important}
+}
+@media(max-width:480px){
+ .contact-grid{gap:18px!important}
+ .contact-details,.contact-form{padding:22px!important}
+ .contact-form .phone-field{grid-template-columns:1fr!important}
+}
+
 </style>
 </head>
 
@@ -1325,29 +1387,36 @@ a{ text-decoration:none!important }
                     </p>
 
 
-                    <div class="contact-item">
-
-                        <strong>
-                            Email
-                        </strong>
-
-                        <p>
-                           info@sacchiflyier.in
-                        </p>
-
+                    <div class="contact-item sf-contact-detail">
+                        <span class="sf-contact-symbol" aria-hidden="true">✉</span>
+                        <div>
+                            <strong>Email</strong>
+                            <p><a href="mailto:info@sacchiflyier.in">info@sacchiflyier.in</a></p>
+                        </div>
                     </div>
 
+                    <div class="contact-item sf-contact-detail">
+                        <span class="sf-contact-symbol" aria-hidden="true">⌖</span>
+                        <div>
+                            <strong>Global Headquarters</strong>
+                            <p>Kabbar Wacha, Ferozpur,<br>Punjab 142060, India</p>
+                        </div>
+                    </div>
 
-                    <div class="contact-item">
+                    <div class="contact-item sf-contact-detail">
+                        <span class="sf-contact-symbol" aria-hidden="true">☎</span>
+                        <div>
+                            <strong>Phone</strong>
+                            <p><a href="tel:+917973797706">+91 79737 97706</a></p>
+                        </div>
+                    </div>
 
-                        <strong>
-                            Location
-                        </strong>
-
-                        <p>
-                            India
-                        </p>
-
+                    <div class="contact-item sf-contact-detail">
+                        <span class="sf-contact-symbol" aria-hidden="true">↗</span>
+                        <div>
+                            <strong>Website</strong>
+                            <p><a href="https://sacchiflyier.in/">sacchiflyier.in</a></p>
+                        </div>
                     </div>
 
                 </div>
