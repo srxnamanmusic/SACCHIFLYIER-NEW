@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Discover the NARY Mechanical Watch at Sacchi Flyier. Choose from five colour variants.">
+  <title>NARY Mechanical Watch | Sacchi Flyier</title>
+  <link rel="stylesheet" href="reviews.css">
+  <style>
+    :root{color-scheme:dark;--bg:#050505;--panel:#101010;--line:#292929;--muted:#a4a4a4;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .topline{height:3px;background:linear-gradient(90deg,#333,#fff,#333)}
+    .site-header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,5,5,.92);backdrop-filter:blur(14px);z-index:10}
+    .logo{font-size:20px;font-weight:800;letter-spacing:3px}
+    .back{font-size:13px;color:#ddd;border:1px solid #444;border-radius:30px;padding:11px 17px;transition:.2s}
+    .back:hover{background:#fff;color:#000}
+    .page-wrap{max-width:1240px;margin:0 auto;padding:54px 5.5% 90px}
+    .breadcrumb{font-size:12px;color:#777;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:28px}
+    .breadcrumb a:hover{color:#fff}
+    .product-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:clamp(36px,6vw,82px);align-items:start}
+    .gallery{min-width:0}
+    .hero-frame{position:relative;background:radial-gradient(ellipse at 50% 40%,#242424 0,#101010 48%,#090909 100%);border:1px solid #242424;border-radius:22px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center}
+    .hero-frame:after{content:"SACCHI FLYIER";position:absolute;bottom:18px;right:20px;font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.38)}
+    .hero-image{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal;transition:opacity .2s,transform .45s}
+    .hero-frame:hover .hero-image{transform:scale(1.035)}
+    .thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:13px}
+    .thumb{border:1px solid #333;border-radius:12px;background:#111;aspect-ratio:1/1;overflow:hidden;cursor:pointer;padding:0;opacity:.7;transition:.2s}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .thumb:hover,.thumb.active{opacity:1;border-color:#fff}
+    .gallery-note{font-size:11px;color:#666;margin-top:12px;letter-spacing:.5px}
+    .details{padding-top:8px}
+    .eyebrow{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:18px}
+    h1{font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-1.7px;font-weight:800;max-width:600px}
+    .subtitle{font-size:15px;line-height:1.7;color:#aaa;margin-top:17px;max-width:520px}
+    .product-code{font-size:11px;letter-spacing:1px;color:#777;margin-top:18px}
+    .rule{height:1px;background:var(--line);margin:25px 0}
+    .price-label{font-size:10px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:8px}
+    .price{font-size:34px;font-weight:800;letter-spacing:-1px}
+    .price-note{font-size:12px;color:#888;line-height:1.6;margin-top:8px}
+    .field-label{display:block;font-size:12px;letter-spacing:1px;color:#ccc;margin-bottom:10px}
+    .select{width:100%;height:50px;background:#101010;border:1px solid #444;border-radius:10px;color:#fff;padding:0 14px;font-size:14px;outline:none}
+    .select:focus{border-color:#fff}
+    .shipping-info{font-size:12px;color:#999;line-height:1.65;margin-top:12px;min-height:38px}
+    .quantity-row{display:flex;align-items:center;justify-content:space-between;margin-top:25px}
+    .quantity-label{font-size:12px;color:#ccc;letter-spacing:1px}
+    .quantity{height:44px;display:flex;align-items:center;border:1px solid #444;border-radius:9px;overflow:hidden}
+    .quantity button{width:42px;height:44px;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer}
+    .quantity button:hover{background:#292929}
+    .quantity span{width:38px;text-align:center;font-size:14px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+    .action{min-height:54px;border-radius:9px;font-weight:800;letter-spacing:1px;font-size:12px;cursor:pointer;transition:.2s}
+    .add-cart{background:transparent;color:#fff;border:1px solid #777}
+    .add-cart:hover:not(:disabled){background:#fff;color:#000;border-color:#fff}
+    .buy-now{background:#fff;color:#000;border:1px solid #fff;box-shadow:0 8px 30px rgba(255,255,255,.09)}
+    .buy-now:hover:not(:disabled){background:#dcdcdc;transform:translateY(-2px)}
+    .action:disabled{opacity:.38;cursor:not-allowed}
+    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .trust-item{text-align:center;font-size:10px;color:#aaa;line-height:1.5}
+    .trust-item strong{display:block;color:#fff;font-size:11px;margin-bottom:4px}
+    .description{margin-top:32px}
+    .description h2{font-size:17px;letter-spacing:1px;margin-bottom:13px}
+    .description p{font-size:13px;line-height:1.9;color:#aaa}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:17px}
+    .spec{padding:12px 0;border-bottom:1px solid #222;font-size:12px;color:#888}
+    .spec strong{display:block;color:#eee;font-weight:600;margin-top:5px}
+    .reviews-anchor{display:inline-block;margin-top:20px;color:#ddd;font-size:12px;border-bottom:1px solid #777;padding-bottom:5px}
+    footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;font-size:12px;letter-spacing:.5px}
+    @media(max-width:850px){.product-layout{grid-template-columns:1fr;gap:36px}.details{padding-top:0}.page-wrap{padding-top:32px}.hero-frame{max-width:680px;margin:auto}}
+    @media(max-width:520px){.site-header{height:70px;padding:0 18px}.logo{font-size:16px;letter-spacing:2px}.back{font-size:11px;padding:9px 12px}.page-wrap{padding:25px 18px 60px}.product-layout{gap:28px}.hero-frame{border-radius:15px}.thumbs{gap:7px}.thumb{border-radius:8px}h1{font-size:31px}.price{font-size:30px}.actions{grid-template-columns:1fr}.trust-row{gap:5px}.trust-item{font-size:9px}.specs{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Sacchi Flyier home">SACCHI FLYIER</a>
+    <a class="back" href="index.html">← BACK TO SHOP</a>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#shop">Shop</a> / Watches</nav>
+    <section class="product-layout" aria-label="Product details">
+      <div class="gallery">
+        <div class="hero-frame">
+          <img id="productMainImage" class="hero-image" src="product4-main.jpeg" alt="NARY mechanical watch" fetchpriority="high">
+        </div>
+        <div class="thumbs" aria-label="Choose product photo">
+          <button class="thumb active" type="button" data-image="product4-main.jpeg" aria-label="Show photo 1"><img src="product4-main.jpeg" alt=""></button>
+          <button class="thumb" type="button" data-image="product4-angle-1.jpg" aria-label="Show photo 2"><img src="product4-angle-1.jpg" alt=""></button>
+          <button class="thumb" type="button" data-image="product4-angle-2.jpg" aria-label="Show photo 3"><img src="product4-angle-2.jpg" alt=""></button>
+        </div>
+        <p class="gallery-note">SELECT AN IMAGE TO VIEW THE WATCH FROM ANOTHER ANGLE</p>
+      </div>
+
+      <div class="details">
+        <p class="eyebrow">SACCHI FLYIER / WATCHES</p>
+        <h1>NARY MECHANICAL WATCH</h1>
+        <p class="subtitle">A fashionable men’s mechanical watch, supplied directly from the manufacturer. Choose your preferred colour below.</p>
+        <p class="product-code">PRODUCT CODE: <span id="displaySku">Select a colour</span></p>
+        <div class="rule"></div>
+
+        <p class="price-label">Your price</p>
+        <div class="price" id="productPrice" aria-live="polite">Loading price…</div>
+        <p class="price-note">Displayed price includes product cost, destination shipping and your $25 product margin.</p>
+
+        <div class="rule"></div>
+        <label class="field-label" for="colorSelect">WATCH COLOUR</label>
+        <select class="select" id="colorSelect">
+          <option value="">Select colour</option>
+          <option value="1">Colour 1</option>
+          <option value="2">Colour 2</option>
+          <option value="3">Colour 3</option>
+          <option value="4">Colour 4</option>
+          <option value="5">Colour 5</option>
+        </select>
+
+        <label class="field-label" for="country">SHIPPING DESTINATION</label>
+        <select class="select" id="country">
+          <option value="">Loading available destinations…</option>
+        </select>
+        <p class="shipping-info" id="shippingPrice" aria-live="polite">Checking destination pricing…</p>
+
+        <div class="quantity-row">
+          <span class="quantity-label">QUANTITY</span>
+          <div class="quantity">
+            <button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button>
+            <span id="quantity" aria-live="polite">1</span>
+            <button type="button" id="increaseQty" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="action add-cart" id="addCart">ADD TO CART</button>
+          <button type="button" class="action buy-now" id="buyNow">BUY NOW</button>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item"><strong>SECURE CHECKOUT</strong>Protected checkout flow</div>
+          <div class="trust-item"><strong>TRACKED DELIVERY</strong>Tracking when supplied</div>
+          <div class="trust-item"><strong>SUPPORT</strong>info@sacchiflyier.in</div>
+        </div>
+
+        <section class="description">
+          <h2>PRODUCT DETAILS</h2>
+          <p>The NARY mechanical watch features a metal construction and a fashionable design. It is supplied by Yiwu Renfan Trading Co., Ltd. The package size listed by the supplier is 215 × 22 × 13 mm.</p>
+          <div class="specs">
+            <div class="spec">MATERIAL<strong>Metal</strong></div>
+            <div class="spec">TYPE<strong>Mechanical watch</strong></div>
+            <div class="spec">WEIGHT<strong>258 g</strong></div>
+            <div class="spec">PACKAGE SIZE<strong>215 × 22 × 13 mm</strong></div>
+            <div class="spec">SUPPLIER<strong>Yiwu Renfan Trading Co., Ltd.</strong></div>
+            <div class="spec">COLOUR OPTIONS<strong>Colour 1–Colour 5</strong></div>
+          </div>
+          <a class="reviews-anchor" href="#customer-reviews">READ / WRITE CUSTOMER REVIEWS ↓</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <section class="sf-reviews" id="customer-reviews">
+    <div class="sf-reviews-inner">
+      <p class="section-label">CUSTOMER FEEDBACK</p>
+      <h2>Customer Reviews</h2>
+      <p class="sf-reviews-intro">Have you purchased this product? Share your honest experience with the Sacchi Flyier community.</p>
+      <div class="sf-review-summary"><div class="sf-review-score">—</div><div><div class="sf-review-stars" aria-label="No ratings yet">☆☆☆☆☆</div><div class="sf-review-count">No ratings yet for this product</div></div></div>
+      <div class="sf-review-empty"><strong>No reviews published yet.</strong>Be the first customer to share a genuine review. Reviews are checked before publication.</div>
+      <div class="sf-review-form-wrap">
+        <h3>Write a Review</h3>
+        <p>Send your rating and feedback to our team. We may contact you to confirm your order before publishing it.</p>
+        <form class="sf-review-form" data-sf-review-form data-product="Product 4 — NARY Mechanical Watch">
+          <div><label for="sf-name-4">Your name</label><input id="sf-name-4" name="customerName" autocomplete="name" maxlength="80" required></div>
+          <div><label for="sf-email-4">Email address</label><input id="sf-email-4" name="customerEmail" type="email" autocomplete="email" required></div>
+          <div class="sf-full"><label for="sf-rating-4">Your rating</label><input type="hidden" id="sf-rating-4" name="rating" value=""><div class="sf-star-picker" role="radiogroup" aria-label="Choose a rating" data-rating-picker="sf-rating-4"><button type="button" class="sf-star" data-value="1" aria-label="1 star">★</button><button type="button" class="sf-star" data-value="2" aria-label="2 stars">★</button><button type="button" class="sf-star" data-value="3" aria-label="3 stars">★</button><button type="button" class="sf-star" data-value="4" aria-label="4 stars">★</button><button type="button" class="sf-star" data-value="5" aria-label="5 stars">★</button><span class="sf-star-label">Select a rating</span></div></div>
+          <div class="sf-full"><label for="sf-text-4">Your review</label><textarea id="sf-text-4" name="reviewText" minlength="10" maxlength="1500" placeholder="Tell us about your experience..." required></textarea></div>
+          <div class="sf-full"><button type="submit">SUBMIT REVIEW</button><p class="sf-review-note" data-sf-review-status>Submitting opens your email app so you can send your review to Sacchi Flyier. Reviews are not published automatically.</p></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 SACCHI FLYIER — FLY BEYOND LIMITS</footer>
+
+  <script src="cart.js"></script>
+  <script src="reviews.js"></script>
+  <script>
+
+"use strict";
+const PRODUCT={id:"product4",name:"NARY Mechanical Watch",image:"product4-main.jpeg",productCostUSD:13.27,relabelCostUSD:0.20,profitUSD:25};
+const WATCH_VARIANTS={
+ "1":{label:"Colour 1",sku:"CJZBNSJX00017-1",cost:13.27,usShipping:8.89,inventory:40001},
+ "2":{label:"Colour 2",sku:"CJZBNSJX00017-2",cost:13.27,usShipping:8.89,inventory:40000},
+ "3":{label:"Colour 3",sku:"CJZBNSJX00017-3",cost:13.27,usShipping:8.89,inventory:40000},
+ "4":{label:"Colour 4",sku:"CJZBNSJX00017-4",cost:13.27,usShipping:8.89,inventory:40000},
+ "5":{label:"Colour 5",sku:"CJZBNSJX00017-5",cost:13.27,usShipping:8.89,inventory:40000}
+};
+const shippingRates = {
+            "Afghanistan": 10.16,
+            "Albania": 8.64,
+            "Algeria": 9.84,
+            "American Samoa": 13.33,
+            "Andorra": 9.53,
+            "Angola": 9.98,
+            "Anguilla": 11.60,
+            "Antigua and Barbuda": 9.49,
+            "Argentina": 11.88,
+            "Armenia": 13.66,
+            "Aruba": 12.25,
+            "Australia": 8.53,
+            "Austria": 10.38,
+            "Azerbaijan": 8.54,
+            "Bahamas": 10.45,
+            "Bahrain": 9.40,
+            "Bangladesh": 8.83,
+            "Barbados": 9.98,
+            "Belarus": 9.75,
+            "Belgium": 9.72,
+            "Belize": 11.60,
+            "Benin": 10.61,
+            "Bermuda": 9.98,
+            "Bhutan": 8.55,
+            "Bolivia (Plurinational State of)": 12.07,
+            "Bonaire, Sint Eustatius and Saba": 12.07,
+            "Bosnia and Herzegovina": 9.12,
+            "Botswana": 9.98,
+            "Bouvet Island": 12.77,
+            "Brazil": 9.83,
+            "British Indian Ocean Territory": 13.60,
+            "Brunei Darussalam": 5.24,
+            "Bulgaria": 10.92,
+            "Burkina Faso": 10.79,
+            "Burundi": 10.93,
+            "Cabo Verde": 12.07,
+            "Cambodia": 2.87,
+            "Cameroon": 10.30,
+            "Canada": 6.48,
+            "Cayman Islands": 10.93,
+            "Central African Republic": 12.07,
+            "Chad": 11.40,
+            "Chile": 6.40,
+            "China": 1.43,
+            "Christmas Island": 15.33,
+            "Cocos (Keeling) Islands": 15.33,
+            "Colombia": 8.50,
+            "Comoros": 10.31,
+            "Congo (The Democratic Republic of the)": 12.07,
+            "Congo": 9.40,
+            "Cook Islands": 15.79,
+            "Costa Rica": 10.73,
+            "Côte d’Ivoire": 9.49,
+            "Croatia": 10.35,
+            "Cuba": 10.45,
+            "Curaçao": 10.93,
+            "Cyprus": 12.45,
+            "Czechia": 10.37,
+            "Denmark": 10.70,
+            "Djibouti": 12.07,
+            "Dominica": 11.60,
+            "Dominican Republic": 10.45,
+            "Ecuador": 13.13,
+            "Egypt": 6.11,
+            "El Salvador": 10.93,
+            "Equatorial Guinea": 10.71,
+            "Eritrea": 10.93,
+            "Estonia": 9.19,
+            "Ethiopia": 8.54,
+            "Falkland Islands": 11.16,
+            "Faroe Islands": 12.15,
+            "Fiji": 13.99,
+            "Finland": 12.64,
+            "France": 9.24,
+            "French Guiana": 15.15,
+            "French Polynesia": 13.99,
+            "French Southern Territories": 11.21,
+            "Gabon": 10.31,
+            "Gambia": 10.93,
+            "Georgia": 6.41,
+            "Germany": 9.23,
+            "Ghana": 10.45,
+            "Gibraltar": 10.00,
+            "Greece": 10.02,
+            "Greenland": 19.88,
+            "Grenada": 10.93,
+            "Guadeloupe": 13.25,
+            "Guam": 14.17,
+            "Guatemala": 13.80,
+            "Guernsey": 9.06,
+            "Guinea": 10.42,
+            "Guinea-Bissau": null,
+            "Guyana": 13.64,
+            "Haiti": 11.60,
+            "Hawaii": null,
+            "Heard Island and McDonald Islands": 16.60,
+            "Holy See": null,
+            "Honduras": 11.60,
+            "Hong Kong (China)": 5.15,
+            "Hungary": 10.35,
+            "Iceland": 9.61,
+            "Indonesia": 5.08,
+            "Iran (Islamic Republic of)": null,
+            "Iraq": null,
+            "Ireland": 11.08,
+            "Isle of Man": 9.06,
+            "Israel": 8.53,
+            "Italy": 9.75,
+            "Jamaica": 9.98,
+            "Japan": 5.17,
+            "Jersey": 9.06,
+            "Jordan": 8.54,
+            "Kazakhstan": 3.09,
+            "Kenya": 8.54,
+            "Kiribati": 14.84,
+            "Korea (The Democratic People's Republic of)": null,
+            "Korea": 3.24,
+            "Kuwait": 15.53,
+            "Kyrgyzstan": 8.40,
+            "Lao People's Democratic Republic": 7.25,
+            "Latvia": 9.19,
+            "Lebanon": 8.40,
+            "Lesotho": 12.07,
+            "Liberia": 11.40,
+            "Libya": 10.79,
+            "Liechtenstein": 12.42,
+            "Lithuania": 9.19,
+            "Luxembourg": 11.45,
+            "Macao (China)": 6.30,
+            "Macedonia (The Former Yugoslav Republic of)": 9.35,
+            "Madagascar": 10.93,
+            "Malawi": 9.49,
+            "Malaysia": 3.02,
+            "Maldives": 4.04,
+            "Mali": 10.79,
+            "Malta": 12.85,
+            "Marshall Islands": 13.14,
+            "Martinique": 13.66,
+            "Mauritania": null,
+            "Mauritius": 8.63,
+            "Mayotte": 10.93,
+            "Mexico": 6.86,
+            "Micronesia (Federated States of)": null,
+            "Moldova, The Republic of": 7.96,
+            "Monaco": 9.53,
+            "Mongolia": 4.25,
+            "Montenegro": 7.91,
+            "Montserrat": 11.60,
+            "Morocco": 7.36,
+            "Mozambique": 9.98,
+            "Myanmar": 5.08,
+            "Namibia": 11.27,
+            "Nauru": 17.97,
+            "Nepal": 8.54,
+            "Netherlands": 9.66,
+            "New Caledonia": 13.99,
+            "New Zealand": 7.86,
+            "Nicaragua": 10.93,
+            "Niger": 10.31,
+            "Nigeria": 9.49,
+            "Niue": 15.79,
+            "Norfolk Island": 13.80,
+            "Northern Mariana Islands": 13.80,
+            "Norway": 7.87,
+            "Oman": 6.64,
+            "Pakistan": 2.94,
+            "Palau": null,
+            "Palestine, State of": null,
+            "Panama": 10.45,
+            "Papua New Guinea": 13.99,
+            "Paraguay": 11.88,
+            "Peru": 11.88,
+            "Philippines": 4.32,
+            "Pitcairn": 18.20,
+            "Poland": 8.47,
+            "Portugal": 9.68,
+            "Puerto Rico": 13.22,
+            "Qatar": 12.31,
+            "Réunion": 13.92,
+            "Romania": 11.78,
+            "Russian Federation": 7.34,
+            "Rwanda": 9.49,
+            "Saint Helena, Ascension and Tristan da Cunha": 12.38,
+            "Saint Kitts and Nevis": 11.60,
+            "Saint Lucia": 9.98,
+            "Saint Martin (French part)": 11.21,
+            "Saint Pierre and Miquelon": 12.09,
+            "Saint Vincent and the Grenadines": 11.60,
+            "Samoa": 15.79,
+            "San Marino": 12.70,
+            "Sao Tome and Principe": 12.07,
+            "Saudi Arabia": 6.30,
+            "Senegal": 9.01,
+            "Serbia": 8.39,
+            "Seychelles": 7.87,
+            "Sierra Leone": 12.07,
+            "Singapore": 3.66,
+            "Sint Maarten (Dutch part)": 12.07,
+            "Slovakia": 10.53,
+            "Slovenia": 10.53,
+            "Solomon Islands": 9.57,
+            "Somalia": 12.07,
+            "South Africa": 10.55,
+            "South Georgia and the South Sandwich Islands": 11.16,
+            "South Sudan": null,
+            "Spain": 8.05,
+            "Sri Lanka": 7.59,
+            "Sudan": 10.42,
+            "Suriname": 12.07,
+            "Swaziland": 9.86,
+            "Sweden": 8.17,
+            "Switzerland": 9.06,
+            "Syrian Arab Republic": null,
+            "Taiwan (Province of China)": 8.07,
+            "Tajikistan": 8.40,
+            "Tanzania, United Republic of": 9.01,
+            "Thailand": 1.89,
+            "The Republic of Kosovo": 10.24,
+            "Timor-Leste": 24.67,
+            "Togo": 10.79,
+            "Tokelau": 15.79,
+            "Tonga": 13.00,
+            "Trinidad and Tobago": 12.07,
+            "Tunisia": 8.54,
+            "Turkey": 11.79,
+            "Turks and Caicos Islands": 12.07,
+            "Tuvalu": 14.84,
+            "Uganda": 8.54,
+            "Ukraine": 5.75,
+            "United Arab Emirates": 5.25,
+            "United Kingdom": 5.95,
+            "United States": 8.26,
+            "Uruguay": 9.76,
+            "Uzbekistan": 9.76,
+            "Vanuatu": 13.47,
+            "Venezuela (Bolivarian Republic of)": 10.45,
+            "Vietnam": 1.89,
+            "Virgin Islands (British)": 9.98,
+            "Virgin Islands (U.S.)": 13.80,
+            "Wallis and Futuna": 15.79,
+            "Western Sahara": 13.46,
+            "Yemen": null,
+            "Zambia": 9.01,
+            "Zimbabwe": 6.88
+        };
+const api=window.SacchiCart;
+const countrySelect=document.getElementById("country");
+const colorSelect=document.getElementById("colorSelect");
+const displaySku=document.getElementById("displaySku");
+const productPrice=document.getElementById("productPrice");
+const shippingMessage=document.getElementById("shippingPrice");
+const priceWrap=null;
+const quantityElement=document.getElementById("quantity");
+let quantity=1,selectedCountry="",selectedCurrency="USD",unitPriceUSD=null,unitPriceLocal=null,shippingCountryName="";
+let selectedColor="",selectedVariant=null;
+document.querySelectorAll(".thumb").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.getElementById("productMainImage").src=button.dataset.image;
+    document.querySelectorAll(".thumb").forEach(item=>item.classList.toggle("active",item===button));
+  });
+});
+
+colorSelect.addEventListener("change",()=>{
+ selectedColor=colorSelect.value;
+ selectedVariant=WATCH_VARIANTS[selectedColor]||null;
+ displaySku.textContent=selectedVariant?selectedVariant.sku:"Select a colour";
+ updatePrice();
+});
+function setPriceVisible(visible){}
+function normalizeName(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"")}
+const aliases={"KR":"Korea","KP":"Korea (the Democratic People’s Republic of)","CD":"Congo (the Democratic Republic of the)","CG":"Congo","MD":"Moldova, Republic of","MK":"Macedonia (the former Yugoslav Republic of)","ST":"Sao Tome and Principe","SZ":"Swaziland","TR":"Turkey","CZ":"Czechia","BO":"Bolivia (Plurinational State of)","CI":"Côte d’Ivoire","PS":"Palestine State of","FM":"Micronesia (Federated States of)","VA":"Holy See","RU":"Russian Federation","TW":"Taiwan (Province of China)","TZ":"Tanzania, United Republic of","SY":"Syrian Arab Republic","IR":"Iran (Islamic Republic of)","LA":"Lao People’s Democratic Republic","VE":"Venezuela (Bolivarian Republic of)","BN":"Brunei Darussalam","CV":"Cabo Verde"};
+function resolveShippingName(country){const candidates=[country.name.common,aliases[country.cca2]].filter(Boolean);for(const n of candidates){const key=Object.keys(shippingRates).find(k=>normalizeName(k)===normalizeName(n));if(key)return key}return null}
+function setUnavailable(message){unitPriceUSD=null;unitPriceLocal=null;setPriceVisible(false);productPrice.textContent="Price unavailable";shippingMessage.textContent=message;shippingMessage.classList.add("unavailable")}
+function updatePrice(){
+ selectedCountry=countrySelect.value;
+ unitPriceUSD=null;unitPriceLocal=null;setPriceVisible(false);shippingMessage.classList.remove("unavailable");
+ if(!selectedColor||!selectedVariant){productPrice.textContent="Select colour";shippingMessage.textContent="Select a watch colour and shipping country to calculate the final price.";return}
+ if(!selectedCountry){productPrice.textContent="Select country";shippingMessage.textContent="Select your shipping country to calculate the final price.";return}
+ const c=api.COUNTRIES[selectedCountry];if(!c){setUnavailable("Country information is unavailable. Please refresh and try again.");return}
+ shippingCountryName=resolveShippingName({name:{common:c.name},cca2:selectedCountry});
+ if(!shippingCountryName||shippingRates[shippingCountryName]===null||shippingRates[shippingCountryName]===undefined){setUnavailable("CJ shipping is unavailable for this destination.");return}
+ selectedCurrency=c.currency;
+ const shippingUSD=Number(shippingRates[shippingCountryName]);
+ const variantCost=selectedVariant.cost;
+ const ratePrice=api.convertUSD(variantCost+PRODUCT.relabelCostUSD+shippingUSD+PRODUCT.profitUSD,selectedCurrency);
+ if(ratePrice===null){setUnavailable("Reference conversion for "+selectedCurrency+" is unavailable. Please try again later.");return}
+ unitPriceUSD=Number((variantCost+PRODUCT.relabelCostUSD+shippingUSD+PRODUCT.profitUSD).toFixed(2));
+ unitPriceLocal=ratePrice;
+ productPrice.textContent=api.formatMoney(ratePrice,selectedCurrency);
+ setPriceVisible(true);
+ shippingMessage.textContent="Shipping included. Local price converted from USD using reference exchange rates.";
+}
+function populateCountries(){
+ countrySelect.innerHTML='<option value="">Select your country</option>';
+ Object.entries(api.COUNTRIES).filter(([code,c])=>{
+  if(code==="IN")return false;const key=resolveShippingName({name:{common:c.name},cca2:code});return key!==null&&shippingRates[key]!==null&&shippingRates[key]!==undefined;
+ }).sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{
+  const option=document.createElement("option");option.value=code;option.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(option);
+ });
+ countrySelect.value="";
+ updatePrice();
+}
+function createProductItem(){
+ if(unitPriceUSD===null||unitPriceLocal===null)return null;
+ const item={id:PRODUCT.id,productId:PRODUCT.id,name:PRODUCT.name,sku:selectedVariant.sku,image:PRODUCT.image,quantity,country:selectedCountry,countryName:api.COUNTRIES[selectedCountry]?.name||"",currency:selectedCurrency,unitPriceUSD,unitPriceLocal:Number(unitPriceLocal.toFixed(2)),shippingCostUSD:Number(shippingRates[shippingCountryName]),productCostUSD:selectedVariant.cost,profitUSD:PRODUCT.profitUSD,relabelCostUSD:PRODUCT.relabelCostUSD,color:selectedVariant.label};
+ 
+ return item;
+}
+function validateSelection(){
+ if(!selectedColor||!selectedVariant){alert("Please select a watch colour first.");return false}
+ if(!selectedCountry){alert("Please select your shipping country first.");return false}
+ if(unitPriceUSD===null||unitPriceLocal===null){alert("Shipping or currency conversion is unavailable for this destination.");return false}
+ 
+ return true;
+}
+function addToCart(){if(!validateSelection())return;try{api.add(createProductItem());alert("Product added to your cart.");}catch(e){alert(e.message||"Unable to add this product.");}}
+function buyNow(){if(!validateSelection())return;try{api.buyNow(createProductItem());}catch(e){alert(e.message||"Unable to continue to checkout.");}}
+document.getElementById("increaseQty").addEventListener("click",()=>{quantity=Math.min(99,quantity+1);quantityElement.textContent=quantity});
+document.getElementById("decreaseQty").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);quantityElement.textContent=quantity});
+document.getElementById("addCart").addEventListener("click",addToCart);
+document.getElementById("buyNow").addEventListener("click",buyNow);
+
+
+countrySelect.addEventListener("change",()=>{try{api.setCountry(countrySelect.value)}catch(e){}updatePrice()});
+(async()=>{await api.refreshCurrencyData();populateCountries();})();
+
+  </script>
+</body>
+</html>
