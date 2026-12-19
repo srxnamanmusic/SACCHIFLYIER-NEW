@@ -338,3 +338,19 @@
   }
 
 }
+
+
+/* SACCHI FLYIER — WHITE HEADINGS */
+
+.announcement-bar,
+.announcement-bar p,
+.announcement-bar span,
+.announcement-bar a {
+    color: #ffffff !important;
+}
+
+h1,
+h2,
+h3 {
+    color: #ffffff !important;
+}
