@@ -322,16 +322,17 @@
 }
 
 
+/* STREETWEAR & ACCESSORIES — MOBILE */
 @media (max-width: 600px) {
   .streetwear h2,
   .accessories h2 {
-    font-size: 22px;
+    font-size: 22px !important;
     line-height: 1.2;
   }
 
   .streetwear p,
   .accessories p {
-    font-size: 13px;
+    font-size: 13px !important;
     line-height: 1.5;
   }
 }
