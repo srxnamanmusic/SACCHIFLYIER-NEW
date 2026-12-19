@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Spring To Increase fashionable streetwear shoes in black and white, EU sizes 39–45. Shop Sacchi Flyier.">
+  <title>Spring To Increase Streetwear Shoes | Sacchi Flyier</title>
+  <link rel="stylesheet" href="reviews.css">
+  <style>
+    :root{color-scheme:dark;--bg:#050505;--panel:#101010;--line:#292929;--muted:#a4a4a4;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .topline{height:3px;background:linear-gradient(90deg,#333,#fff,#333)}
+    .site-header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,5,5,.92);backdrop-filter:blur(14px);z-index:10}
+    .logo{font-size:20px;font-weight:800;letter-spacing:3px}
+    .back{font-size:13px;color:#ddd;border:1px solid #444;border-radius:30px;padding:11px 17px;transition:.2s}
+    .back:hover{background:#fff;color:#000}
+    .page-wrap{max-width:1240px;margin:0 auto;padding:54px 5.5% 90px}
+    .breadcrumb{font-size:12px;color:#777;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:28px}
+    .breadcrumb a:hover{color:#fff}
+    .product-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:clamp(36px,6vw,82px);align-items:start}
+    .gallery{min-width:0}
+    .hero-frame{position:relative;background:radial-gradient(ellipse at 50% 40%,#242424 0,#101010 48%,#090909 100%);border:1px solid #242424;border-radius:22px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center}
+    .hero-frame:after{content:"SACCHI FLYIER";position:absolute;bottom:18px;right:20px;font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.38)}
+    .hero-image{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal;transition:opacity .2s,transform .45s}
+    .hero-frame:hover .hero-image{transform:scale(1.035)}
+    .thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:13px}
+    .thumb{border:1px solid #333;border-radius:12px;background:#111;aspect-ratio:1/1;overflow:hidden;cursor:pointer;padding:0;opacity:.7;transition:.2s}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .thumb:hover,.thumb.active{opacity:1;border-color:#fff}
+    .gallery-note{font-size:11px;color:#666;margin-top:12px;letter-spacing:.5px}
+    .details{padding-top:8px}
+    .eyebrow{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:18px}
+    h1{font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-1.7px;font-weight:800;max-width:600px}
+    .subtitle{font-size:15px;line-height:1.7;color:#aaa;margin-top:17px;max-width:520px}
+    .product-code{font-size:11px;letter-spacing:1px;color:#777;margin-top:18px}
+    .rule{height:1px;background:var(--line);margin:25px 0}
+    .price-label{font-size:10px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:8px}
+    .price{font-size:34px;font-weight:800;letter-spacing:-1px}
+    .price-note{font-size:12px;color:#888;line-height:1.6;margin-top:8px}
+    .field-label{display:block;font-size:12px;letter-spacing:1px;color:#ccc;margin-bottom:10px}
+    .select{width:100%;height:50px;background:#101010;border:1px solid #444;border-radius:10px;color:#fff;padding:0 14px;font-size:14px;outline:none}
+    .select:focus{border-color:#fff}
+    .shipping-info{font-size:12px;color:#999;line-height:1.65;margin-top:12px;min-height:38px}
+    .quantity-row{display:flex;align-items:center;justify-content:space-between;margin-top:25px}
+    .quantity-label{font-size:12px;color:#ccc;letter-spacing:1px}
+    .quantity{height:44px;display:flex;align-items:center;border:1px solid #444;border-radius:9px;overflow:hidden}
+    .quantity button{width:42px;height:44px;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer}
+    .quantity button:hover{background:#292929}
+    .quantity span{width:38px;text-align:center;font-size:14px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+    .action{min-height:54px;border-radius:9px;font-weight:800;letter-spacing:1px;font-size:12px;cursor:pointer;transition:.2s}
+    .add-cart{background:transparent;color:#fff;border:1px solid #777}
+    .add-cart:hover:not(:disabled){background:#fff;color:#000;border-color:#fff}
+    .buy-now{background:#fff;color:#000;border:1px solid #fff;box-shadow:0 8px 30px rgba(255,255,255,.09)}
+    .buy-now:hover:not(:disabled){background:#dcdcdc;transform:translateY(-2px)}
+    .action:disabled{opacity:.38;cursor:not-allowed}
+    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .trust-item{text-align:center;font-size:10px;color:#aaa;line-height:1.5}
+    .trust-item strong{display:block;color:#fff;font-size:11px;margin-bottom:4px}
+    .description{margin-top:32px}
+    .description h2{font-size:17px;letter-spacing:1px;margin-bottom:13px}
+    .description p{font-size:13px;line-height:1.9;color:#aaa}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:17px}
+    .spec{padding:12px 0;border-bottom:1px solid #222;font-size:12px;color:#888}
+    .spec strong{display:block;color:#eee;font-weight:600;margin-top:5px}
+    .reviews-anchor{display:inline-block;margin-top:20px;color:#ddd;font-size:12px;border-bottom:1px solid #777;padding-bottom:5px}
+    footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;font-size:12px;letter-spacing:.5px}
+    @media(max-width:850px){.product-layout{grid-template-columns:1fr;gap:36px}.details{padding-top:0}.page-wrap{padding-top:32px}.hero-frame{max-width:680px;margin:auto}}
+    @media(max-width:520px){.site-header{height:70px;padding:0 18px}.logo{font-size:16px;letter-spacing:2px}.back{font-size:11px;padding:9px 12px}.page-wrap{padding:25px 18px 60px}.product-layout{gap:28px}.hero-frame{border-radius:15px}.thumbs{gap:7px}.thumb{border-radius:8px}h1{font-size:31px}.price{font-size:30px}.actions{grid-template-columns:1fr}.trust-row{gap:5px}.trust-item{font-size:9px}.specs{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header"><a class="logo" href="index.html" aria-label="Sacchi Flyier home">SACCHI FLYIER</a><a class="back" href="streetwear.html">← BACK TO STREETWEAR</a></header>
+  <main class="page-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="streetwear.html">Streetwear</a> / Shoes</nav>
+    <section class="product-layout" aria-label="Product details">
+      <div class="gallery">
+        <div class="hero-frame"><img id="productMainImage" class="hero-image" src="https://cf.cjdropshipping.com/1622358347183.jpg" alt="Spring To Increase fashionable streetwear shoes" fetchpriority="high"></div>
+        <div class="thumbs" aria-label="Choose product photo">
+          <button class="thumb active" type="button" data-image="https://cf.cjdropshipping.com/1622358347183.jpg" aria-label="Show photo 1"><img src="https://cf.cjdropshipping.com/1622358347183.jpg" alt=""></button>
+          <button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/1622358347184.jpg" aria-label="Show photo 2"><img src="https://cf.cjdropshipping.com/1622358347184.jpg" alt=""></button>
+          <button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/1622358339603.jpg" aria-label="Show photo 3"><img src="https://cf.cjdropshipping.com/1622358339603.jpg" alt=""></button>
+          <button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/1622358331898.jpg" aria-label="Show photo 4"><img src="https://cf.cjdropshipping.com/1622358331898.jpg" alt=""></button>
+          <button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/1622358331899.jpg" aria-label="Show photo 5"><img src="https://cf.cjdropshipping.com/1622358331899.jpg" alt=""></button>
+        </div>
+        <p class="gallery-note">SELECT AN IMAGE TO VIEW THE SHOES FROM ANOTHER ANGLE</p>
+      </div>
+      <div class="details">
+        <p class="eyebrow">SACCHI FLYIER / STREETWEAR</p>
+        <h1>SPRING TO INCREASE STREETWEAR SHOES</h1>
+        <p class="subtitle">Sport-inspired casual sneakers with a clean, versatile streetwear look.</p>
+        <p class="product-code" id="variantSku">SELECT A COLOR AND SIZE TO VIEW ITS SKU</p>
+        <div class="rule"></div>
+        <p class="price-label">Your price</p>
+        <div class="price" id="productPrice" aria-live="polite">Select size and country</div>
+        <p class="price-note">Displayed USA price includes product cost, size-specific shipping and your $20 profit target. Payment gateway fees are not included.</p>
+        <div class="rule"></div>
+        <label class="field-label" for="color">SELECT COLOR</label>
+        <select class="select" id="color"><option value="Black">Black</option><option value="White">White</option></select>
+        <div style="height:16px"></div>
+        <label class="field-label" for="size">SELECT EU SIZE</label>
+        <select class="select" id="size"><option value="">Choose your size</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option></select>
+        <div style="height:16px"></div>
+        <label class="field-label" for="country">SHIPPING DESTINATION</label>
+        <select class="select" id="country"><option value="">Loading available destinations…</option></select>
+        <p class="shipping-info" id="shippingPrice" aria-live="polite">Choose your country to see shipping.</p>
+        <div class="quantity-row"><span class="quantity-label">QUANTITY</span><div class="quantity"><button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button><span id="quantity" aria-live="polite">1</span><button type="button" id="increaseQty" aria-label="Increase quantity">+</button></div></div>
+        <div class="actions"><button type="button" class="action add-cart" id="addCart" disabled>ADD TO CART</button><button type="button" class="action buy-now" id="buyNow" disabled>BUY NOW</button></div>
+        <div class="trust-row"><div class="trust-item"><strong>SECURE CHECKOUT</strong>Protected checkout flow</div><div class="trust-item"><strong>TRACKED DELIVERY</strong>Tracking when supplied</div><div class="trust-item"><strong>SUPPORT</strong>info@sacchiflyier.in</div></div>
+        <section class="description"><h2>PRODUCT DETAILS</h2>
+          <p>Fashionable unisex sports-casual shoes designed for everyday streetwear. The product listing describes a cloth/net upper, plastic sole, round toe and a middle heel measuring approximately 3–5 cm.</p>
+          <div class="specs"><div class="spec">COLORS<strong>Black / White</strong></div><div class="spec">SIZES<strong>EU 39–45</strong></div><div class="spec">UPPER<strong>Cloth / net</strong></div><div class="spec">SOLE<strong>Plastic</strong></div><div class="spec">TOE<strong>Round</strong></div><div class="spec">STYLE<strong>Sports casual</strong></div></div>
+          <p style="margin-top:15px">Supplier estimates: processing 1–3 days for 90% of orders; delivery 5–11 days for 62% of orders. Please check size and fit carefully before ordering.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <section class="sf-reviews" id="customer-reviews">
+<div class="sf-reviews-inner">
+<p class="section-label">CUSTOMER FEEDBACK</p><h2>Customer Reviews</h2>
+<p class="sf-reviews-intro">Have you purchased this product? Share your honest experience with the Sacchi Flyier community.</p>
+<div class="sf-review-summary"><div class="sf-review-score">—</div><div><div class="sf-review-stars" aria-label="No ratings yet">☆☆☆☆☆</div><div class="sf-review-count">No ratings yet for this product</div></div></div>
+<div class="sf-review-empty"><strong>No reviews published yet.</strong> Be the first customer to share a genuine review. Reviews are checked before publication.</div>
+<div class="sf-review-form-wrap"><h3>Write a Review</h3><p>Send your rating and feedback to our team. We may contact you to confirm your order before publishing it.</p>
+<form class="sf-review-form" data-sf-review-form data-product="Black Platform Streetwear Sneakers">
+<div><label for="sf-name-streetwear-2">Your name</label><input id="sf-name-streetwear-2" name="customerName" autocomplete="name" maxlength="80" required></div>
+<div><label for="sf-email-streetwear-2">Email address</label><input id="sf-email-streetwear-2" name="customerEmail" type="email" autocomplete="email" required></div>
+<div class="sf-full"><label for="sf-rating-streetwear-2">Your rating</label><input type="hidden" id="sf-rating-streetwear-2" name="rating" value=""><div class="sf-star-picker" role="radiogroup" aria-label="Choose a rating" data-rating-picker="sf-rating-streetwear-2"><button type="button" class="sf-star" data-value="1" aria-label="1 star">★</button><button type="button" class="sf-star" data-value="2" aria-label="2 stars">★</button><button type="button" class="sf-star" data-value="3" aria-label="3 stars">★</button><button type="button" class="sf-star" data-value="4" aria-label="4 stars">★</button><button type="button" class="sf-star" data-value="5" aria-label="5 stars">★</button><span class="sf-star-label">Select a rating</span></div></div>
+<div class="sf-full"><label for="sf-text-streetwear-2">Your review</label><textarea id="sf-text-streetwear-2" name="reviewText" minlength="10" maxlength="1500" placeholder="Tell us about your experience..." required></textarea></div>
+<div class="sf-full"><button type="submit">SUBMIT REVIEW</button><p class="sf-review-note" data-sf-review-status>Submitting opens your email app so you can send your review to Sacchi Flyier. Reviews are not published automatically.</p></div>
+</form></div></div></section>
+
+  <footer>© 2026 SACCHI FLYIER — FLY BEYOND LIMITS</footer>
+  <script src="cart.js"></script><script src="reviews.js"></script>
+<script>
+"use strict";
+const PRODUCT={id:"streetwear2",name:"Spring To Increase Streetwear Shoes",image:"https://cf.cjdropshipping.com/1622358347183.jpg",productCostUSD:13.27,profitUSD:20};
+const VARIANTS={
+ "Black":{"39":"CJNS115130208HS","40":"CJNS115130209IR","41":"CJNS115130210JQ","42":"CJNS115130211KP","43":"CJNS115130212LO","44":"CJNS115130213MN","45":"CJNS115130214NM"},
+ "White":{"39":"CJNS115130201AZ","40":"CJNS115130202BY","41":"CJNS115130203CX","42":"CJNS115130204DW","43":"CJNS115130205EV","44":"CJNS115130206FU","45":"CJNS115130207GT"}
+};
+const SHIPPING_BY_SIZE={"39":15.33,"40":15.48,"41":15.64,"42":15.78,"43":15.78,"44":16.10,"45":16.25};
+const api=window.SacchiCart,countrySelect=document.getElementById("country"),colorSelect=document.getElementById("color"),sizeSelect=document.getElementById("size");
+const skuEl=document.getElementById("variantSku"),priceEl=document.getElementById("productPrice"),shipEl=document.getElementById("shippingPrice");
+const qtyEl=document.getElementById("quantity"),addBtn=document.getElementById("addCart"),buyBtn=document.getElementById("buyNow");
+let quantity=1,selectedCode="",selectedCurrency="USD",selectedSku="",unitUSD=null,unitLocal=null,shipUSD=null;
+function unavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
+function updatePrice(){
+ selectedCode=countrySelect.value;const color=colorSelect.value,size=sizeSelect.value;
+ selectedSku=VARIANTS[color]?.[size]||"";
+ skuEl.textContent=selectedSku?"SKU: "+selectedSku:"Select a color and size to view its SKU";
+ unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
+ if(!size){priceEl.textContent="Select size and country";shipEl.textContent="Choose a size and destination to see the final price.";return}
+ if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Choose your shipping country to calculate the price.";return}
+ const country=api.COUNTRIES[selectedCode];if(!country){unavailable("Country details could not be loaded. Please refresh the page.");return}
+ if(selectedCode!=="US"){unavailable("Shipping for this destination is not confirmed yet. USA is the only supported destination for this product.");return}
+ shipUSD=SHIPPING_BY_SIZE[size];
+ const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2));
+ const converted=api.convertUSD(total,country.currency);
+ if(converted===null){unavailable("Reference exchange rate for "+country.currency+" is unavailable.");return}
+ selectedCurrency=country.currency;unitUSD=total;unitLocal=Number(converted.toFixed(2));
+ priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
+ shipEl.textContent="USA shipping for "+color+" EU "+size+": $"+shipUSD.toFixed(2)+". The same size-based shipping rate is applied to both colors as instructed. Processing estimate: 1–3 days; delivery estimate: 5–11 days (62% of orders).";
+ addBtn.disabled=buyBtn.disabled=false;
+}
+function populateCountries(){
+ const previous=api.getCountry();countrySelect.innerHTML='<option value="">Select your country</option>';
+ Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const option=document.createElement("option");option.value=code;option.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(option)});
+ countrySelect.value=api.COUNTRIES[previous]&&previous!=="IN"?previous:"US";updatePrice();
+}
+function selectedItem(){
+ const color=colorSelect.value,size=sizeSelect.value;
+ return{id:PRODUCT.id+"-"+selectedSku,productId:PRODUCT.id,name:PRODUCT.name,sku:selectedSku,color,size:"EU "+size,quantity,country:selectedCode,countryName:api.COUNTRIES[selectedCode]?.name||"",currency:selectedCurrency,unitPriceUSD:unitUSD,unitPriceLocal:unitLocal,shippingCostUSD:shipUSD,productCostUSD:PRODUCT.productCostUSD,profitUSD:PRODUCT.profitUSD,image:PRODUCT.image};
+}
+countrySelect.addEventListener("change",()=>{try{api.setCountry(countrySelect.value)}catch(e){}updatePrice()});
+colorSelect.addEventListener("change",updatePrice);sizeSelect.addEventListener("change",updatePrice);
+document.querySelectorAll(".thumb").forEach(button=>button.addEventListener("click",()=>{document.getElementById("productMainImage").src=button.dataset.image;document.querySelectorAll(".thumb").forEach(t=>t.classList.toggle("active",t===button))}));
+document.getElementById("increaseQty").addEventListener("click",()=>{quantity=Math.min(99,quantity+1);qtyEl.textContent=quantity});
+document.getElementById("decreaseQty").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);qtyEl.textContent=quantity});
+addBtn.addEventListener("click",()=>{if(unitUSD===null)return;try{api.add(selectedItem());alert("Product added to your cart.")}catch(e){alert(e.message||"Unable to add this product.")}});
+buyBtn.addEventListener("click",()=>{if(unitUSD===null)return;try{api.buyNow(selectedItem())}catch(e){alert(e.message||"Unable to continue to checkout.")}});
+(async()=>{await api.refreshCurrencyData();populateCountries()})();
+</script>
+</body>
+</html>
