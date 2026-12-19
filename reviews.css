@@ -320,3 +320,18 @@
     font-size: 28px;
   }
 }
+
+
+@media (max-width: 600px) {
+  .streetwear h2,
+  .accessories h2 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .streetwear p,
+  .accessories p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
