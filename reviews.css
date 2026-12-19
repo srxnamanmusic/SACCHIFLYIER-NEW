@@ -324,15 +324,17 @@
 
 /* STREETWEAR & ACCESSORIES — MOBILE */
 @media (max-width: 600px) {
-  .streetwear h2,
-  .accessories h2 {
-    font-size: 22px !important;
-    line-height: 1.2;
+
+  .section-heading h1 {
+    font-size: clamp(38px, 11vw, 54px) !important;
+    line-height: 0.95;
+    letter-spacing: -0.5px;
   }
 
-  .streetwear p,
-  .accessories p {
-    font-size: 13px !important;
+  .section-heading p {
+    font-size: 9px !important;
     line-height: 1.5;
+    letter-spacing: 1.2px;
   }
+
 }
