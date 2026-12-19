@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050505">
+<meta name="description" content="Shop the Black Streetwear Hoodie by Sacchi Flyier. Available in sizes XS to 5XL."><title>Black Streetwear Hoodie | Sacchi Flyier</title><link rel="stylesheet" href="reviews.css">
+<style>
+    :root{color-scheme:dark;--bg:#050505;--panel:#101010;--line:#292929;--muted:#a4a4a4;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .topline{height:3px;background:linear-gradient(90deg,#333,#fff,#333)}
+    .site-header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,5,5,.92);backdrop-filter:blur(14px);z-index:10}
+    .logo{font-size:20px;font-weight:800;letter-spacing:3px}
+    .back{font-size:13px;color:#ddd;border:1px solid #444;border-radius:30px;padding:11px 17px;transition:.2s}
+    .back:hover{background:#fff;color:#000}
+    .page-wrap{max-width:1240px;margin:0 auto;padding:54px 5.5% 90px}
+    .breadcrumb{font-size:12px;color:#777;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:28px}
+    .breadcrumb a:hover{color:#fff}
+    .product-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:clamp(36px,6vw,82px);align-items:start}
+    .gallery{min-width:0}
+    .hero-frame{position:relative;background:radial-gradient(ellipse at 50% 40%,#242424 0,#101010 48%,#090909 100%);border:1px solid #242424;border-radius:22px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center}
+    .hero-frame:after{content:"SACCHI FLYIER";position:absolute;bottom:18px;right:20px;font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.38)}
+    .hero-image{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal;transition:opacity .2s,transform .45s}
+    .hero-frame:hover .hero-image{transform:scale(1.035)}
+    .thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:13px}
+    .thumb{border:1px solid #333;border-radius:12px;background:#111;aspect-ratio:1/1;overflow:hidden;cursor:pointer;padding:0;opacity:.7;transition:.2s}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .thumb:hover,.thumb.active{opacity:1;border-color:#fff}
+    .gallery-note{font-size:11px;color:#666;margin-top:12px;letter-spacing:.5px}
+    .details{padding-top:8px}
+    .eyebrow{font-size:11px;letter-spacing:4px;color:#999;margin-bottom:18px}
+    h1{font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-1.7px;font-weight:800;max-width:600px}
+    .subtitle{font-size:15px;line-height:1.7;color:#aaa;margin-top:17px;max-width:520px}
+    .product-code{font-size:11px;letter-spacing:1px;color:#777;margin-top:18px}
+    .rule{height:1px;background:var(--line);margin:25px 0}
+    .price-label{font-size:10px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:8px}
+    .price{font-size:34px;font-weight:800;letter-spacing:-1px}
+    .price-note{font-size:12px;color:#888;line-height:1.6;margin-top:8px}
+    .field-label{display:block;font-size:12px;letter-spacing:1px;color:#ccc;margin-bottom:10px}
+    .select{width:100%;height:50px;background:#101010;border:1px solid #444;border-radius:10px;color:#fff;padding:0 14px;font-size:14px;outline:none}
+    .select:focus{border-color:#fff}
+    .shipping-info{font-size:12px;color:#999;line-height:1.65;margin-top:12px;min-height:38px}
+    .quantity-row{display:flex;align-items:center;justify-content:space-between;margin-top:25px}
+    .quantity-label{font-size:12px;color:#ccc;letter-spacing:1px}
+    .quantity{height:44px;display:flex;align-items:center;border:1px solid #444;border-radius:9px;overflow:hidden}
+    .quantity button{width:42px;height:44px;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer}
+    .quantity button:hover{background:#292929}
+    .quantity span{width:38px;text-align:center;font-size:14px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+    .action{min-height:54px;border-radius:9px;font-weight:800;letter-spacing:1px;font-size:12px;cursor:pointer;transition:.2s}
+    .add-cart{background:transparent;color:#fff;border:1px solid #777}
+    .add-cart:hover:not(:disabled){background:#fff;color:#000;border-color:#fff}
+    .buy-now{background:#fff;color:#000;border:1px solid #fff;box-shadow:0 8px 30px rgba(255,255,255,.09)}
+    .buy-now:hover:not(:disabled){background:#dcdcdc;transform:translateY(-2px)}
+    .action:disabled{opacity:.38;cursor:not-allowed}
+    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .trust-item{text-align:center;font-size:10px;color:#aaa;line-height:1.5}
+    .trust-item strong{display:block;color:#fff;font-size:11px;margin-bottom:4px}
+    .description{margin-top:32px}
+    .description h2{font-size:17px;letter-spacing:1px;margin-bottom:13px}
+    .description p{font-size:13px;line-height:1.9;color:#aaa}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:17px}
+    .spec{padding:12px 0;border-bottom:1px solid #222;font-size:12px;color:#888}
+    .spec strong{display:block;color:#eee;font-weight:600;margin-top:5px}
+    .reviews-anchor{display:inline-block;margin-top:20px;color:#ddd;font-size:12px;border-bottom:1px solid #777;padding-bottom:5px}
+    footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;font-size:12px;letter-spacing:.5px}
+    @media(max-width:850px){.product-layout{grid-template-columns:1fr;gap:36px}.details{padding-top:0}.page-wrap{padding-top:32px}.hero-frame{max-width:680px;margin:auto}}
+    @media(max-width:520px){.site-header{height:70px;padding:0 18px}.logo{font-size:16px;letter-spacing:2px}.back{font-size:11px;padding:9px 12px}.page-wrap{padding:25px 18px 60px}.product-layout{gap:28px}.hero-frame{border-radius:15px}.thumbs{gap:7px}.thumb{border-radius:8px}h1{font-size:31px}.price{font-size:30px}.actions{grid-template-columns:1fr}.trust-row{gap:5px}.trust-item{font-size:9px}.specs{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.color-options{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px}.color-choice{display:flex;flex-direction:column;align-items:center;gap:7px;padding:5px 7px;border:1px solid transparent;border-radius:10px;background:transparent;color:#ccc;font-size:12px;cursor:pointer}.color-choice.active{border-color:#fff;color:#fff}.color-swatch{display:block;width:28px;height:28px;border:1px solid #777;border-radius:50%;box-shadow:0 0 0 1px #333}.swatch-black{background:#080808}.swatch-blue{background:#2365bd}.swatch-pink{background:#ef9fbd}.swatch-white{background:#f5f5f5}.swatch-yellow{background:#f2d22e}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+</style></head><body><div class="topline"></div><header class="site-header"><a class="logo" href="index.html" aria-label="Sacchi Flyier home">SACCHI FLYIER</a><a class="back" href="streetwear.html">← BACK TO STREETWEAR</a></header>
+<main class="page-wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="streetwear.html">Streetwear</a> / Hoodies</nav><section class="product-layout" aria-label="Product details">
+<div class="gallery"><div class="hero-frame"><img id="productMainImage" class="hero-image" src="https://cf.cjdropshipping.com/quick/product/d5ad8011-f3d8-4272-a392-a8b915c218fc.jpg" alt="Black streetwear hoodie front view" fetchpriority="high"></div><div class="thumbs" aria-label="Choose product photo"><button class="thumb active" type="button" data-image="https://cf.cjdropshipping.com/quick/product/d5ad8011-f3d8-4272-a392-a8b915c218fc.jpg" aria-label="Show photo 1"><img src="https://cf.cjdropshipping.com/quick/product/d5ad8011-f3d8-4272-a392-a8b915c218fc.jpg" alt=""></button>
+<button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/quick/product/fd7f3fe2-8bab-4f35-b1bb-da5d2263cdfe.jpg" aria-label="Show photo 2"><img src="https://cf.cjdropshipping.com/quick/product/fd7f3fe2-8bab-4f35-b1bb-da5d2263cdfe.jpg" alt=""></button>
+<button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/quick/product/e17deecf-ff7a-4bbd-b116-2b56bf43a4c1.jpg" aria-label="Show photo 3"><img src="https://cf.cjdropshipping.com/quick/product/e17deecf-ff7a-4bbd-b116-2b56bf43a4c1.jpg" alt=""></button>
+<button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/quick/product/ae2621fa-3063-4e09-8e3a-f5f476b60eb8.jpg" aria-label="Show photo 4"><img src="https://cf.cjdropshipping.com/quick/product/ae2621fa-3063-4e09-8e3a-f5f476b60eb8.jpg" alt=""></button>
+<button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/quick/product/fe33c6d2-35f4-4d5f-b1dd-a0065283be5b.jpg" aria-label="Show photo 5"><img src="https://cf.cjdropshipping.com/quick/product/fe33c6d2-35f4-4d5f-b1dd-a0065283be5b.jpg" alt=""></button>
+<button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/quick/product/bbc8b867-ee14-4209-b97d-643ebc6aece9.jpg" aria-label="Show photo 6"><img src="https://cf.cjdropshipping.com/quick/product/bbc8b867-ee14-4209-b97d-643ebc6aece9.jpg" alt=""></button>
+<button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/quick/product/0ca622ee-30e2-4a1d-9bf4-b61543923971.jpg" aria-label="Show photo 7"><img src="https://cf.cjdropshipping.com/quick/product/0ca622ee-30e2-4a1d-9bf4-b61543923971.jpg" alt=""></button>
+<button class="thumb" type="button" data-image="https://cf.cjdropshipping.com/quick/product/cf1eea5d-a473-473f-8073-800b4916a1b1.jpg" aria-label="Show photo 8"><img src="https://cf.cjdropshipping.com/quick/product/cf1eea5d-a473-473f-8073-800b4916a1b1.jpg" alt=""></button></div><p class="gallery-note">SELECT AN IMAGE TO VIEW THE HOODIE FROM ANOTHER ANGLE</p></div>
+<div class="details"><p class="eyebrow">SACCHI FLYIER / STREETWEAR</p><h1>BLACK STREETWEAR HOODIE</h1><p class="subtitle">A clean, casual hooded sweatshirt with a relaxed streetwear look.</p><p class="product-code" id="variantSku">CHOOSE A SIZE TO VIEW ITS SKU</p><div class="rule"></div><p class="price-label">Your price</p><div class="price" id="productPrice">Select size</div><p class="price-note">Price includes product cost, confirmed USA shipping for the selected size and your $20 profit target. Payment gateway fees are not included.</p><div class="rule"></div>
+<label class="field-label">COLOR</label><div class="color-options" id="colorOptions" aria-label="Choose hoodie color"><button type="button" class="color-choice active" data-color="Black" aria-label="Black" aria-pressed="true"><span class="color-swatch swatch-black"></span><span>Black</span></button><button type="button" class="color-choice" data-color="Blue" aria-label="Blue" aria-pressed="false"><span class="color-swatch swatch-blue"></span><span>Blue</span></button><button type="button" class="color-choice" data-color="Pink" aria-label="Pink" aria-pressed="false"><span class="color-swatch swatch-pink"></span><span>Pink</span></button><button type="button" class="color-choice" data-color="White" aria-label="White" aria-pressed="false"><span class="color-swatch swatch-white"></span><span>White</span></button><button type="button" class="color-choice" data-color="Yellow" aria-label="Yellow" aria-pressed="false"><span class="color-swatch swatch-yellow"></span><span>Yellow</span></button></div><label class="field-label" for="size">SELECT SIZE</label><select class="select" id="size"><option value="">Choose your size</option><option value="XS">XS</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option><option value="4XL">4XL</option><option value="5XL">5XL</option></select><div style="height:16px"></div><label class="field-label" for="country">SHIPPING DESTINATION</label><select class="select" id="country"><option value="US">United States (USD)</option></select><p class="shipping-info" id="shippingPrice">Choose a size to see its USA shipping and final price.</p>
+<div class="quantity-row"><span class="quantity-label">QUANTITY</span><div class="quantity"><button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button><span id="quantity" aria-live="polite">1</span><button type="button" id="increaseQty" aria-label="Increase quantity">+</button></div></div><div class="actions"><button type="button" class="action add-cart" id="addCart" disabled>ADD TO CART</button><button type="button" class="action buy-now" id="buyNow" disabled>BUY NOW</button></div>
+<div class="trust-row"><div class="trust-item"><strong>SECURE CHECKOUT</strong>Protected checkout flow</div><div class="trust-item"><strong>TRACKED DELIVERY</strong>Tracking when supplied</div><div class="trust-item"><strong>SUPPORT</strong>info@sacchiflyier.in</div></div><section class="description"><h2>PRODUCT DETAILS</h2><p>Casual long-sleeve hooded sweatshirt made with polyester fabric. The CJ listing offers several colors and sizes; this Sacchi Flyier page currently offers Black Hoodie in sizes XS–5XL with confirmed USA shipping.</p><div class="specs"><div class="spec">COLORS<strong>Black, Blue, Pink, White, Yellow</strong></div><div class="spec">SIZES<strong>XS–5XL</strong></div><div class="spec">FABRIC<strong>Polyester (Terylene)</strong></div><div class="spec">SLEEVE<strong>Long sleeve</strong></div><div class="spec">STYLE<strong>Japanese / Korean casual</strong></div><div class="spec">FIT NOTE<strong>Asian sizing may run small</strong></div></div><p style="margin-top:15px">Supplier estimates: processing 1–3 days for 90% of orders; delivery 5–11 days for 62% of orders. CJ notes Asian sizes may run 1–2 sizes smaller than European and American sizing. Check size chart and allow 2–3 cm measurement variation.</p></section></div></section></main>
+<section class="sf-reviews" id="customer-reviews">
+<div class="sf-reviews-inner">
+<p class="section-label">CUSTOMER FEEDBACK</p><h2>Customer Reviews</h2>
+<p class="sf-reviews-intro">Have you purchased this product? Share your honest experience with the Sacchi Flyier community.</p>
+<div class="sf-review-summary"><div class="sf-review-score">—</div><div><div class="sf-review-stars" aria-label="No ratings yet">☆☆☆☆☆</div><div class="sf-review-count">No ratings yet for this product</div></div></div>
+<div class="sf-review-empty"><strong>No reviews published yet.</strong> Be the first customer to share a genuine review. Reviews are checked before publication.</div>
+<div class="sf-review-form-wrap"><h3>Write a Review</h3><p>Send your rating and feedback to our team. We may contact you to confirm your order before publishing it.</p>
+<form class="sf-review-form" data-sf-review-form data-product="Black Streetwear Hoodie">
+<div><label for="sf-name-streetwear-3">Your name</label><input id="sf-name-streetwear-3" name="customerName" autocomplete="name" maxlength="80" required></div>
+<div><label for="sf-email-streetwear-3">Email address</label><input id="sf-email-streetwear-3" name="customerEmail" type="email" autocomplete="email" required></div>
+<div class="sf-full"><label for="sf-rating-streetwear-3">Your rating</label><input type="hidden" id="sf-rating-streetwear-3" name="rating" value=""><div class="sf-star-picker" role="radiogroup" aria-label="Choose a rating" data-rating-picker="sf-rating-streetwear-3"><button type="button" class="sf-star" data-value="1" aria-label="1 star">★</button><button type="button" class="sf-star" data-value="2" aria-label="2 stars">★</button><button type="button" class="sf-star" data-value="3" aria-label="3 stars">★</button><button type="button" class="sf-star" data-value="4" aria-label="4 stars">★</button><button type="button" class="sf-star" data-value="5" aria-label="5 stars">★</button><span class="sf-star-label">Select a rating</span></div></div>
+<div class="sf-full"><label for="sf-text-streetwear-3">Your review</label><textarea id="sf-text-streetwear-3" name="reviewText" minlength="10" maxlength="1500" placeholder="Tell us about your experience..." required></textarea></div>
+<div class="sf-full"><button type="submit">SUBMIT REVIEW</button><p class="sf-review-note" data-sf-review-status>Submitting opens your email app so you can send your review to Sacchi Flyier. Reviews are not published automatically.</p></div>
+</form></div></div></section>
+<footer>© 2026 SACCHI FLYIER — FLY BEYOND LIMITS</footer><script src="cart.js"></script><script src="reviews.js"></script>
+<script>
+"use strict";
+
+const PRODUCT = {
+  id: "streetwear3",
+  name: "Streetwear Hoodie",
+  productCostUSD: 5.03,
+  profitUSD: 20,
+  image: "https://cf.cjdropshipping.com/quick/product/d5ad8011-f3d8-4272-a392-a8b915c218fc.jpg"
+};
+
+const VARIANTS = {
+  XS:  { sku: "CJLS281993037KP", weight: 300, shipping: 8.10 },
+  S:   { sku: "CJLS281993038LO", weight: 310, shipping: 8.25 },
+  M:   { sku: "CJLS281993039MN", weight: 320, shipping: 8.39 },
+  L:   { sku: "CJLS281993040NM", weight: 446, shipping: 10.25 },
+  XL:  { sku: "CJLS281993041OL", weight: 340, shipping: 8.69 },
+  "2XL": { sku: "CJLS281993042PK", weight: 350, shipping: 8.84 },
+  "3XL": { sku: "CJLS281993043QJ", weight: 360, shipping: 8.98 },
+  "4XL": { sku: "CJLS281993044RI", weight: 370, shipping: 9.12 },
+  "5XL": { sku: "CJLS281993045SH", weight: 380, shipping: 9.28 }
+};
+
+const COLOR_DATA = {
+  Black:  { image: "https://cf.cjdropshipping.com/quick/product/cf1eea5d-a473-473f-8073-800b4916a1b1.jpg", skus: ["CJLS281993037KP","CJLS281993038LO","CJLS281993039MN","CJLS281993040NM","CJLS281993041OL","CJLS281993042PK","CJLS281993043QJ","CJLS281993044RI","CJLS281993045SH"] },
+  Blue:   { image: "https://cf.cjdropshipping.com/quick/product/0ca622ee-30e2-4a1d-9bf4-b61543923971.jpg", skus: ["CJLS281993028BY","CJLS281993029CX","CJLS281993030DW","CJLS281993031EV","CJLS281993032FU","CJLS281993033GT","CJLS281993034HS","CJLS281993035IR","CJLS281993036JQ"] },
+  Pink:   { image: "https://cf.cjdropshipping.com/quick/product/bbc8b867-ee14-4209-b97d-643ebc6aece9.jpg", skus: ["CJLS281993019SH","CJLS281993020TG","CJLS281993021UF","CJLS281993022VE","CJLS281993023WD","CJLS281993024XC","CJLS281993025YB","CJLS281993026ZA","CJLS281993027AZ"] },
+  White:  { image: "https://cf.cjdropshipping.com/quick/product/fe33c6d2-35f4-4d5f-b1dd-a0065283be5b.jpg", skus: ["CJLS281993010JQ","CJLS281993011KP","CJLS281993012LO","CJLS281993013MN","CJLS281993014NM","CJLS281993015OL","CJLS281993016PK","CJLS281993017QJ","CJLS281993018RI"] },
+  Yellow: { image: "https://cf.cjdropshipping.com/quick/product/ae2621fa-3063-4e09-8e3a-f5f476b60eb8.jpg", skus: ["CJLS281993001AZ","CJLS281993002BY","CJLS281993003CX","CJLS281993004DW","CJLS281993005EV","CJLS281993006FU","CJLS281993007GT","CJLS281993008HS","CJLS281993009IR"] }
+};
+const SIZE_ORDER = ["XS","S","M","L","XL","2XL","3XL","4XL","5XL"];
+let selectedColor = "Black";
+
+const cart = window.SacchiCart;
+const sizeSelect = document.getElementById("size");
+const skuDisplay = document.getElementById("variantSku");
+const priceDisplay = document.getElementById("productPrice");
+const shippingDisplay = document.getElementById("shippingPrice");
+const quantityDisplay = document.getElementById("quantity");
+const addCartButton = document.getElementById("addCart");
+const buyNowButton = document.getElementById("buyNow");
+
+let quantity = 1;
+let selectedVariant = null;
+let unitPriceUSD = null;
+let unitPriceLocal = null;
+let currency = "USD";
+
+function setUnavailable(title, message) {
+  unitPriceUSD = null;
+  unitPriceLocal = null;
+  addCartButton.disabled = true;
+  buyNowButton.disabled = true;
+  priceDisplay.textContent = title;
+  shippingDisplay.textContent = message;
+}
+
+function updateProductSelection() {
+  const size = sizeSelect.value;
+  const sizeIndex = SIZE_ORDER.indexOf(size);
+  const colorData = COLOR_DATA[selectedColor];
+  const blackRate = VARIANTS[size];
+  selectedVariant = sizeIndex >= 0 && colorData
+    ? { sku: colorData.skus[sizeIndex], weight: blackRate ? blackRate.weight : null,
+        shipping: selectedColor === "Black" && blackRate ? blackRate.shipping : null }
+    : null;
+
+  skuDisplay.textContent = selectedVariant ? "SKU: " + selectedVariant.sku : "Choose a size to view its SKU";
+
+  if (!selectedVariant) {
+    setUnavailable("Select size", "Choose a size to see availability.");
+    return;
+  }
+
+  if (selectedColor !== "Black") {
+    setUnavailable("Shipping rate unavailable", "CJ confirms this color and size, but USA shipping has not yet been confirmed for it. Please contact us before ordering.");
+    return;
+  }
+
+  const usa = cart.COUNTRIES && cart.COUNTRIES.US;
+  if (!usa) {
+    setUnavailable("Price unavailable", "Currency details could not be loaded. Please refresh the page.");
+    return;
+  }
+
+  const shippingUSD = selectedVariant.shipping;
+  const totalUSD = Number((PRODUCT.productCostUSD + shippingUSD + PRODUCT.profitUSD).toFixed(2));
+  const convertedPrice = cart.convertUSD(totalUSD, usa.currency);
+
+  if (convertedPrice === null || !Number.isFinite(Number(convertedPrice))) {
+    setUnavailable("Price unavailable", "USD currency formatting is temporarily unavailable.");
+    return;
+  }
+
+  currency = usa.currency;
+  unitPriceUSD = totalUSD;
+  unitPriceLocal = Number(Number(convertedPrice).toFixed(2));
+  priceDisplay.textContent = cart.formatMoney(unitPriceLocal, currency);
+  shippingDisplay.textContent = "USA shipping: $" + shippingUSD.toFixed(2) +
+    " · Product: $" + PRODUCT.productCostUSD.toFixed(2) +
+    " · CJ total: $" + (PRODUCT.productCostUSD + shippingUSD).toFixed(2) +
+    " · Your $20 profit is included. Weight: " + selectedVariant.weight + " g.";
+  addCartButton.disabled = false;
+  buyNowButton.disabled = false;
+}
+
+function buildCartItem() {
+  if (!selectedVariant || unitPriceUSD === null) return null;
+
+  return {
+    id: PRODUCT.id + "-" + selectedVariant.sku,
+    productId: PRODUCT.id,
+    name: PRODUCT.name + " - " + selectedColor,
+    sku: selectedVariant.sku,
+    color: selectedColor,
+    size: sizeSelect.value,
+    quantity: quantity,
+    country: "US",
+    countryName: "United States",
+    currency: currency,
+    unitPriceUSD: unitPriceUSD,
+    unitPriceLocal: unitPriceLocal,
+    shippingCostUSD: selectedVariant.shipping,
+    productCostUSD: PRODUCT.productCostUSD,
+    profitUSD: PRODUCT.profitUSD,
+    image: PRODUCT.image
+  };
+}
+
+document.querySelectorAll(".thumb").forEach(function (thumbnail) {
+  thumbnail.addEventListener("click", function () {
+    document.getElementById("productMainImage").src = thumbnail.dataset.image;
+
+    document.querySelectorAll(".thumb").forEach(function (item) {
+      item.classList.toggle("active", item === thumbnail);
+    });
+  });
+});
+
+document.querySelectorAll(".color-choice").forEach(function (button) {
+  button.addEventListener("click", function () {
+    selectedColor = button.dataset.color;
+    document.querySelectorAll(".color-choice").forEach(function (item) {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    const image = COLOR_DATA[selectedColor].image;
+    document.getElementById("mainProductImage").src = image;
+    document.querySelectorAll(".thumb").forEach(function (thumb) {
+      thumb.classList.toggle("active", thumb.dataset.image === image);
+    });
+    updateProductSelection();
+  });
+});
+
+sizeSelect.addEventListener("change", updateProductSelection);
+
+document.getElementById("increaseQty").addEventListener("click", function () {
+  quantity = Math.min(99, quantity + 1);
+  quantityDisplay.textContent = quantity;
+});
+
+document.getElementById("decreaseQty").addEventListener("click", function () {
+  quantity = Math.max(1, quantity - 1);
+  quantityDisplay.textContent = quantity;
+});
+
+addCartButton.addEventListener("click", function () {
+  const item = buildCartItem();
+  if (!item) return;
+
+  try {
+    cart.add(item);
+    alert("Product added to your cart.");
+  } catch (error) {
+    alert(error.message || "Unable to add this product.");
+  }
+});
+
+buyNowButton.addEventListener("click", function () {
+  const item = buildCartItem();
+  if (!item) return;
+
+  try {
+    cart.buyNow(item);
+  } catch (error) {
+    alert(error.message || "Unable to continue to checkout.");
+  }
+});
+
+(async function initializeProductPage() {
+  try {
+    await cart.refreshCurrencyData();
+    updateProductSelection();
+  } catch (error) {
+    setUnavailable(
+      "Price unavailable",
+      "Pricing could not be loaded. Please refresh the page and try again."
+    );
+  }
+})();
+</script>
+</body>
+</html>
