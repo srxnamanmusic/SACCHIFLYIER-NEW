@@ -372,7 +372,7 @@
             method:"POST",
             headers:{
               "Content-Type":"application/json",
-              "apikey":"sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG",
+              "apikey":"sb_publishable_Jjh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG",
               "Prefer":"return=minimal"
             },
             body:JSON.stringify(payload)
