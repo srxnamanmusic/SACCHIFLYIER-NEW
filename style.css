@@ -1517,3 +1517,13 @@ select:focus-visible {
 
 /* Reviews are intentionally not styled here.
    Keep all review-specific styles in reviews.css. */
+
+
+/* CUSTOMER ACCOUNT LINK */
+.nav-actions .account-link{
+  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--sf-line);border-radius:50%;background:#111;color:#fff;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.nav-actions .account-link svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-actions .account-link:hover{transform:translateY(-2px);border-color:var(--sf-gold,#c7ad7a);background:var(--sf-gold,#c7ad7a);color:#050505}
