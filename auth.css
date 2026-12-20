@@ -14,3 +14,7 @@
 .auth-footer{min-height:70px;border-top:1px solid var(--line);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#8e8b84;font-size:11px}.auth-footer a{color:#eee;text-decoration:none;font-weight:900;letter-spacing:2px}
 @media(max-width:760px){.auth-main{padding-top:38px}.auth-grid{grid-template-columns:1fr;gap:18px}.auth-card{padding:28px 24px}.auth-header{height:68px}.brand-mark{width:36px;height:36px}.auth-footer{flex-direction:column;justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Single-screen layout for separate sign-up and login pages */
+.auth-grid.single{grid-template-columns:minmax(0,560px);justify-content:center}
+@media(max-width:760px){.auth-grid.single{grid-template-columns:minmax(0,1fr)}}
