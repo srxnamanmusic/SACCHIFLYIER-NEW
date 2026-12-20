@@ -9,7 +9,40 @@
     product1: "Chain Earrings",
     product2: "Fleece Zip-Up Jacket",
     product3: "E-Ink Screen Phone Case",
-    product4: "NARY Skeleton Mechanical Watch"
+    product4: "NARY Skeleton Mechanical Watch",
+
+    fashion1: "Men's Loose-Fitting Lapel Button-Down Shirt",
+    fashion2: "Men's Graffiti Letter Short Sleeve T-Shirt",
+    fashion3: "Distressed Cotton High-Street Graphic T-Shirt",
+    fashion4: "European And American High-End Professional Suit Set",
+    fashion5: "Men's Loose-Fit Summer Casual Shorts",
+    fashion6: "Men's Waffle-Weave Half-Zip Hoodie",
+    fashion7: "2026 New Plaid Medium-Length Woolen Coat",
+    fashion8: "New Floral-Cuffed Top and Wide-Leg Pants Set",
+    fashion9: "Artificial Wool-Look Korean-Style Necktie",
+    fashion10: "Black Casual Linen Shirt",
+    fashion11: "Fashion Mini Backpack",
+    fashion12: "Handbag Outdoor Fashion Cloth Bag",
+
+    streetwear1: "Mud-Dyed Brown Embroidered Jacket",
+    streetwear2: "Black Platform Streetwear Sneakers",
+    streetwear3: "Black Streetwear Hoodie",
+    streetwear4: "Check Streetwear Blazer Jacket",
+    streetwear5: "Streetwear Navy Blue Cropped Baseball Jacket",
+    streetwear6: "American-Style Distressed Corduroy Pants",
+
+    accessories1: "Gym Dumbbell Necklace",
+    accessories2: "New Design Men's Wallets",
+    accessories3: "Men's Polarized Driving Sunglasses",
+    accessories4: "Men's Stainless Steel Link Chain",
+    accessories5: "Angel Vintage Fashion Metal Key Chain",
+    accessories6: "Transparent TPU Phone Case",
+    accessories7: "Pulse Hot Compress Rechargeable Neck Massager",
+    accessories8: "Bluetooth Mobile Photo Mini Thermal Printer",
+    accessories9: "Women's V-Neck Sportswear Top and Wide-Leg Pants Set",
+    accessories10: "Electronic Digital Measuring Ruler",
+    accessories11: "Stainless Steel Kitchen Peeler",
+    accessories12: "Black HY300 Portable Smart Projector"
   };
 
   const PRODUCT_IDS = Object.keys(PRODUCTS);
