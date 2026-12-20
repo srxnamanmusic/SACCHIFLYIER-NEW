@@ -375,6 +375,7 @@
 
         const isHomepage =
           form.dataset.reviewMode === "all" ||
+          productId === "homepage" ||
           productId === "sacchi flyier homepage";
 
         if (root) {
