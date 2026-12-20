@@ -368,21 +368,17 @@
         if (button) { button.disabled = true; button.textContent = "Sending..."; }
         contactStatus.textContent = "Sending your message...";
         try {
-          const response = await fetch("https://bpkrlruhgcrxdphidixc.supabase.co/rest/v1/contact_enquiries", {
+          const response = await fetch("https://sacchiflyier-admin.amansransran3.workers.dev/api/contact", {
             method:"POST",
-            headers:{
-              "Content-Type":"application/json",
-              "apikey":"sb_publishable_Jjh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG",
-              "Prefer":"return=minimal"
-            },
-            body:JSON.stringify(payload)
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({...payload,website:contactTrap.value})
           });
-          if (!response.ok) {
-            const detail = await response.json().catch(() => ({}));
-            throw new Error(detail.message || detail.details || "Unable to send your message. Please try again.");
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || !result.success) {
+            throw new Error(result.error || result.message || "Unable to send your message. Please try again.");
           }
           contactForm.reset();
-          contactStatus.textContent = "Thank you. Your message has been sent successfully.";
+          contactStatus.textContent = result.message || "Thank you. Your message has been sent successfully.";
         } catch (error) {
           console.error("Contact form submission error:", error);
           contactStatus.textContent = error.message || "Unable to send your message right now. Please try again later.";
