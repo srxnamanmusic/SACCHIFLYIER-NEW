@@ -325,6 +325,74 @@
       });
     }
 
+    /* CONTACT ENQUIRIES — SUPABASE */
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+      let contactStatus = contactForm.querySelector(".contact-status");
+      if (!contactStatus) {
+        contactStatus = document.createElement("p");
+        contactStatus.className = "contact-status";
+        contactStatus.setAttribute("role", "status");
+        contactStatus.setAttribute("aria-live", "polite");
+        contactForm.appendChild(contactStatus);
+      }
+      let contactTrap = contactForm.querySelector('[name="website"]');
+      if (!contactTrap) {
+        contactTrap = document.createElement("input");
+        contactTrap.type = "text";
+        contactTrap.name = "website";
+        contactTrap.tabIndex = -1;
+        contactTrap.autocomplete = "off";
+        contactTrap.setAttribute("aria-hidden", "true");
+        Object.assign(contactTrap.style, {position:"absolute",left:"-9999px",width:"1px",height:"1px"});
+        contactForm.appendChild(contactTrap);
+      }
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (contactTrap.value) return;
+        const f = new FormData(contactForm);
+        const payload = {
+          name:String(f.get("name")||"").trim(),
+          country_code:String(f.get("country_code")||"").trim(),
+          phone:String(f.get("phone")||"").trim(),
+          email:String(f.get("email")||"").trim(),
+          subject:String(f.get("subject")||"").trim(),
+          message:String(f.get("message")||"").trim()
+        };
+        if (!payload.name || !payload.country_code || !payload.phone || !payload.email || !payload.message) {
+          contactStatus.textContent = "Please complete all required fields.";
+          return;
+        }
+        const button = contactForm.querySelector('button[type="submit"]');
+        const original = button ? button.textContent : "";
+        if (button) { button.disabled = true; button.textContent = "Sending..."; }
+        contactStatus.textContent = "Sending your message...";
+        try {
+          const response = await fetch("https://bpkrlruhgcrxdphidixc.supabase.co/rest/v1/contact_enquiries", {
+            method:"POST",
+            headers:{
+              "Content-Type":"application/json",
+              "apikey":"sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG",
+              "Authorization":"Bearer sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG",
+              "Prefer":"return=minimal"
+            },
+            body:JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            const detail = await response.json().catch(() => ({}));
+            throw new Error(detail.message || detail.details || "Unable to send your message. Please try again.");
+          }
+          contactForm.reset();
+          contactStatus.textContent = "Thank you. Your message has been sent successfully.";
+        } catch (error) {
+          console.error("Contact form submission error:", error);
+          contactStatus.textContent = error.message || "Unable to send your message right now. Please try again later.";
+        } finally {
+          if (button) { button.disabled = false; button.textContent = original; }
+        }
+      });
+    }
+
     /* SERVICE WORKER */
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
