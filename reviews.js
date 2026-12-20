@@ -31,6 +31,13 @@
     streetwear5: "Streetwear Navy Blue Cropped Baseball Jacket",
     streetwear6: "American-Style Distressed Corduroy Pants",
 
+    streetwear7: "Frameless Diamond Punk Sunglasses",
+    streetwear8: "Yellow Casual Streetwear Shirt",
+    streetwear9: "Blue Denim Cargo Shorts",
+    streetwear10: "Letter-Print Wide-Leg Casual Pants",
+    streetwear11: "Vintage American-Style Leather Jacket",
+    streetwear12: "Loose-Fit Wide-Leg Streetwear Sweatpants",
+
     accessories1: "Gym Dumbbell Necklace",
     accessories2: "New Design Men's Wallets",
     accessories3: "Men's Polarized Driving Sunglasses",
