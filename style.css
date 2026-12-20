@@ -1526,4 +1526,4 @@ select:focus-visible {
   transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
 }
 .nav-actions .account-link svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.nav-actions .account-link:hover{transform:translateY(-2px);border-color:var(--sf-gold,#c7ad7a);background:var(--sf-gold,#c7ad7a);color:#050505}
+.nav-actions .account-link:hover{transform:translateY(-2px);border-color:#fff;background:#fff;color:#050505}
