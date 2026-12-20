@@ -2,7 +2,7 @@
 "use strict";
 (() => {
   const SUPABASE_URL = "https://bpkrlruhgcrxdphidixc.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Jjh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG";
   const message = document.getElementById("authMessage");
   const showMessage = (text, type="") => { if(message){message.textContent=text;message.className="auth-message"+(type?" "+type:"");} };
   const remember = document.getElementById("rememberMe");
