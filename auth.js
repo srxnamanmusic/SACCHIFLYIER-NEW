@@ -1,238 +1,29 @@
-
-/* ==========================================
-   SACCHI FLYIER
-   CUSTOMER AUTHENTICATION SYSTEM
-   Supabase Authentication
-   ========================================== */
-
+/* Sacchi Flyier customer authentication — Supabase Auth */
 "use strict";
-
-// ==========================================
-// SUPABASE CONFIGURATION
-// ==========================================
-
-const SUPABASE_URL = "https://bpkrlruhgcrxdphidixc.supabase.co";
-
-// Paste your own Publishable key between the quotes.
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Jjh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG";
-
-if (
-  !window.supabase ||
-  !SUPABASE_URL ||
-  SUPABASE_PUBLISHABLE_KEY === "sb_publishable_Jjh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG"
-) {
-  console.error("Sacchi Flyier: Supabase configuration is incomplete.");
-}
-
-const authClient =
-  window.supabase &&
-  SUPABASE_PUBLISHABLE_KEY !== "bpkrlruhgcrxdphidixc"
-    ? window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-      )
-    : null;
-
-
-// ==========================================
-// SHARED MESSAGE FUNCTION
-// ==========================================
-
-function showAuthMessage(message, type = "") {
-  const messageBox = document.getElementById("authMessage");
-
-  if (!messageBox) return;
-
-  messageBox.textContent = message;
-  messageBox.className = "auth-message";
-
-  if (type) {
-    messageBox.classList.add(type);
-  }
-}
-
-
-// ==========================================
-// SUPABASE CONFIGURATION CHECK
-// ==========================================
-
-function checkAuthConfiguration() {
-  if (!authClient) {
-    showAuthMessage(
-      "Authentication setup is incomplete. Please try again later.",
-      "error"
-    );
-
-    return false;
-  }
-
-  return true;
-}
-
-
-// ==========================================
-// CUSTOMER SIGNUP
-// ==========================================
-
-const signupForm = document.getElementById("signupForm");
-
-if (signupForm) {
-  signupForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    if (!checkAuthConfiguration()) return;
-
-    const fullName =
-      document.getElementById("fullName").value.trim();
-
-    const email =
-      document.getElementById("email").value.trim();
-
-    const password =
-      document.getElementById("password").value;
-
-    const confirmPassword =
-      document.getElementById("confirmPassword").value;
-
-    const signupButton =
-      document.getElementById("signupButton");
-
-    if (password.length < 8) {
-      showAuthMessage(
-        "Password must contain at least 8 characters.",
-        "error"
-      );
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      showAuthMessage(
-        "Your passwords do not match.",
-        "error"
-      );
-      return;
-    }
-
-    signupButton.disabled = true;
-    signupButton.textContent = "Creating Account...";
-
-    showAuthMessage("Please wait...");
-
-    try {
-      const { data, error } = await authClient.auth.signUp({
-        email: email,
-        password: password,
-
-        options: {
-          data: {
-            full_name: fullName
-          },
-
-          emailRedirectTo:
-            "https://sacchiflyier.in/account.html"
-        }
-      });
-
-      if (error) throw error;
-
-      if (data.session) {
-        showAuthMessage(
-          "Account created successfully! Redirecting...",
-          "success"
-        );
-
-        window.location.href = "account.html";
-      } else {
-        showAuthMessage(
-          "Registration successful! Please check your email and click the confirmation link before logging in.",
-          "success"
-        );
-
-        signupForm.reset();
-      }
-
-    } catch (error) {
-      console.error("Signup error:", error);
-
-      showAuthMessage(
-        error.message || "Unable to create your account.",
-        "error"
-      );
-
-    } finally {
-      signupButton.disabled = false;
-      signupButton.textContent = "Create Account";
-    }
+(() => {
+  const SUPABASE_URL = "https://bpkrlruhgcrxdphidixc.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG";
+  const message = document.getElementById("authMessage");
+  const showMessage = (text, type="") => { if(message){message.textContent=text;message.className="auth-message"+(type?" "+type:"");} };
+  const remember = document.getElementById("rememberMe");
+  const sessionStorageAdapter = {getItem:key=>sessionStorage.getItem(key),setItem:(key,value)=>sessionStorage.setItem(key,value),removeItem:key=>sessionStorage.removeItem(key)};
+  const client = window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:remember?.checked?localStorage:sessionStorageAdapter}});
+  const busy=(button,on,label)=>{if(!button)return;button.disabled=on;if(on){button.dataset.label=button.textContent;button.textContent=label;}else{button.textContent=button.dataset.label||label;}};
+  if(!client){showMessage("Account services are temporarily unavailable. Please try again later.","error");return;}
+  document.querySelectorAll("[data-toggle-password]").forEach(button=>button.addEventListener("click",()=>{const input=document.getElementById(button.dataset.togglePassword);if(!input)return;const visible=input.type==="password";input.type=visible?"text":"password";button.textContent=visible?"Hide":"Show";button.setAttribute("aria-label",visible?"Hide password":"Show password");}));
+  document.getElementById("signupForm")?.addEventListener("submit",async event=>{
+    event.preventDefault();const name=document.getElementById("fullName").value.trim(),email=document.getElementById("signupEmail").value.trim(),password=document.getElementById("signupPassword").value,confirm=document.getElementById("confirmPassword").value,button=document.getElementById("signupButton");
+    if(password.length<8){showMessage("Password must contain at least 8 characters.","error");return;}if(password!==confirm){showMessage("Your passwords do not match.","error");return;}
+    busy(button,true,"Creating Account...");showMessage("Creating your account...");
+    try{const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://sacchiflyier.in/login.html"}});if(error)throw error;if(data.session){showMessage("Your account is ready. Welcome to Sacchi Flyier.","success");window.location.href="index.html";}else{showMessage("Registration successful. Check your email and confirm your address before logging in.","success");event.target.reset();}}
+    catch(error){showMessage(error.message||"Unable to create your account.","error");}finally{busy(button,false,"Create Account");}
   });
-}
-
-
-// ==========================================
-// CUSTOMER LOGIN
-// ==========================================
-
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm) {
-  loginForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    if (!checkAuthConfiguration()) return;
-
-    const email =
-      document.getElementById("email").value.trim();
-
-    const password =
-      document.getElementById("password").value;
-
-    const loginButton =
-      document.getElementById("loginButton");
-
-    loginButton.disabled = true;
-    loginButton.textContent = "Logging In...";
-
-    showAuthMessage("Checking your account...");
-
-    try {
-      const { data, error } =
-        await authClient.auth.signInWithPassword({
-          email: email,
-          password: password
-        });
-
-      if (error) throw error;
-
-      if (!data.session) {
-        throw new Error("Login could not be completed. Please try again.");
-      }
-
-      showAuthMessage(
-        "Login successful! Welcome to Sacchi Flyier.",
-        "success"
-      );
-
-      window.location.href = "account.html";
-
-    } catch (error) {
-      console.error("Login error:", error);
-
-      showAuthMessage(
-        error.message || "Login failed. Please check your details.",
-        "error"
-      );
-
-    } finally {
-      loginButton.disabled = false;
-      loginButton.textContent = "Log In";
-    }
+  document.getElementById("loginForm")?.addEventListener("submit",async event=>{
+    event.preventDefault();const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value,button=document.getElementById("loginButton");
+    busy(button,true,"Logging In...");showMessage("Checking your account...");
+    try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!data.session)throw new Error("Login could not be completed. Please try again.");showMessage("Login successful. Welcome back.","success");window.location.href="index.html";}
+    catch(error){showMessage(error.message||"Login failed. Check your email and password.","error");}finally{busy(button,false,"Log In");}
   });
-}
-
-
-// ==========================================
-// END OF CUSTOMER AUTHENTICATION
-// ==========================================
-
-// This file handles customer authentication only.
-// It does not modify admin authentication,
-// product pages, checkout, reviews or newsletter.
+  document.getElementById("forgotPassword")?.addEventListener("click",async()=>{const email=document.getElementById("loginEmail").value.trim();if(!email){showMessage("Enter your email address in the Login section first.","error");document.getElementById("loginEmail").focus();return;}showMessage("Sending password reset email...");try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:"https://sacchiflyier.in/login.html"});if(error)throw error;showMessage("If an account exists for this email, a password reset link has been sent.","success");}catch(error){showMessage(error.message||"Unable to send the reset email.","error");}});
+  document.getElementById("year").textContent=String(new Date().getFullYear());
+})();
