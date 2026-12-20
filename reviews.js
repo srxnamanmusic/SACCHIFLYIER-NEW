@@ -6,6 +6,7 @@
   const API_BASE = "https://sacchi-flyier-reviews-tr3t.onrender.com";
 
   const PRODUCTS = {
+    homepage: "Sacchi Flyier Homepage",
     product1: "Chain Earrings",
     product2: "Fleece Zip-Up Jacket",
     product3: "E-Ink Screen Phone Case",
@@ -283,23 +284,9 @@
     try {
       let reviews = [];
 
-      if (isHomepage) {
-        const results = await Promise.all(
-          PRODUCT_IDS.map(function (id) {
-            return fetchProductReviews(id);
-          })
-        );
-
-        reviews = results.flat();
-
-        reviews.sort(function (a, b) {
-          return new Date(b.created_at || 0) -
-            new Date(a.created_at || 0);
-        });
-
-      } else {
-        reviews = await fetchProductReviews(productId);
-      }
+      // The homepage has its own review identity and only loads
+      // reviews submitted from the homepage form.
+      reviews = await fetchProductReviews(productId);
 
       renderReviews(root, reviews, isHomepage);
 
@@ -447,15 +434,6 @@
             if (status) {
               status.textContent =
                 "This product review form has an invalid product ID.";
-            }
-
-            return;
-          }
-
-          if (isHomepage) {
-            if (status) {
-              status.textContent =
-                "Please submit your review from the product page you purchased.";
             }
 
             return;
