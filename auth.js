@@ -24,6 +24,33 @@
     try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!data.session)throw new Error("Login could not be completed. Please try again.");showMessage("Login successful. Welcome back.","success");window.location.href="index.html";}
     catch(error){showMessage(error.message||"Login failed. Check your email and password.","error");}finally{busy(button,false,"Log In");}
   });
-  document.getElementById("forgotPassword")?.addEventListener("click",async()=>{const email=document.getElementById("loginEmail").value.trim();if(!email){showMessage("Enter your email address in the Login section first.","error");document.getElementById("loginEmail").focus();return;}showMessage("Sending password reset email...");try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:"https://sacchiflyier.in/login.html"});if(error)throw error;showMessage("If an account exists for this email, a password reset link has been sent.","success");}catch(error){showMessage(error.message||"Unable to send the reset email.","error");}});
+  document.getElementById("forgotPassword")?.addEventListener("click",async()=>{const email=document.getElementById("loginEmail").value.trim();if(!email){showMessage("Enter your email address in the Login section first.","error");document.getElementById("loginEmail").focus();return;}showMessage("Sending password reset email...");try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:"https://sacchiflyier.in/reset-password.html"});if(error)throw error;showMessage("If an account exists for this email, a password reset link has been sent.","success");}catch(error){showMessage(error.message||"Unable to send the reset email.","error");}});
+
+  const resetForm=document.getElementById("resetPasswordForm");
+  if(resetForm){
+    let recoveryReady=false;
+    const setRecoveryReady=()=>{recoveryReady=true;resetForm.hidden=false;showMessage("Choose a new password for your Sacchi Flyier account.");};
+    client.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session)setRecoveryReady();});
+    if(window.location.hash.includes("error=")||new URLSearchParams(window.location.search).has("error")){showMessage("This password reset link is invalid or expired. Please request a new one from the login page.","error");}
+    resetForm.addEventListener("submit",async event=>{
+      event.preventDefault();
+      if(!recoveryReady){showMessage("Open this page using the latest password reset link from your email.","error");return;}
+      const password=document.getElementById("newPassword").value;
+      const confirm=document.getElementById("confirmNewPassword").value;
+      const button=document.getElementById("resetPasswordButton");
+      if(password.length<8){showMessage("Your new password must contain at least 8 characters.","error");return;}
+      if(password!==confirm){showMessage("Your passwords do not match.","error");return;}
+      busy(button,true,"Updating Password...");
+      try{
+        const {error}=await client.auth.updateUser({password});
+        if(error)throw error;
+        showMessage("Your password has been updated successfully. Redirecting to login...","success");
+        recoveryReady=false;
+        await client.auth.signOut();
+        setTimeout(()=>{window.location.href="login.html?password-updated=1";},1200);
+      }catch(error){showMessage(error.message||"Unable to update your password. Please try again.","error");}
+      finally{busy(button,false,"Reset Password");}
+    });
+  }
   document.getElementById("year").textContent=String(new Date().getFullYear());
 })();
