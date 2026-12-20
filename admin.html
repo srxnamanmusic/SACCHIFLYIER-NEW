@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Sacchi Flyier administration dashboard.">
+  <title>Sacchi Flyier Admin</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">S</span>
+      <span>SACCHI <b>FLYIER</b><small>ADMIN CONTROL</small></span>
+    </a>
+
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="nav-menu">
+      <a class="nav-link active" href="#overview">▦ Overview</a>
+      <a class="nav-link" href="#payments">⇄ Payments</a>
+    </nav>
+
+    <p class="nav-label">CUSTOMER MANAGEMENT</p>
+    <nav class="nav-menu">
+      <a class="nav-link" href="#reviews">★ Customer reviews</a>
+      <a class="nav-link" href="#settings">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="demo-note">
+        <span class="demo-dot"></span>
+        <div>
+          <b>PAYMENTS NOT CONNECTED</b>
+          <small>No payment provider linked</small>
+        </div>
+      </div>
+      <a class="back-link" href="index.html">← Back to Sacchi Flyier</a>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <header class="topbar">
+      <button class="mobile-menu" id="menuButton" aria-label="Open navigation">☰</button>
+      <div>
+        <p class="eyebrow">SACCHI FLYIER / ADMINISTRATION</p>
+        <h1>Dashboard</h1>
+      </div>
+      <div class="top-actions">
+        <span class="status-pill" id="connectionStatus">Reviews: Not connected</span>
+        <div class="avatar">SF</div>
+      </div>
+    </header>
+
+    <section class="welcome-row" id="overview">
+      <div>
+        <p class="muted">ADMIN OVERVIEW</p>
+        <h2>Welcome to Sacchi Flyier Admin.</h2>
+        <p class="subtext">Manage customer reviews and monitor store services.</p>
+      </div>
+    </section>
+
+    <section class="content-card" id="payments">
+      <p class="muted">PAYMENT MANAGEMENT</p>
+      <h2>Payments — Not Connected</h2>
+      <p class="subtext">
+        No payment provider is currently connected to this dashboard.
+        Payment processing, transaction records and payment links are not
+        available yet.
+      </p>
+      <div class="setting-line">
+        <span>Payment provider</span>
+        <b>Not connected</b>
+      </div>
+      <div class="setting-line">
+        <span>Transaction records</span>
+        <b>Unavailable</b>
+      </div>
+      <div class="setting-line">
+        <span>Payment links</span>
+        <b>Unavailable</b>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="reviewStatistics">
+      <article class="stat-card">
+        <p>Total customer reviews</p>
+        <h3 id="statTotalReviews">—</h3>
+        <small>All review statuses</small>
+      </article>
+
+      <article class="stat-card">
+        <p>Average rating</p>
+        <h3 id="statAverageRating">—</h3>
+        <small>Approved reviews</small>
+      </article>
+
+      <article class="stat-card">
+        <p>Pending reviews</p>
+        <h3 id="statPendingReviews">—</h3>
+        <small>Awaiting moderation</small>
+      </article>
+
+      <article class="stat-card">
+        <p>Approved reviews</p>
+        <h3 id="statApprovedReviews">—</h3>
+        <small>Published reviews</small>
+      </article>
+    </section>
+
+    <section class="content-card reviews-card" id="reviews">
+      <div class="card-heading">
+        <div>
+          <p class="muted">CUSTOMER MANAGEMENT</p>
+          <h2>Customer reviews</h2>
+          <p class="subtext">Review submissions and manage publication.</p>
+        </div>
+        <button class="outline-btn" id="refreshReviews">↻ Refresh</button>
+      </div>
+
+      <div class="login-panel" id="loginPanel">
+        <h3>Administrator authentication</h3>
+        <p>Enter your administrator API key to access customer reviews.</p>
+        <form id="loginForm">
+          <label for="adminKey">Admin API key</label>
+          <input id="adminKey" type="password"
+            placeholder="Enter ADMIN_API_KEY"
+            autocomplete="current-password" required>
+          <button class="primary-btn" type="submit" id="loginButton">
+            Connect securely
+          </button>
+        </form>
+        <p class="helper-text" id="loginMessage">
+          Your key is not included in the website source code.
+        </p>
+      </div>
+
+      <div id="reviewManager" hidden>
+        <div class="review-toolbar">
+          <div class="review-filters" id="reviewFilters">
+            <button class="filter-btn active" data-status="pending">
+              Pending <span id="pendingReviewsCount">0</span>
+            </button>
+            <button class="filter-btn" data-status="approved">Approved</button>
+            <button class="filter-btn" data-status="rejected">Rejected</button>
+          </div>
+          <button class="outline-btn" id="exportReviews">↓ Export reviews</button>
+        </div>
+
+        <div id="reviewMessage" class="message" role="status"></div>
+        <div id="reviewsList" class="reviews-list">
+          <p class="empty-state">Connect to load reviews.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card" id="settings">
+      <p class="muted">ACCOUNT</p>
+      <h2>Store settings</h2>
+      <div class="setting-line">
+        <span>Business</span>
+        <b>Sacchi Flyier</b>
+      </div>
+      <div class="setting-line">
+        <span>Dashboard</span>
+        <b>Admin</b>
+      </div>
+      <div class="setting-line">
+        <span>Payment provider</span>
+        <b>Not connected</b>
+      </div>
+      <div class="setting-line">
+        <span>Reviews API</span>
+        <b id="apiSetting">Disconnected</b>
+      </div>
+      <button class="outline-btn logout-btn" id="logoutButton" hidden>
+        Log out of reviews
+      </button>
+    </section>
+
+    <footer class="page-footer">
+      SACCHI FLYIER <span>•</span> INTERNAL ADMIN DASHBOARD
+    </footer>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
