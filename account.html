@@ -50,6 +50,7 @@
 <a class="nav-active" href="#overview"><span>◈ &nbsp; Overview</span>›</a>
 <a href="#orders"><span>▣ &nbsp; Your Orders</span>›</a>
 <a href="#details"><span>♙ &nbsp; Account Details</span>›</a>
+<a href="#addresses"><span>⌂ &nbsp; Saved Addresses</span>›</a>
 <a href="index.html#shop"><span>⌑ &nbsp; Continue Shopping</span>›</a>
 <a href="#close-account"><span>× &nbsp; Close Account</span>›</a>
 </nav>
@@ -60,10 +61,10 @@
 <div class="account-grid"><div class="account-item"><small>ACCOUNT NAME</small><strong id="customerName">—</strong></div><div class="account-item"><small>EMAIL ADDRESS</small><strong id="customerEmail">—</strong></div><div class="account-item"><small>ACCOUNT STATUS</small><strong id="customerStatus">—</strong></div><div class="account-item"><small>MEMBERSHIP</small><strong>SACCHI FLYIER CUSTOMER</strong></div></div>
 </section>
 <section class="account-panel" id="orders"><p class="eyebrow">PURCHASES & DELIVERY</p><h2>YOUR ORDERS</h2><p class="account-muted">Review your purchases and delivery updates here.</p>
-<div class="order-empty"><div class="order-icon" aria-hidden="true">▤</div><strong>Order history is not connected yet</strong><p>Our current checkout is in test mode and does not create or save orders or collect payments. Once live payment and order processing are connected, your confirmed purchases and tracking updates can appear here.</p></div>
+<div id="customerOrders"><div class="order-empty"><div class="order-icon" aria-hidden="true">▤</div><strong>Loading your orders...</strong><p>Your confirmed purchases and delivery updates will appear here.</p></div></div>
 <div class="account-actions"><a href="index.html#shop">Explore the Store</a></div>
 </section>
-<section class="account-panel" id="details"><p class="eyebrow">YOUR INFORMATION</p><h2>ACCOUNT DETAILS</h2><p class="account-muted">Your registered account information.</p><div class="account-grid"><div class="account-item"><small>FULL NAME</small><strong id="detailsName">—</strong></div><div class="account-item"><small>REGISTERED EMAIL</small><strong id="detailsEmail">—</strong></div></div></section>
+<section class="account-panel" id="details"><p class="eyebrow">YOUR INFORMATION</p><h2>ACCOUNT DETAILS</h2><p class="account-muted">Your registered account information.</p><div class="account-grid"><div class="account-item"><small>FULL NAME</small><strong id="detailsName">—</strong></div><div class="account-item"><small>REGISTERED EMAIL</small><strong id="detailsEmail">—</strong></div><div class="account-item"><small>PHONE NUMBER</small><strong id="detailsPhone">Not added</strong></div></div><form id="profileForm" class="account-form" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px"><div><label for="editFullName">Full Name</label><input id="editFullName" maxlength="100" required></div><div><label for="editPhone">Phone Number</label><input id="editPhone" type="tel" maxlength="30"></div><div style="grid-column:1/-1"><button type="submit" class="secondary" id="saveProfileButton">Save Details</button></div></form></section><section class="account-panel" id="addresses"><p class="eyebrow">DELIVERY INFORMATION</p><h2>SAVED ADDRESSES</h2><p class="account-muted">Manage your delivery addresses.</p><div id="savedAddresses"></div><form id="addressForm" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px"><div><label for="addrName">Full Name</label><input id="addrName" required maxlength="100"></div><div><label for="addrPhone">Phone Number</label><input id="addrPhone" type="tel" maxlength="30"></div><div style="grid-column:1/-1"><label for="addrLine1">Address Line 1</label><input id="addrLine1" required maxlength="200"></div><div style="grid-column:1/-1"><label for="addrLine2">Address Line 2 (optional)</label><input id="addrLine2" maxlength="200"></div><div><label for="addrCity">City</label><input id="addrCity" required maxlength="100"></div><div><label for="addrState">State / Province</label><input id="addrState" maxlength="100"></div><div><label for="addrPostal">Postal Code</label><input id="addrPostal" maxlength="30"></div><div><label for="addrCountry">Country</label><input id="addrCountry" required maxlength="100"></div><label style="grid-column:1/-1"><input id="addrDefault" type="checkbox" style="width:auto"> Set as default address</label><div style="grid-column:1/-1"><button type="submit" id="saveAddressButton">Save Address</button></div></form></section>
 <section class="account-panel" id="close-account"><p class="eyebrow">ACCOUNT CONTROL</p><h2>CLOSE ACCOUNT</h2><p class="account-muted">If you no longer wish to use Sacchi Flyier, you can request permanent closure of your customer account.</p>
 <div class="order-empty"><div class="order-icon" aria-hidden="true">⚠</div><strong>Before you continue</strong><p>Account closure is a permanent request. We will verify your request before deleting your account and associated personal data, subject to applicable legal and transaction-record retention requirements. Do not use this option if you only want to log out.</p></div>
 <div class="account-actions"><button class="secondary" id="closeAccountButton" type="button">Request Account Closure</button></div>
@@ -77,8 +78,9 @@
 (() => {
 "use strict";
 const URL="https://bpkrlruhgcrxdphidixc.supabase.co";
-const KEY="sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cng";
+const KEY="sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG";
 const message=document.getElementById("accountMessage");
+let currentUserId=null;
 document.getElementById("year").textContent=String(new Date().getFullYear());
 const client=window.supabase?.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 if(!client){message.textContent="Account services are temporarily unavailable. Please try again.";return;}
@@ -86,15 +88,80 @@ if(!client){message.textContent="Account services are temporarily unavailable. P
 try{
 const {data:{session},error}=await client.auth.getSession();if(error)throw error;
 if(!session){window.location.replace("login.html?next=account.html");return;}
-const user=session.user,name=user.user_metadata?.full_name||"Customer",email=user.email||"—";
+const user=session.user;currentUserId=user.id;const name=user.user_metadata?.full_name||"Customer",email=user.email||"—";
 document.getElementById("sideName").textContent=name;document.getElementById("sideEmail").textContent=email;
 document.getElementById("welcomeTitle").textContent="WELCOME, "+name.toUpperCase();
 document.getElementById("customerName").textContent=name;document.getElementById("detailsName").textContent=name;
 document.getElementById("customerEmail").textContent=email;document.getElementById("detailsEmail").textContent=email;
 document.getElementById("customerStatus").textContent=user.email_confirmed_at?"EMAIL VERIFIED":"EMAIL NOT VERIFIED";
-document.getElementById("accountLayout").hidden=false;message.textContent="";
+document.getElementById("accountLayout").hidden=false;
+const profileResult=await client.from("profiles").select("full_name,phone").eq("id",user.id).maybeSingle();
+if(profileResult.error) throw profileResult.error;
+const profile=profileResult.data||{};
+const fullName=profile.full_name||name;
+document.getElementById("customerName").textContent=fullName;
+document.getElementById("detailsName").textContent=fullName;
+document.getElementById("welcomeTitle").textContent="WELCOME, "+fullName.toUpperCase();
+document.getElementById("detailsPhone").textContent=profile.phone||"Not added";
+document.getElementById("editFullName").value=fullName;
+document.getElementById("editPhone").value=profile.phone||"";
+await loadCustomerAddresses(client,user.id);
+await loadCustomerOrders(client,user.id);
+message.textContent="";
 }catch(error){message.textContent=error.message||"Unable to load your account. Please try again.";}
 })();
+async function loadCustomerAddresses(client,userId){
+ const target=document.getElementById("savedAddresses");
+ const {data,error}=await client.from("addresses").select("*").eq("user_id",userId).order("is_default",{ascending:false}).order("created_at",{ascending:false});
+ if(error) throw error;
+ target.replaceChildren();
+ if(!data||!data.length){const empty=document.createElement("div");empty.className="order-empty";empty.textContent="You have not saved a delivery address yet.";target.append(empty);return;}
+ data.forEach(address=>{
+  const card=document.createElement("div");card.className="account-item";card.style.marginTop="12px";
+  const heading=document.createElement("strong");heading.textContent=address.full_name+(address.is_default?" — DEFAULT":"");
+  const details=document.createElement("p");details.className="account-muted";details.textContent=[address.phone,address.address_line1,address.address_line2,address.city,address.state,address.postal_code,address.country].filter(Boolean).join(", ");
+  const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="Delete Address";
+  remove.addEventListener("click",async()=>{if(!confirm("Delete this saved address?"))return;const result=await client.from("addresses").delete().eq("id",address.id).eq("user_id",userId);if(result.error){message.textContent=result.error.message;return;}await loadCustomerAddresses(client,userId);message.textContent="Address deleted.";});
+  card.append(heading,details,remove);target.append(card);
+ });
+}
+async function loadCustomerOrders(client,userId){
+ const target=document.getElementById("customerOrders");
+ const {data,error}=await client.from("orders").select("id,order_number,order_status,payment_status,total,currency,tracking_number,tracking_url,created_at,order_items(product_name,quantity,unit_price)").eq("user_id",userId).order("created_at",{ascending:false});
+ target.replaceChildren();
+ if(error){target.textContent="Unable to load orders right now.";return;}
+ if(!data||!data.length){const empty=document.createElement("div");empty.className="order-empty";empty.innerHTML="<strong>No confirmed orders yet</strong><p>Your orders will appear here after secure payment and order processing are connected.</p>";target.append(empty);return;}
+ data.forEach(order=>{
+  const card=document.createElement("div");card.className="account-item";card.style.marginTop="12px";
+  const heading=document.createElement("strong");heading.textContent="ORDER "+order.order_number;
+  const details=document.createElement("p");details.className="account-muted";details.textContent="Date: "+new Date(order.created_at).toLocaleDateString()+" · Status: "+(order.order_status||"Pending")+" · Payment: "+(order.payment_status||"Pending")+" · Total: "+(order.currency||"USD")+" "+Number(order.total||0).toFixed(2);
+  card.append(heading,details);
+  (order.order_items||[]).forEach(item=>{const p=document.createElement("p");p.className="account-muted";p.textContent=item.product_name+" × "+item.quantity;card.append(p);});
+  if(order.tracking_number){const p=document.createElement("p");p.className="account-muted";p.textContent="Tracking: "+order.tracking_number;card.append(p);}
+  if(order.tracking_url){const a=document.createElement("a");a.href=order.tracking_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Track Shipment";card.append(a);}
+  target.append(card);
+ });
+}
+document.getElementById("profileForm").addEventListener("submit",async event=>{
+ event.preventDefault();const button=document.getElementById("saveProfileButton");button.disabled=true;
+ const full_name=document.getElementById("editFullName").value.trim();const phone=document.getElementById("editPhone").value.trim();
+ try{
+  const {error}=await client.from("profiles").update({full_name,phone,updated_at:new Date().toISOString()}).eq("id",currentUserId);
+  if(error)throw error;
+  const {error:metaError}=await client.auth.updateUser({data:{full_name}});if(metaError)throw metaError;
+  document.getElementById("customerName").textContent=full_name;document.getElementById("detailsName").textContent=full_name;document.getElementById("detailsPhone").textContent=phone||"Not added";document.getElementById("welcomeTitle").textContent="WELCOME, "+full_name.toUpperCase();document.getElementById("sideName").textContent=full_name;message.textContent="Your details have been saved.";
+ }catch(error){message.textContent=error.message||"Unable to save details.";}finally{button.disabled=false;}
+});
+document.getElementById("addressForm").addEventListener("submit",async event=>{
+ event.preventDefault();const button=document.getElementById("saveAddressButton");button.disabled=true;
+ try{
+  const {data:existing,error:readError}=await client.from("addresses").select("id").eq("user_id",currentUserId);if(readError)throw readError;
+  const isDefault=document.getElementById("addrDefault").checked||!existing.length;
+  if(isDefault&&existing.length){const {error}=await client.from("addresses").update({is_default:false}).eq("user_id",currentUserId);if(error)throw error;}
+  const {error}=await client.from("addresses").insert({user_id:currentUserId,full_name:document.getElementById("addrName").value.trim(),phone:document.getElementById("addrPhone").value.trim(),address_line1:document.getElementById("addrLine1").value.trim(),address_line2:document.getElementById("addrLine2").value.trim(),city:document.getElementById("addrCity").value.trim(),state:document.getElementById("addrState").value.trim(),postal_code:document.getElementById("addrPostal").value.trim(),country:document.getElementById("addrCountry").value.trim(),is_default:isDefault});
+  if(error)throw error;event.target.reset();await loadCustomerAddresses(client,currentUserId);message.textContent="Address saved.";
+ }catch(error){message.textContent=error.message||"Unable to save address.";}finally{button.disabled=false;}
+});
 document.getElementById("closeAccountButton").addEventListener("click",()=>{
 const email=client.auth.getUser().then(({data,error})=>{
 if(error){message.textContent="Unable to verify your account. Please sign in again.";return;}
