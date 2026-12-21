@@ -51,6 +51,7 @@
 <a href="#orders"><span>▣ &nbsp; Your Orders</span>›</a>
 <a href="#details"><span>♙ &nbsp; Account Details</span>›</a>
 <a href="index.html#shop"><span>⌑ &nbsp; Continue Shopping</span>›</a>
+<a href="#close-account"><span>× &nbsp; Close Account</span>›</a>
 </nav>
 <div class="account-actions"><button class="secondary" id="logoutButton" type="button">Log Out</button></div>
 </aside>
@@ -63,6 +64,11 @@
 <div class="account-actions"><a href="index.html#shop">Explore the Store</a></div>
 </section>
 <section class="account-panel" id="details"><p class="eyebrow">YOUR INFORMATION</p><h2>ACCOUNT DETAILS</h2><p class="account-muted">Your registered account information.</p><div class="account-grid"><div class="account-item"><small>FULL NAME</small><strong id="detailsName">—</strong></div><div class="account-item"><small>REGISTERED EMAIL</small><strong id="detailsEmail">—</strong></div></div></section>
+<section class="account-panel" id="close-account"><p class="eyebrow">ACCOUNT CONTROL</p><h2>CLOSE ACCOUNT</h2><p class="account-muted">If you no longer wish to use Sacchi Flyier, you can request permanent closure of your customer account.</p>
+<div class="order-empty"><div class="order-icon" aria-hidden="true">⚠</div><strong>Before you continue</strong><p>Account closure is a permanent request. We will verify your request before deleting your account and associated personal data, subject to applicable legal and transaction-record retention requirements. Do not use this option if you only want to log out.</p></div>
+<div class="account-actions"><button class="secondary" id="closeAccountButton" type="button">Request Account Closure</button></div>
+<p class="account-muted" style="margin-top:12px">This will open an email addressed to info@sacchiflyier.in. Your account will not be deleted automatically when you click the button.</p>
+</section>
 </div>
 </div>
 </main>
@@ -89,6 +95,18 @@ document.getElementById("customerStatus").textContent=user.email_confirmed_at?"E
 document.getElementById("accountLayout").hidden=false;message.textContent="";
 }catch(error){message.textContent=error.message||"Unable to load your account. Please try again.";}
 })();
+document.getElementById("closeAccountButton").addEventListener("click",()=>{
+const email=client.auth.getUser().then(({data,error})=>{
+if(error){message.textContent="Unable to verify your account. Please sign in again.";return;}
+const address=data.user?.email||"";
+if(!address){message.textContent="We could not identify your account email. Please contact support.";return;}
+const subject=encodeURIComponent("Request to Close My Sacchi Flyier Account");
+const body=encodeURIComponent("Hello Sacchi Flyier Support,\\n\\nI request permanent closure of my Sacchi Flyier customer account.\\n\\nRegistered email: "+address+"\\n\\nPlease verify my identity and confirm when the account closure and applicable data deletion are complete.\\n\\nThank you.");
+if(window.confirm("Are you sure you want to request permanent closure of your Sacchi Flyier account? This will open your email app. Your account will remain active until the request is verified and processed.")){
+window.location.href="mailto:info@sacchiflyier.in?subject="+subject+"&body="+body;
+}
+});
+});
 document.getElementById("logoutButton").addEventListener("click",async()=>{
 const button=document.getElementById("logoutButton");button.disabled=true;button.textContent="Logging Out...";
 const {error}=await client.auth.signOut();if(error){message.textContent=error.message;button.disabled=false;button.textContent="Log Out";return;}
