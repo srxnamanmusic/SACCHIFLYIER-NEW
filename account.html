@@ -103,8 +103,6 @@ document.getElementById("customerName").textContent=fullName;
 document.getElementById("detailsName").textContent=fullName;
 document.getElementById("welcomeTitle").textContent="WELCOME, "+fullName.toUpperCase();
 document.getElementById("detailsPhone").textContent=profile.phone||"Not added";
-document.getElementById("editFullName").value=fullName;
-document.getElementById("editPhone").value=profile.phone||"";
 await loadCustomerAddresses(client,user.id);
 await loadCustomerOrders(client,user.id);
 message.textContent="";
@@ -159,6 +157,7 @@ document.getElementById("profileForm").addEventListener("submit",async event=>{
   const {error:metaError}=await client.auth.updateUser({data:{full_name}});
   if(metaError)throw metaError;
   document.getElementById("customerName").textContent=full_name;document.getElementById("detailsName").textContent=full_name;document.getElementById("detailsPhone").textContent=phone||"Not added";document.getElementById("welcomeTitle").textContent="WELCOME, "+full_name.toUpperCase();document.getElementById("sideName").textContent=full_name;
+  document.getElementById("editFullName").value="";document.getElementById("editPhone").value="";
   feedback.textContent="Your details have been saved successfully.";
  }catch(error){feedback.textContent=error.message||"Unable to save details. Please try again.";}
  finally{button.disabled=false;button.textContent="Save Details";}
