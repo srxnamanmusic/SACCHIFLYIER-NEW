@@ -8,7 +8,7 @@
   // Use the same persistent browser storage on login, signup, and account pages.
   // The account page uses Supabase default localStorage; mixing sessionStorage
   // here can make the account page see a missing or stale session.
-  const client = window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const client = window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}});
   const busy=(button,on,label)=>{if(!button)return;button.disabled=on;if(on){button.dataset.label=button.textContent;button.textContent=label;}else{button.textContent=button.dataset.label||label;}};
   if(!client){showMessage("Account services are temporarily unavailable. Please try again later.","error");return;}
   document.querySelectorAll("[data-toggle-password]").forEach(button=>button.addEventListener("click",()=>{const input=document.getElementById(button.dataset.togglePassword);if(!input)return;const visible=input.type==="password";input.type=visible?"text":"password";button.textContent=visible?"Hide":"Show";button.setAttribute("aria-label",visible?"Hide password":"Show password");}));
