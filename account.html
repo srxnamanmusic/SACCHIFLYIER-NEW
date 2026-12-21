@@ -82,7 +82,7 @@ const KEY="sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG";
 const message=document.getElementById("accountMessage");
 let currentUserId=null;
 document.getElementById("year").textContent=String(new Date().getFullYear());
-const client=window.supabase?.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const client=window.supabase?.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{headers:{apikey:KEY}}});
 if(!client){message.textContent="Account services are temporarily unavailable. Please try again.";return;}
 (async()=>{
 try{
