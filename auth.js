@@ -21,7 +21,7 @@
   document.getElementById("loginForm")?.addEventListener("submit",async event=>{
     event.preventDefault();const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value,button=document.getElementById("loginButton");
     busy(button,true,"Logging In...");showMessage("Checking your account...");
-    try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!data.session)throw new Error("Login could not be completed. Please try again.");showMessage("Login successful. Welcome back.","success");window.location.href="index.html";}
+    try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!data.session)throw new Error("Login could not be completed. Please try again.");showMessage("Login successful. Welcome back.","success");window.location.replace("account.html");}
     catch(error){showMessage(error.message||"Login failed. Check your email and password.","error");}finally{busy(button,false,"Log In");}
   });
   document.getElementById("forgotPassword")?.addEventListener("click",async()=>{const email=document.getElementById("loginEmail").value.trim();if(!email){showMessage("Enter your email address in the Login section first.","error");document.getElementById("loginEmail").focus();return;}showMessage("Sending password reset email...");try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:"https://sacchiflyier.in/reset-password.html"});if(error)throw error;showMessage("If an account exists for this email, a password reset link has been sent.","success");}catch(error){showMessage(error.message||"Unable to send the reset email.","error");}});
