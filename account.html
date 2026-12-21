@@ -1,67 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070707">
 <title>My Account | Sacchi Flyier</title>
 <meta name="description" content="Manage your Sacchi Flyier customer account.">
 <link rel="stylesheet" href="auth.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-.account-wrap{width:min(920px,calc(100% - 32px));margin:64px auto; color:#f5f5f5}
-.account-panel{background:#101010;border:1px solid #292929;padding:30px;border-radius:12px}
-.account-panel h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px;letter-spacing:.04em}
-.account-muted{color:#aaa}.account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:28px 0}
-.account-item{border:1px solid #292929;border-radius:8px;padding:18px}.account-item small{display:block;color:#999;margin-bottom:8px}
-.account-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.account-actions a,.account-actions button{background:#fff;color:#000;border:0;border-radius:5px;padding:12px 18px;font-weight:700;text-decoration:none;cursor:pointer}
-.account-actions .secondary{background:transparent;color:#fff;border:1px solid #555}
-#accountMessage{color:#bbb;margin-top:18px}
+.account-wrap{width:min(1120px,calc(100% - 36px));margin:46px auto 70px}
+.account-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.account-heading h1{font:900 clamp(42px,7vw,72px)/.9 'Barlow Condensed',sans-serif;letter-spacing:.02em;margin:10px 0}
+.account-muted{color:#a5a5a5;font-size:13px;line-height:1.7}
+.account-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+.account-side,.account-panel{background:#101010;border:1px solid #292929}
+.account-side{padding:22px;height:max-content}
+.customer-identity{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid #292929;margin-bottom:12px}
+.avatar{width:46px;height:46px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font-size:21px}
+.customer-identity strong{display:block;font-size:14px}.customer-identity small{display:block;color:#999;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+.account-nav{display:grid;gap:5px}
+.account-nav a,.account-nav button{display:flex;align-items:center;gap:11px;padding:13px 11px;background:transparent;border:0;color:#ddd;text-decoration:none;text-align:left;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.account-nav a:hover,.account-nav button:hover{background:#202020;color:#fff}
+.account-nav a span{flex:1}.account-nav .nav-active{background:#222;color:#fff}
+.account-panel{padding:clamp(20px,4vw,34px);margin-bottom:18px}
+.account-panel h2{font:700 30px 'Barlow Condensed',sans-serif;letter-spacing:.04em;margin:0 0 8px;text-transform:uppercase}
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.account-item{padding:16px;border:1px solid #303030;min-width:0}
+.account-item small{display:block;color:#999;font-size:9px;letter-spacing:1.8px;margin-bottom:8px}
+.account-item strong{font-size:13px;overflow-wrap:anywhere}
+.order-empty{margin-top:20px;border:1px dashed #444;padding:28px;text-align:center}
+.order-empty .order-icon{font-size:30px;margin-bottom:8px}
+.order-empty strong{display:block;font-size:14px;margin-bottom:7px}
+.order-empty p{max-width:480px;margin:0 auto;color:#999;font-size:12px;line-height:1.7}
+.account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.account-actions a,.account-actions button{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;background:#f3f3f0;color:#050505;border:1px solid #fff;text-decoration:none;font:800 10px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.account-actions .secondary{background:transparent;color:#fff;border-color:#555}
+#accountMessage{min-height:20px;color:#bbb;font-size:12px}
+@media(max-width:700px){.account-layout{grid-template-columns:1fr}.account-side{padding:14px}.account-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.account-heading{align-items:start;flex-direction:column}.account-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="auth-header"><a class="brand" href="index.html" aria-label="Sacchi Flyier home"><span class="brand-mark">S</span><span>SACCHI <b>FLYIER</b></span></a><a class="back-shop" href="index.html">Back to Shop</a></header>
+<header class="auth-header"><a class="brand" href="index.html" aria-label="Sacchi Flyier home"><span class="brand-mark">S</span><span>SACCHI <b>FLYIER</b></span></a><a class="back-shop" href="index.html">Back to Store</a></header>
 <main class="account-wrap">
-<section class="account-panel" id="accountPanel" hidden>
-<p class="eyebrow">CUSTOMER ACCOUNT</p>
-<h1>MY ACCOUNT</h1>
-<p class="account-muted">Welcome to your Sacchi Flyier account.</p>
-<div class="account-grid">
-<div class="account-item"><small>NAME</small><strong id="customerName">—</strong></div>
-<div class="account-item"><small>EMAIL ADDRESS</small><strong id="customerEmail">—</strong></div>
-<div class="account-item"><small>ACCOUNT STATUS</small><strong id="customerStatus">—</strong></div>
-</div>
-<div class="account-item"><small>MY ORDERS</small><strong>Order history is not available yet.</strong><p class="account-muted">Your current checkout does not yet save completed orders to customer accounts.</p></div>
-<div class="account-actions"><a href="index.html#shop">Continue Shopping</a><button class="secondary" id="logoutButton" type="button">Log Out</button></div>
-</section>
+<div class="account-heading"><div><p class="eyebrow">YOUR PERSONAL SPACE</p><h1>MY ACCOUNT</h1><p class="account-muted">Manage your details and keep up with your Sacchi Flyier experience.</p></div><p class="eyebrow">FLY-BEYOND LIMITS.</p></div>
 <p id="accountMessage" role="status" aria-live="polite">Checking your account...</p>
+<div class="account-layout" id="accountLayout" hidden>
+<aside class="account-side">
+<div class="customer-identity"><div class="avatar" aria-hidden="true">S</div><div><strong id="sideName">Customer</strong><small id="sideEmail"></small></div></div>
+<nav class="account-nav" aria-label="Account navigation">
+<a class="nav-active" href="#overview"><span>◈ &nbsp; Overview</span>›</a>
+<a href="#orders"><span>▣ &nbsp; Your Orders</span>›</a>
+<a href="#details"><span>♙ &nbsp; Account Details</span>›</a>
+<a href="index.html#shop"><span>⌑ &nbsp; Continue Shopping</span>›</a>
+</nav>
+<div class="account-actions"><button class="secondary" id="logoutButton" type="button">Log Out</button></div>
+</aside>
+<div>
+<section class="account-panel" id="overview"><p class="eyebrow">CUSTOMER OVERVIEW</p><h2 id="welcomeTitle">WELCOME BACK</h2><p class="account-muted">Here is your Sacchi Flyier account at a glance.</p>
+<div class="account-grid"><div class="account-item"><small>ACCOUNT NAME</small><strong id="customerName">—</strong></div><div class="account-item"><small>EMAIL ADDRESS</small><strong id="customerEmail">—</strong></div><div class="account-item"><small>ACCOUNT STATUS</small><strong id="customerStatus">—</strong></div><div class="account-item"><small>MEMBERSHIP</small><strong>SACCHI FLYIER CUSTOMER</strong></div></div>
+</section>
+<section class="account-panel" id="orders"><p class="eyebrow">PURCHASES & DELIVERY</p><h2>YOUR ORDERS</h2><p class="account-muted">Review your purchases and delivery updates here.</p>
+<div class="order-empty"><div class="order-icon" aria-hidden="true">▤</div><strong>Order history is not connected yet</strong><p>Our current checkout is in test mode and does not create or save orders or collect payments. Once live payment and order processing are connected, your confirmed purchases and tracking updates can appear here.</p></div>
+<div class="account-actions"><a href="index.html#shop">Explore the Store</a></div>
+</section>
+<section class="account-panel" id="details"><p class="eyebrow">YOUR INFORMATION</p><h2>ACCOUNT DETAILS</h2><p class="account-muted">Your registered account information.</p><div class="account-grid"><div class="account-item"><small>FULL NAME</small><strong id="detailsName">—</strong></div><div class="account-item"><small>REGISTERED EMAIL</small><strong id="detailsEmail">—</strong></div></div></section>
+</div>
+</div>
 </main>
 <footer class="auth-footer"><a href="index.html">SACCHI FLYIER</a><span>© <span id="year"></span> Sacchi Flyier. All rights reserved.</span></footer>
 <script>
 (() => {
 "use strict";
-const SUPABASE_URL="https://bpkrlruhgcrxdphidixc.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cngG";
+const URL="https://bpkrlruhgcrxdphidixc.supabase.co";
+const KEY="sb_publishable_JJh-w4MRIqIk8Y6_NcJXjw_q6Z0cng";
 const message=document.getElementById("accountMessage");
 document.getElementById("year").textContent=String(new Date().getFullYear());
-const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const client=window.supabase?.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 if(!client){message.textContent="Account services are temporarily unavailable. Please try again.";return;}
 (async()=>{
 try{
-const {data:{session},error}=await client.auth.getSession();
-if(error)throw error;
+const {data:{session},error}=await client.auth.getSession();if(error)throw error;
 if(!session){window.location.replace("login.html?next=account.html");return;}
-const user=session.user;
-document.getElementById("customerName").textContent=user.user_metadata?.full_name||"Customer";
-document.getElementById("customerEmail").textContent=user.email||"—";
-document.getElementById("customerStatus").textContent=user.email_confirmed_at?"Verified":"Email not verified";
-document.getElementById("accountPanel").hidden=false;
-message.textContent="";
-}catch(error){message.textContent=error.message||"Unable to load your account. Please log in again.";}
+const user=session.user,name=user.user_metadata?.full_name||"Customer",email=user.email||"—";
+document.getElementById("sideName").textContent=name;document.getElementById("sideEmail").textContent=email;
+document.getElementById("welcomeTitle").textContent="WELCOME, "+name.toUpperCase();
+document.getElementById("customerName").textContent=name;document.getElementById("detailsName").textContent=name;
+document.getElementById("customerEmail").textContent=email;document.getElementById("detailsEmail").textContent=email;
+document.getElementById("customerStatus").textContent=user.email_confirmed_at?"EMAIL VERIFIED":"EMAIL NOT VERIFIED";
+document.getElementById("accountLayout").hidden=false;message.textContent="";
+}catch(error){message.textContent=error.message||"Unable to load your account. Please try again.";}
 })();
 document.getElementById("logoutButton").addEventListener("click",async()=>{
 const button=document.getElementById("logoutButton");button.disabled=true;button.textContent="Logging Out...";
-const {error}=await client.auth.signOut();
-if(error){message.textContent=error.message;button.disabled=false;button.textContent="Log Out";return;}
+const {error}=await client.auth.signOut();if(error){message.textContent=error.message;button.disabled=false;button.textContent="Log Out";return;}
 window.location.replace("login.html");
 });
 })();
