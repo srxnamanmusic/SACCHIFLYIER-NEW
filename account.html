@@ -95,9 +95,9 @@ document.getElementById("customerName").textContent=name;document.getElementById
 document.getElementById("customerEmail").textContent=email;document.getElementById("detailsEmail").textContent=email;
 document.getElementById("customerStatus").textContent=user.email_confirmed_at?"EMAIL VERIFIED":"EMAIL NOT VERIFIED";
 document.getElementById("accountLayout").hidden=false;
-const profileResult=await client.from("profiles").select("full_name,phone").eq("id",user.id).maybeSingle();
-if(profileResult.error) throw profileResult.error;
-const profile=profileResult.data||{};
+const profileResponse=await fetch(URL+"/rest/v1/profiles?select=full_name,phone&id=eq."+encodeURIComponent(user.id),{headers:{apikey:KEY,Authorization:"Bearer "+session.access_token,Accept:"application/vnd.pgrst.object+json"}});
+if(!profileResponse.ok){const detail=await profileResponse.text();throw new Error("Unable to load profile ("+profileResponse.status+"): "+detail);}
+const profile=await profileResponse.json();
 const fullName=profile.full_name||name;
 document.getElementById("customerName").textContent=fullName;
 document.getElementById("detailsName").textContent=fullName;
@@ -149,9 +149,13 @@ document.getElementById("profileForm").addEventListener("submit",async event=>{
  feedback.textContent="Saving your details...";button.disabled=true;button.textContent="Saving...";
  try{
   if(!currentUserId)throw new Error("Your session is not ready. Refresh the page and sign in again.");
-  const {data:updated,error}=await client.from("profiles").update({full_name,phone,updated_at:new Date().toISOString()}).eq("id",currentUserId).select("id").maybeSingle();
-  if(error)throw error;
-  if(!updated)throw new Error("Your customer profile record is missing. Please contact support so we can restore it safely.");
+  const {data:{session:activeSession},error:sessionError}=await client.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!activeSession?.access_token)throw new Error("Your session has expired. Please sign in again.");
+  const profileResponse=await fetch(URL+"/rest/v1/profiles?id=eq."+encodeURIComponent(currentUserId)+"&select=id",{method:"PATCH",headers:{apikey:KEY,Authorization:"Bearer "+activeSession.access_token,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({full_name,phone,updated_at:new Date().toISOString()})});
+  if(!profileResponse.ok){const detail=await profileResponse.text();throw new Error("Profile save failed ("+profileResponse.status+"): "+detail);}
+  const updatedRows=await profileResponse.json();
+  if(!updatedRows.length)throw new Error("Your customer profile record is missing. Please contact support so we can restore it safely.");
   const {error:metaError}=await client.auth.updateUser({data:{full_name}});
   if(metaError)throw metaError;
   document.getElementById("customerName").textContent=full_name;document.getElementById("detailsName").textContent=full_name;document.getElementById("detailsPhone").textContent=phone||"Not added";document.getElementById("welcomeTitle").textContent="WELCOME, "+full_name.toUpperCase();document.getElementById("sideName").textContent=full_name;
