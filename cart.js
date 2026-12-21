@@ -15,7 +15,13 @@
   function getCart(){const x=read(CART_KEY,[]);return Array.isArray(x)?x:[]}
   function saveCart(items){
     if(!Array.isArray(items)) throw new Error("Invalid cart data.");
-    write(CART_KEY,items);
+    const serialized=JSON.stringify(items);
+    try{
+      localStorage.setItem(CART_KEY,serialized);
+      if(localStorage.getItem(CART_KEY)!==serialized) throw new Error("Cart could not be verified.");
+    }catch(error){
+      throw new Error("Your cart could not be saved in this browser. Please enable site storage, allow cookies, and try again.");
+    }
     window.dispatchEvent(new CustomEvent("sacchi:cart-updated",{detail:{cart:items}}));
     return items;
   }
