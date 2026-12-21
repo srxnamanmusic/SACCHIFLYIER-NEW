@@ -64,7 +64,7 @@
 <div id="customerOrders"><div class="order-empty"><div class="order-icon" aria-hidden="true">▤</div><strong>Loading your orders...</strong><p>Your confirmed purchases and delivery updates will appear here.</p></div></div>
 <div class="account-actions"><a href="index.html#shop">Explore the Store</a></div>
 </section>
-<section class="account-panel" id="details"><p class="eyebrow">YOUR INFORMATION</p><h2>ACCOUNT DETAILS</h2><p class="account-muted">Your registered account information.</p><div class="account-grid"><div class="account-item"><small>FULL NAME</small><strong id="detailsName">—</strong></div><div class="account-item"><small>REGISTERED EMAIL</small><strong id="detailsEmail">—</strong></div><div class="account-item"><small>PHONE NUMBER</small><strong id="detailsPhone">Not added</strong></div></div><form id="profileForm" class="account-form" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px"><div><label for="editFullName">Full Name</label><input id="editFullName" maxlength="100" required></div><div><label for="editPhone">Phone Number</label><input id="editPhone" type="tel" maxlength="30"></div><div style="grid-column:1/-1"><button type="submit" class="secondary" id="saveProfileButton">Save Details</button></div></form></section><section class="account-panel" id="addresses"><p class="eyebrow">DELIVERY INFORMATION</p><h2>SAVED ADDRESSES</h2><p class="account-muted">Manage your delivery addresses.</p><div id="savedAddresses"></div><form id="addressForm" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px"><div><label for="addrName">Full Name</label><input id="addrName" required maxlength="100"></div><div><label for="addrPhone">Phone Number</label><input id="addrPhone" type="tel" maxlength="30"></div><div style="grid-column:1/-1"><label for="addrLine1">Address Line 1</label><input id="addrLine1" required maxlength="200"></div><div style="grid-column:1/-1"><label for="addrLine2">Address Line 2 (optional)</label><input id="addrLine2" maxlength="200"></div><div><label for="addrCity">City</label><input id="addrCity" required maxlength="100"></div><div><label for="addrState">State / Province</label><input id="addrState" maxlength="100"></div><div><label for="addrPostal">Postal Code</label><input id="addrPostal" maxlength="30"></div><div><label for="addrCountry">Country</label><input id="addrCountry" required maxlength="100"></div><label style="grid-column:1/-1"><input id="addrDefault" type="checkbox" style="width:auto"> Set as default address</label><div style="grid-column:1/-1"><button type="submit" id="saveAddressButton">Save Address</button></div></form></section>
+<section class="account-panel" id="details"><p class="eyebrow">YOUR INFORMATION</p><h2>ACCOUNT DETAILS</h2><p class="account-muted">Your registered account information.</p><div class="account-grid"><div class="account-item"><small>FULL NAME</small><strong id="detailsName">—</strong></div><div class="account-item"><small>REGISTERED EMAIL</small><strong id="detailsEmail">—</strong></div><div class="account-item"><small>PHONE NUMBER</small><strong id="detailsPhone">Not added</strong></div></div><form id="profileForm" class="account-form" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px"><div><label for="editFullName">Full Name</label><input id="editFullName" maxlength="100" required></div><div><label for="editPhone">Phone Number</label><input id="editPhone" type="tel" maxlength="30"></div><div style="grid-column:1/-1"><button type="submit" id="saveProfileButton">Save Details</button><p id="profileFeedback" role="status" aria-live="polite" style="min-height:18px;font-size:12px"></p></div></form></section><section class="account-panel" id="addresses"><p class="eyebrow">DELIVERY INFORMATION</p><h2>SAVED ADDRESSES</h2><p class="account-muted">Manage your delivery addresses.</p><div id="savedAddresses"></div><form id="addressForm" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px"><div><label for="addrName">Full Name</label><input id="addrName" required maxlength="100"></div><div><label for="addrPhone">Phone Number</label><input id="addrPhone" type="tel" maxlength="30"></div><div style="grid-column:1/-1"><label for="addrLine1">Address Line 1</label><input id="addrLine1" required maxlength="200"></div><div style="grid-column:1/-1"><label for="addrLine2">Address Line 2 (optional)</label><input id="addrLine2" maxlength="200"></div><div><label for="addrCity">City</label><input id="addrCity" required maxlength="100"></div><div><label for="addrState">State / Province</label><input id="addrState" maxlength="100"></div><div><label for="addrPostal">Postal Code</label><input id="addrPostal" maxlength="30"></div><div><label for="addrCountry">Country</label><input id="addrCountry" required maxlength="100"></div><label style="grid-column:1/-1"><input id="addrDefault" type="checkbox" style="width:auto"> Set as default address</label><div style="grid-column:1/-1"><button type="submit" id="saveAddressButton">Save Address</button><p id="addressFeedback" role="status" aria-live="polite" style="min-height:18px;font-size:12px"></p></div></form></section>
 <section class="account-panel" id="close-account"><p class="eyebrow">ACCOUNT CONTROL</p><h2>CLOSE ACCOUNT</h2><p class="account-muted">If you no longer wish to use Sacchi Flyier, you can request permanent closure of your customer account.</p>
 <div class="order-empty"><div class="order-icon" aria-hidden="true">⚠</div><strong>Before you continue</strong><p>Account closure is a permanent request. We will verify your request before deleting your account and associated personal data, subject to applicable legal and transaction-record retention requirements. Do not use this option if you only want to log out.</p></div>
 <div class="account-actions"><button class="secondary" id="closeAccountButton" type="button">Request Account Closure</button></div>
@@ -143,36 +143,45 @@ async function loadCustomerOrders(client,userId){
  });
 }
 document.getElementById("profileForm").addEventListener("submit",async event=>{
- event.preventDefault();const button=document.getElementById("saveProfileButton");button.disabled=true;
- const full_name=document.getElementById("editFullName").value.trim();const phone=document.getElementById("editPhone").value.trim();
+ event.preventDefault();
+ const button=document.getElementById("saveProfileButton"),feedback=document.getElementById("profileFeedback");
+ const full_name=document.getElementById("editFullName").value.trim(),phone=document.getElementById("editPhone").value.trim();
+ feedback.textContent="Saving your details...";button.disabled=true;button.textContent="Saving...";
  try{
-  const {error}=await client.from("profiles").update({full_name,phone,updated_at:new Date().toISOString()}).eq("id",currentUserId);
+  if(!currentUserId)throw new Error("Your session is not ready. Refresh the page and sign in again.");
+  const {data:updated,error}=await client.from("profiles").update({full_name,phone,updated_at:new Date().toISOString()}).eq("id",currentUserId).select("id").maybeSingle();
   if(error)throw error;
-  const {error:metaError}=await client.auth.updateUser({data:{full_name}});if(metaError)throw metaError;
-  document.getElementById("customerName").textContent=full_name;document.getElementById("detailsName").textContent=full_name;document.getElementById("detailsPhone").textContent=phone||"Not added";document.getElementById("welcomeTitle").textContent="WELCOME, "+full_name.toUpperCase();document.getElementById("sideName").textContent=full_name;message.textContent="Your details have been saved.";
- }catch(error){message.textContent=error.message||"Unable to save details.";}finally{button.disabled=false;}
+  if(!updated)throw new Error("Your customer profile record is missing. Please contact support so we can restore it safely.");
+  const {error:metaError}=await client.auth.updateUser({data:{full_name}});
+  if(metaError)throw metaError;
+  document.getElementById("customerName").textContent=full_name;document.getElementById("detailsName").textContent=full_name;document.getElementById("detailsPhone").textContent=phone||"Not added";document.getElementById("welcomeTitle").textContent="WELCOME, "+full_name.toUpperCase();document.getElementById("sideName").textContent=full_name;
+  feedback.textContent="Your details have been saved successfully.";
+ }catch(error){feedback.textContent=error.message||"Unable to save details. Please try again.";}
+ finally{button.disabled=false;button.textContent="Save Details";}
 });
 document.getElementById("addressForm").addEventListener("submit",async event=>{
- event.preventDefault();const button=document.getElementById("saveAddressButton");button.disabled=true;
+ event.preventDefault();
+ const button=document.getElementById("saveAddressButton"),feedback=document.getElementById("addressFeedback");
+ feedback.textContent="Saving your address...";button.disabled=true;button.textContent="Saving...";
  try{
+  if(!currentUserId)throw new Error("Your session is not ready. Refresh the page and sign in again.");
   const {data:existing,error:readError}=await client.from("addresses").select("id").eq("user_id",currentUserId);if(readError)throw readError;
   const isDefault=document.getElementById("addrDefault").checked||!existing.length;
   if(isDefault&&existing.length){const {error}=await client.from("addresses").update({is_default:false}).eq("user_id",currentUserId);if(error)throw error;}
   const {error}=await client.from("addresses").insert({user_id:currentUserId,full_name:document.getElementById("addrName").value.trim(),phone:document.getElementById("addrPhone").value.trim(),address_line1:document.getElementById("addrLine1").value.trim(),address_line2:document.getElementById("addrLine2").value.trim(),city:document.getElementById("addrCity").value.trim(),state:document.getElementById("addrState").value.trim(),postal_code:document.getElementById("addrPostal").value.trim(),country:document.getElementById("addrCountry").value.trim(),is_default:isDefault});
-  if(error)throw error;event.target.reset();await loadCustomerAddresses(client,currentUserId);message.textContent="Address saved.";
- }catch(error){message.textContent=error.message||"Unable to save address.";}finally{button.disabled=false;}
+  if(error)throw error;event.target.reset();await loadCustomerAddresses(client,currentUserId);feedback.textContent="Your delivery address has been saved.";
+ }catch(error){feedback.textContent=error.message||"Unable to save address. Please try again.";}
+ finally{button.disabled=false;button.textContent="Save Address";}
 });
 document.getElementById("closeAccountButton").addEventListener("click",()=>{
-const email=client.auth.getUser().then(({data,error})=>{
-if(error){message.textContent="Unable to verify your account. Please sign in again.";return;}
-const address=data.user?.email||"";
-if(!address){message.textContent="We could not identify your account email. Please contact support.";return;}
-const subject=encodeURIComponent("Request to Close My Sacchi Flyier Account");
-const body=encodeURIComponent("Hello Sacchi Flyier Support,\\n\\nI request permanent closure of my Sacchi Flyier customer account.\\n\\nRegistered email: "+address+"\\n\\nPlease verify my identity and confirm when the account closure and applicable data deletion are complete.\\n\\nThank you.");
-if(window.confirm("Are you sure you want to request permanent closure of your Sacchi Flyier account? This will open your email app. Your account will remain active until the request is verified and processed.")){
-window.location.href="mailto:info@sacchiflyier.in?subject="+subject+"&body="+body;
-}
-});
+ const address=document.getElementById("sideEmail").textContent.trim();
+ if(!address){message.textContent="We could not identify your account email. Please sign in again.";return;}
+ if(!window.confirm("Are you sure you want to request permanent closure of your Sacchi Flyier customer account? Your account will remain active until your request is verified and processed."))return;
+ const subject=encodeURIComponent("Request to Close My Sacchi Flyier Account");
+ const body=encodeURIComponent("Hello Sacchi Flyier Support,\n\nI request permanent closure of my Sacchi Flyier customer account.\n\nRegistered email: "+address+"\n\nPlease verify my identity and confirm when the account closure and applicable data deletion are complete.\n\nThank you.");
+ const gmailUrl="https://mail.google.com/mail/?view=cm&fs=1&to=info%40sacchiflyier.in&su="+subject+"&body="+body;
+ const mailWindow=window.open(gmailUrl,"_blank");
+ if(!mailWindow)window.location.href="mailto:info@sacchiflyier.in?subject="+subject+"&body="+body;
 });
 document.getElementById("logoutButton").addEventListener("click",async()=>{
 const button=document.getElementById("logoutButton");button.disabled=true;button.textContent="Logging Out...";
