@@ -95,11 +95,10 @@
 <div class="rule"></div>
 <p class="price-label">Your price</p>
 <div class="price" id="productPrice" aria-live="polite">Select country</div>
-<p class="price-note">Your local price includes shipping and is converted from USD using reference exchange rates.</p>
 <div class="rule"></div>
 <label class="field-label" for="country">SHIPPING DESTINATION</label>
 <select class="select" id="country"><option value="">Loading countries…</option></select>
-<p class="shipping-info" id="shippingPrice" aria-live="polite">Choose your country to see the final price in your currency.</p>
+<p class="shipping-info" id="shippingPrice" aria-live="polite">Select a destination to check availability.</p>
 <div class="quantity-row">
 <span class="quantity-label">QUANTITY</span>
 <div class="quantity"><button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button><span id="quantity">1</span><button type="button" id="increaseQty" aria-label="Increase quantity">+</button></div>
@@ -157,7 +156,7 @@ function rateForCountry(c){const candidates=[c.name,aliases[c.code]].filter(Bool
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
 function updatePrice(){
  selectedCode=countrySelect.value;unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
- if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Choose your country to see the final price in your currency.";return}
+ if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Select a destination to check availability.";return}
  const c=api.COUNTRIES[selectedCode];if(!c){showUnavailable("Country details could not be loaded. Please refresh the page.");return}
  const rate=rateForCountry({name:c.name,code:selectedCode});
  if(rate===null){showUnavailable("Shipping rate is not confirmed for this destination yet.");return}
@@ -167,7 +166,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping included. Price shown in "+selectedCurrency+" using reference exchange rates.";
+ shipEl.textContent="Shipping available for this destination.";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
