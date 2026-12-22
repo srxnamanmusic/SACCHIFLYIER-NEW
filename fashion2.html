@@ -56,7 +56,6 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <p class="product-code" id="skuValue">PRODUCT CODE: SELECT A COLOR AND SIZE</p>
 <div class="rule"></div>
 <p class="price-label">YOUR PRICE</p><div class="price" id="productPrice" aria-live="polite">Select country</div>
-<p class="price-note">Displayed price includes product cost, the selected country's verified shipping rate and the current $20 product margin.</p>
 <div class="rule"></div>
 <label class="field-label" for="color">COLOR</label><select class="select" id="color"><option value="">Select color</option><option value="Apricot">Apricot</option><option value="Black">Black</option></select>
 <label class="field-label" for="size">SIZE</label><select class="select" id="size" disabled><option value="">Select color first</option></select>
@@ -255,7 +254,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping included via "+shipping.method+". Shipping: $"+shipUSD.toFixed(2)+" USD. Variant weight: "+selectedVariant.weight+" g. Estimated delivery: "+shipping.eta+". "+(shipping.customs?shipping.customs+" ":"")+"Price shown in "+selectedCurrency+" using reference exchange rates.";
+ shipEl.textContent="Shipping available for this destination.";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateSizes(){
@@ -291,3 +290,4 @@ buyBtn.addEventListener("click",()=>{if(unitUSD===null)return;try{api.buyNow(ite
 (async()=>{sizeSelect.disabled=true;try{await api.refreshCurrencyData()}catch(error){console.warn("Currency data refresh failed; loading destinations anyway.",error)}populateCountries()})();
 </script>
 </body>
+</html>
