@@ -101,7 +101,6 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <div class="rule"></div>
 <p class="price-label">Your price</p>
 <div class="price" id="productPrice" aria-live="polite">Loading price…</div>
-<p class="price-note">Displayed price includes product cost, destination shipping and the current $20 product margin.</p>
 <div class="rule"></div>
 <label class="field-label" for="country">SHIPPING DESTINATION</label>
 <select class="select" id="country"><option value="">Loading available destinations…</option></select>
@@ -449,7 +448,7 @@ function updatePrice(){
  selectedCountry=countrySelect.value;unitPriceUSD=null;unitPriceLocal=null;shippingUSD=null;addButton.disabled=true;buyButton.disabled=true;
  updateVariantDisplay();
  if(!selectedCountry){priceEl.textContent="Select destination";shippingEl.textContent="Choose your shipping destination to calculate the final price.";return}
- if(!selectedSize){priceEl.textContent="Select size";shippingEl.textContent="Choose a size to see the exact CJ shipping cost for this colour and size.";return}
+ if(!selectedSize){priceEl.textContent="Select size";shippingEl.textContent="Choose a size to check shipping availability for this colour and size.";return}
  const country=api.COUNTRIES[selectedCountry];if(!country){showUnavailable("Destination information could not be loaded. Please refresh the page.");return}
  shippingCountryName=resolveShippingName({name:country.name,code:selectedCountry});
  const variant=variantShipping[selectedColor]?.[selectedSize];
@@ -461,7 +460,7 @@ function updatePrice(){
  const total=Number((PRODUCT.productCostUSD+PRODUCT.relabelCostUSD+shippingUSD+PRODUCT.profitUSD).toFixed(2));
  const converted=api.convertUSD(total,selectedCurrency);if(converted===null){showUnavailable("Currency conversion is temporarily unavailable.");return}
  unitPriceUSD=total;unitPriceLocal=Number(converted.toFixed(2));priceEl.textContent=api.formatMoney(unitPriceLocal,selectedCurrency);
- shippingEl.textContent="Shipping included ("+api.formatMoney(shippingUSD,"USD")+") · Processing: 1–5 days for 73% of orders · Delivery: 5–11 days for 62% of orders.";
+ shippingEl.textContent="Shipping included · Processing: 1–5 days for 73% of orders · Delivery: 5–11 days for 62% of orders.";
  addButton.disabled=!selectedSize;buyButton.disabled=!selectedSize;
 }
 function populateCountries(){
