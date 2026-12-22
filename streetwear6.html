@@ -107,8 +107,6 @@
 
         <p class="price-label">Your price</p>
         <div class="price" id="productPrice" aria-live="polite">Loading price…</div>
-        <p class="price-note">Displayed price includes product cost, confirmed shipping and the current $20 product margin.</p>
-
         <div class="rule"></div>
         <label class="field-label" for="size">SELECT SIZE</label>
         <select class="select" id="size" required>
@@ -234,7 +232,7 @@
       if(converted===null){showUnavailable("Currency conversion is temporarily unavailable.");return}
       unitPriceUSD=total;unitPriceLocal=Number(converted.toFixed(2));
       priceEl.textContent=api.formatMoney(unitPriceLocal,selectedCurrency);
-      shippingEl.textContent="Size "+selectedSize+" · SKU "+selectedVariant.sku+" · USA shipping included ("+api.formatMoney(shippingUSD,"USD")+") · Processing: 1–3 days for 90% of orders · Delivery: 5–11 days for 62% of orders.";
+      shippingMessage.textContent="Shipping available for this destination.";
       addButton.disabled=false;buyButton.disabled=false;
     }
     function populateCountries(){
