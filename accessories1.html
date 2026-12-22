@@ -39,10 +39,9 @@ select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;backgrou
 <p class="subtitle">A bold fitness-inspired pendant for everyday styling</p>
 <p class="sku">SKU: CJZBLXLX18810-Silver</p>
 <div class="price" id="productPrice">Select country</div>
-<p class="price-note">Your local price includes shipping and is converted from USD using reference exchange rates.</p>
 <label for="country">Shipping Country</label>
 <select id="country"><option value="">Loading countries…</option></select>
-<div class="shipping-price" id="shippingPrice">Choose your country to see the final price in your currency.</div>
+<div class="shipping-price" id="shippingPrice">Select a destination to check availability.</div>
 <label class="quantity-title">Quantity</label>
 <div class="quantity-box"><button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button><span id="quantity">1</span><button type="button" id="increaseQty" aria-label="Increase quantity">+</button></div>
 <div class="buttons"><button type="button" class="add-cart" id="addCart" disabled>Add to Cart</button><button type="button" class="buy-now" id="buyNow" disabled>Buy Now</button></div>
@@ -79,7 +78,7 @@ function rateForCountry(c){const candidates=[c.name,aliases[c.code]].filter(Bool
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
 function updatePrice(){
  selectedCode=countrySelect.value;unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
- if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Choose your country to see the final price in your currency.";return}
+ if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Select a destination to check availability.";return}
  const c=api.COUNTRIES[selectedCode];if(!c){showUnavailable("Country details could not be loaded. Please refresh the page.");return}
  const rate=rateForCountry({name:c.name,code:selectedCode});
  if(rate===null){showUnavailable("Shipping rate is not confirmed for this destination yet.");return}
