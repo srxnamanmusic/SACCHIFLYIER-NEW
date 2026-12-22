@@ -108,7 +108,7 @@
         <div class="rule"></div>
         <label class="field-label" for="country">SHIPPING DESTINATION</label>
         <select class="select" id="country"><option value="">Loading available destinations…</option></select>
-        <p class="shipping-info" id="shippingPrice" aria-live="polite">Choose your destination to see the final price.</p>
+        <p class="shipping-info" id="shippingPrice" aria-live="polite">Select a destination to check availability.</p>
         <div class="quantity-row"><span class="quantity-label">QUANTITY</span><div class="quantity"><button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button><span id="quantity" aria-live="polite">1</span><button type="button" id="increaseQty" aria-label="Increase quantity">+</button></div></div>
         <div class="actions"><button type="button" class="action add-cart" id="addCart" disabled>ADD TO CART</button><button type="button" class="action buy-now" id="buyNow" disabled>BUY NOW</button></div>
         <div class="trust-row"><div class="trust-item"><strong>SECURE CHECKOUT</strong>Protected checkout flow</div><div class="trust-item"><strong>TRACKED DELIVERY</strong>Tracking when supplied</div><div class="trust-item"><strong>SUPPORT</strong>info@sacchiflyier.in</div></div>
@@ -118,8 +118,7 @@
           <div class="specs">
             <div class="spec">MATERIAL<strong>PU</strong></div><div class="spec">COLOURS<strong>Black / Coffee</strong></div>
             <div class="spec">DIMENSIONS<strong>11 × 8.5 × 1.5 cm</strong></div><div class="spec">VARIANT WEIGHT<strong>65 g</strong></div>
-            <div class="spec">SHIPPING METHOD<strong>LuWei Ordinary US</strong></div><div class="spec">SUPPLIER<strong>Yiwu Renfan Trading Co., Ltd.</strong></div>
-          </div>
+            </div>
           <a class="reviews-anchor" href="#customer-reviews">READ / WRITE CUSTOMER REVIEWS ↓</a>
         </section>
       </div>
@@ -188,7 +187,7 @@ function rateForCountry(c){const candidates=[c.name,aliases[c.code]].filter(Bool
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
 function updatePrice(){
  selectedCode=countrySelect.value;unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
- if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Choose your country to see the final price in your currency.";return}
+ if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Select a destination to check availability.";return}
  const c=api.COUNTRIES[selectedCode];if(!c){showUnavailable("Country details could not be loaded. Please refresh the page.");return}
  const rate=rateForCountry({name:c.name,code:selectedCode});
  if(rate===null){showUnavailable("Shipping rate is not confirmed for this destination yet.");return}
@@ -198,7 +197,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping included. Price shown in "+selectedCurrency+" using reference exchange rates.";
+ shipEl.textContent="Shipping available for this destination.";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
