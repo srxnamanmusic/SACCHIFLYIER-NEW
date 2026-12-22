@@ -133,7 +133,6 @@
 
         <p class="price-label">Your price</p>
         <div class="price" id="productPrice" aria-live="polite">Loading price…</div>
-        <p class="price-note">Displayed price includes product cost, relabelling, destination shipping and $25 profit.</p>
 
         <div class="rule"></div>
         <label class="field-label" for="country">SHIPPING DESTINATION</label>
@@ -485,7 +484,7 @@
       if(converted===null){showUnavailable("Currency conversion is temporarily unavailable.");return}
       unitPriceUSD=total;unitPriceLocal=Number(converted.toFixed(2));
       priceEl.textContent=api.formatMoney(unitPriceLocal,selectedCurrency);
-      shippingEl.textContent="Shipping included ("+api.formatMoney(shippingUSD,"USD")+") · Product price includes $25 profit.";
+      shippingEl.textContent="Shipping available to "+countryName+".";
       addButton.disabled=false;buyButton.disabled=false;
     }
     function resolveRateName(name){
@@ -498,56 +497,3 @@
         "Bolivia":"Bolivia (Plurinational State of)",
         "Côte d'Ivoire":"Côte d’Ivoire",
         "Congo (the Democratic Republic of the)":"Congo (Democratic Republic of the)",
-        "Lao People's Democratic Republic":"Laos",
-        "Türkiye":"Turkey",
-        "Venezuela":"Venezuela",
-        "Hong Kong":"Hong Kong (China)",
-        "Macao":"Macao (China)",
-        "Russian Federation":"Russian Federation",
-        "Eswatini":"Eswatini",
-        "Taiwan":"Taiwan"
-      };
-      const alias=aliases[name]||name;
-      const norm=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
-      if(Object.prototype.hasOwnProperty.call(SHIPPING_BY_NAME,alias)) return alias;
-      const key=Object.keys(SHIPPING_BY_NAME).find(k=>norm(k)===norm(alias));
-      return key||alias;
-    }
-    function getShippingRate(name){
-      const key=resolveRateName(name);
-      return Object.prototype.hasOwnProperty.call(SHIPPING_BY_NAME,key)?SHIPPING_BY_NAME[key]:undefined;
-    }
-    function populateCountries(){
-      countrySelect.innerHTML='<option value="">Select your country</option>';
-      const entries=Object.entries(api.COUNTRIES).filter(([code,c])=>code!=="IN"&&getShippingRate(c.name)!=null).sort((a,b)=>a[1].name.localeCompare(b[1].name));
-      entries.forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});
-      countrySelect.value="";
-      updatePrice();
-    }
-    function createCartItem(){
-      if(unitPriceUSD===null||unitPriceLocal===null||shippingUSD===null)return null;
-      return {id:PRODUCT.id,productId:PRODUCT.id,name:PRODUCT.name,sku:PRODUCT.sku,image:PRODUCT.image,quantity,country:selectedCountry,countryName:api.COUNTRIES[selectedCountry]?.name||"United States",currency:selectedCurrency,unitPriceUSD,unitPriceLocal,shippingCostUSD:shippingUSD,productCostUSD:PRODUCT.productCostUSD,profitUSD:PRODUCT.profitUSD,relabelFeeUSD:PRODUCT.relabelFeeUSD};
-    }
-    function addToCart(){
-      const item=createCartItem();if(!item)return;
-      try{api.add(item);alert("Product added to your cart.")}catch(error){alert(error.message||"Unable to add this product.")}
-    }
-    function buyNow(){
-      const item=createCartItem();if(!item)return;
-      try{api.buyNow(item)}catch(error){alert(error.message||"Unable to continue to checkout.")}
-    }
-    document.querySelectorAll(".thumb").forEach(button=>{
-      button.addEventListener("click",()=>{
-        document.getElementById("productMainImage").src=button.dataset.image;
-        document.querySelectorAll(".thumb").forEach(item=>item.classList.toggle("active",item===button));
-      });
-    });
-    document.getElementById("increaseQty").addEventListener("click",()=>{quantity=Math.min(99,quantity+1);quantityEl.textContent=quantity});
-    document.getElementById("decreaseQty").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);quantityEl.textContent=quantity});
-    countrySelect.addEventListener("change",()=>{try{api.setCountry(countrySelect.value)}catch(error){}updatePrice()});
-    addButton.addEventListener("click",addToCart);
-    buyButton.addEventListener("click",buyNow);
-    (async()=>{await api.refreshCurrencyData();populateCountries()})();
-  </script>
-</body>
-</html>
