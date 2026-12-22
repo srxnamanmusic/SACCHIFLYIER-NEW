@@ -74,7 +74,6 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <p class="sku">Selected SKU: <span id="variantSku">CJXZ269480809IR</span></p>
 <div class="rule"></div>
 <div class="price" id="productPrice">Select country</div>
-<p class="price-note">Final price includes the product cost, confirmed shipping and $20 store profit.</p>
 <label for="color">COLOR</label>
 <select id="color"><option value="Black">Black</option><option value="Blue">Blue</option></select>
 <label for="size">SIZE</label>
@@ -147,7 +146,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping included. Price shown in "+selectedCurrency+" using reference exchange rates.";
+ shippingMessage.textContent="Shipping available for this destination.";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
