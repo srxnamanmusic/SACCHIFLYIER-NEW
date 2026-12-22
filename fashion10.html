@@ -55,7 +55,6 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <p class="subtitle" id="variantSubtitle">Black top · Size 3XL · Relaxed casual style</p>
 <p class="sku">PRODUCT CODE: <span id="variantSku">CJXX206815005EV</span></p>
 <div class="rule"></div><p class="field-label">YOUR PRICE</p><div class="price" id="productPrice">Select country</div>
-<p class="price-note">Displayed price includes product cost, confirmed USA shipping and your $20 product margin.</p>
 <div class="rule"></div>
 <label for="variant">SIZE · BLACK TOP</label><select id="variant">
 <option value="CJXX206815001AZ">M — 290g</option><option value="CJXX206815002BY">L — 310g</option><option value="CJXX206815003CX">XL — 330g</option><option value="CJXX206815004DW">XXL — 350g</option><option value="CJXX206815005EV" selected>3XL — 370g</option></select>
@@ -121,7 +120,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping included. Price shown in "+selectedCurrency+" using reference exchange rates.";
+ shippingMessage.textContent="Shipping available for this destination.";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
