@@ -55,7 +55,6 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <p class="subtitle">Women's long-sleeve check jacket with a single-breasted front</p>
 <p class="sku">Selected SKU: <span id="variantSku">CJNS103536109IR</span></p>
 <div class="price" id="productPrice">Select country</div>
-<p class="price-note">Final price includes the selected variant's product cost, confirmed shipping and $20 store profit.</p>
 <label>COLOR</label>
 <div class="color-options" id="colorOptions">
 <button type="button" class="color-btn active" data-color="Black">Black</button>
@@ -129,7 +128,7 @@ function updatePrice(){
  const converted=api.convertUSD(total,selectedCurrency);
  if(converted===null){setUnavailable("Reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping included. CJ shipping: $"+shipUSD.toFixed(2)+" USD. Selected variant: "+selectedColor+" / "+sizeSelect.value+".";
+ shippingMessage.textContent="Shipping available for this destination.";
 }
 function populateCountries(){
  const previous=api.getCountry();countrySelect.innerHTML='<option value="">Select your country</option>';
