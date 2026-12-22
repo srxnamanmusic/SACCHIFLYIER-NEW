@@ -62,7 +62,6 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <div class="rule"></div>
 <p class="field-label">YOUR PRICE</p>
 <div class="price" id="productPrice">Select country</div>
-<p class="price-note">Displayed price includes product cost, confirmed USA shipping and your $20 product margin.</p>
 <div class="rule"></div>
 <label for="variant">SELECT VARIANT</label>
 <select id="variant" aria-label="Select necktie variant"></select>
@@ -165,7 +164,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping included. Price shown in "+selectedCurrency+" using reference exchange rates.";
+ shippingMessage.textContent="Shipping available for this destination.";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
