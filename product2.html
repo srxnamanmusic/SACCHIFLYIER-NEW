@@ -460,7 +460,7 @@ function updatePrice(){
  const total=Number((PRODUCT.productCostUSD+PRODUCT.relabelCostUSD+shippingUSD+PRODUCT.profitUSD).toFixed(2));
  const converted=api.convertUSD(total,selectedCurrency);if(converted===null){showUnavailable("Currency conversion is temporarily unavailable.");return}
  unitPriceUSD=total;unitPriceLocal=Number(converted.toFixed(2));priceEl.textContent=api.formatMoney(unitPriceLocal,selectedCurrency);
- shippingEl.textContent="Shipping included · Processing: 1–5 days for 73% of orders · Delivery: 5–11 days for 62% of orders.";
+ shippingEl.textContent="Shipping available for this destination.";
  addButton.disabled=!selectedSize;buyButton.disabled=!selectedSize;
 }
 function populateCountries(){
