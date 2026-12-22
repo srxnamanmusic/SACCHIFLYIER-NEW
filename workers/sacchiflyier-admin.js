@@ -74,29 +74,17 @@ if((req.method==="GET"&&u.pathname==="/api/admin/enquiries")||(req.method==="PAT
 
 
 if(req.method==="POST"&&u.pathname==="/api/orders"){
+ return json({error:"Public order submission is disabled while Sacchi Flyier checkout is in test mode. No order was created and no email was sent."},410);
+}
+if(req.method==="POST"&&u.pathname==="/api/admin/test-email"){
+ const admin=await user(req,env);if(!admin)return json({error:"Authentication required."},401);
  if(!same(req))return json({error:"Request origin rejected."},403);
- if(!env.SUPABASE_URL||!env.SUPABASE_SERVICE_ROLE_KEY||!env.RESEND_API_KEY)return json({error:"Order service is not fully configured."},503);
- let v;try{v=await req.json()}catch{return json({error:"Invalid order submission."},400)}
- const clean=x=>typeof x==="string"?x.trim():"";
- const email=clean(v.customer_email),name=clean(v.customer_name),phone=clean(v.customer_phone);
- if(!name||name.length>120||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||!phone||phone.length>40||typeof v.country_code!=="string"||!/^[A-Z]{2}$/.test(v.country_code)||v.country_code==="IN"||!clean(v.address_line1)||!clean(v.city)||!clean(v.region)||!clean(v.postal_code))return json({error:"Please check all required order details."},400);
- const items=Array.isArray(v.items)?v.items.slice(0,40):[];
- const safeItems=items.map(x=>({name:clean(x.name).slice(0,180),quantity:Math.max(1,Math.min(99,Math.floor(Number(x.quantity)||1))),color:clean(x.color).slice(0,80),model:clean(x.model).slice(0,80),unit_price_usd:Number(x.unit_price_usd)}));
- if(!safeItems.length||safeItems.some(x=>!x.name||!Number.isFinite(x.unit_price_usd)||x.unit_price_usd<0||x.unit_price_usd>100000))return json({error:"The cart contains invalid product details."},400);
- const subtotal=Number(v.subtotal),currency=clean(v.currency).toUpperCase();
- if(!Number.isFinite(subtotal)||subtotal<0||subtotal>1000000||!/^[A-Z]{3}$/.test(currency))return json({error:"The order total or currency is invalid."},400);
- const orderNumber="SF-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+crypto.randomUUID().slice(0,8).toUpperCase();
- const order={order_number:orderNumber,status:"new",customer_name:name,customer_email:email,customer_phone:phone,country_code:v.country_code,address_line1:clean(v.address_line1).slice(0,250),address_line2:clean(v.address_line2).slice(0,250)||null,city:clean(v.city).slice(0,120),region:clean(v.region).slice(0,120),postal_code:clean(v.postal_code).slice(0,40),currency,subtotal,items:safeItems};
- const base=env.SUPABASE_URL.replace(/\/$/,"");
- try{const saved=await fetch(base+"/rest/v1/store_orders",{method:"POST",headers:{apikey:env.SUPABASE_SERVICE_ROLE_KEY,authorization:"Bearer "+env.SUPABASE_SERVICE_ROLE_KEY,"content-type":"application/json",prefer:"return=minimal"},body:JSON.stringify(order)});if(!saved.ok){const d=await saved.json().catch(()=>({}));console.error("Order insert failed",saved.status,d.message||d.details||"");return json({error:"We could not save your order. Please try again."},502);}}catch(e){console.error("Order database error",String(e));return json({error:"Order service is temporarily unavailable."},502);}
- const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const itemLines=safeItems.map(x=>"<li>"+esc(x.name)+" × "+x.quantity+"</li>").join("");
- const address=[order.address_line1,order.address_line2,order.city,order.region,order.postal_code,order.country_code].filter(Boolean).map(esc).join(", ");
- const adminHtml="<h2>New Sacchi Flyier order "+esc(orderNumber)+"</h2><p><b>Customer:</b> "+esc(name)+"</p><p><b>Email:</b> "+esc(email)+"</p><p><b>Phone:</b> "+esc(phone)+"</p><p><b>Delivery:</b> "+address+"</p><ul>"+itemLines+"</ul><p><b>Estimated total:</b> "+esc(currency)+" "+subtotal.toFixed(2)+"</p><p>Payment has not been collected. Please review and process manually.</p>";
- const customerHtml="<h2>Thank you for your order.</h2><p>Your order request has been received by Sacchi Flyier.</p><p><b>Order number:</b> "+esc(orderNumber)+"</p><ul>"+itemLines+"</ul><p><b>Estimated total:</b> "+esc(currency)+" "+subtotal.toFixed(2)+"</p><p>This is an order confirmation, not a payment receipt. No payment has been collected. We will contact you about the next steps.</p>";
- let adminEmailSent=false,customerEmailSent=false;
- try{const results=await Promise.all([fetch("https://api.resend.com/emails",{method:"POST",headers:{authorization:"Bearer "+env.RESEND_API_KEY,"content-type":"application/json"},body:JSON.stringify({from:"Sacchi Flyier <info@sacchiflyier.in>",to:["info@sacchiflyier.in"],reply_to:email,subject:"New order "+orderNumber+" — Sacchi Flyier",html:adminHtml})}),fetch("https://api.resend.com/emails",{method:"POST",headers:{authorization:"Bearer "+env.RESEND_API_KEY,"content-type":"application/json"},body:JSON.stringify({from:"Sacchi Flyier <info@sacchiflyier.in>",to:[email],subject:"Order received — "+orderNumber,html:customerHtml})})]);adminEmailSent=results[0].ok;customerEmailSent=results[1].ok;if(!adminEmailSent)console.error("Admin order email failed",results[0].status);if(!customerEmailSent)console.error("Customer order email failed",results[1].status);}catch(e){console.error("Order email delivery error",String(e));}
- return json({success:true,order_number:orderNumber,admin_email_sent:adminEmailSent,customer_email_sent:customerEmailSent,message:"Your order request has been received. No payment has been collected."},201,{"access-control-allow-origin":req.headers.get("Origin")||"https://sacchiflyier.in"});
+ if(!env.RESEND_API_KEY)return json({error:"Email service is not configured."},503);
+ try{
+  const mail=await fetch("https://api.resend.com/emails",{method:"POST",headers:{authorization:"Bearer "+env.RESEND_API_KEY,"content-type":"application/json"},body:JSON.stringify({from:"Sacchi Flyier <info@sacchiflyier.in>",to:["info@sacchiflyier.in"],subject:"TEST EMAIL — Sacchi Flyier admin",html:"<h2>Sacchi Flyier email test</h2><p>Your Cloudflare Worker successfully sent this test email through Resend.</p><p><b>Mode:</b> Test only. No customer order was created and no payment was collected.</p>",text:"Sacchi Flyier email test. Your Cloudflare Worker successfully sent this test email through Resend. Test only: no customer order was created and no payment was collected."})});
+  if(!mail.ok){const detail=await mail.text();console.error("Admin test email failed",mail.status,detail.slice(0,300));return json({error:"Resend could not send the test email. Check sender-domain verification and the Resend API key."},502);}
+  return json({ok:true,message:"Test email sent to info@sacchiflyier.in."});
+ }catch(e){console.error("Admin test email exception",String(e));return json({error:"Could not connect to the email service."},502);}
 }
 if(req.method==="GET"&&u.pathname==="/api/admin/orders"){
  const admin=await user(req,env);if(!admin)return json({error:"Authentication required."},401);
