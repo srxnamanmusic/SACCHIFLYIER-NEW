@@ -61,7 +61,6 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <div class="rule"></div>
 <p class="field-label">YOUR PRICE</p>
 <div class="price" id="productPrice">Select country</div>
-<p class="price-note">Displayed price includes product cost, confirmed USA shipping and your $20 product margin.</p>
 <div class="rule"></div>
 <label for="size">SIZE · BLACK</label>
 <select id="size"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option></select>
@@ -122,7 +121,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="US shipping: $"+shipUSD.toFixed(2)+" · "+v.weight+"g · Shipping included in displayed price.";
+ shipEl.textContent="Shipping available for this destination.";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
