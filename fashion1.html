@@ -61,7 +61,6 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <div class="rule"></div>
 <p class="field-label">YOUR PRICE</p>
 <div class="price" id="productPrice">Select country</div>
-<p class="price-note">For supported destinations, price includes product cost, $0.20 relabelling, the listed shipping rate and at least $25 profit. Afghanistan and Albania rates are verified CJ quotes; destinations marked as estimated are not CJ-confirmed.</p>
 <div class="rule"></div>
 <label for="style">STYLE</label>
 <select id="style"><option value="">Select style</option><option value="Cuba Leader 01SD">Cuba Leader 01SD</option><option value="Cuba Leads 1SD6">Cuba Leads 1SD6</option></select>
@@ -359,7 +358,7 @@ function updatePrice(){
   unitUSD=sellingUSD;unitLocal=Number(converted.toFixed(2));
   priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
   const estimated=A_COUNTRY_SHIPPING_ESTIMATED[selectedCode]?.includes(selectedVariant.size);const shippingMethod=A_COUNTRY_SHIPPING_METHOD[selectedCode]||"CJ shipping";
-  shipEl.textContent=(selectedCode==="LV"?"CJ shipping + tariff: $":estimated?"Estimated CJ shipping: $":shippingMethod+": $")+shipUSD.toFixed(2)+" USD"+(estimated?" (shipping estimate, not verified by CJ). ":". ")+"Includes $0.20 relabelling and at least $25 profit.";
+  shipEl.textContent="Shipping available for this destination.";
   addBtn.disabled=buyBtn.disabled=false;return;
  }
  if(selectedCode!=="US"){showUnavailable("Shipping rate is not yet confirmed for this destination.");return}
