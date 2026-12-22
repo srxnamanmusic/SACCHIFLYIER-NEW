@@ -487,7 +487,7 @@ function updatePrice(){
  unitPriceLocal=ratePrice;
  productPrice.textContent=api.formatMoney(ratePrice,selectedCurrency);
  setPriceVisible(true);
- shippingMessage.textContent="Shipping included. Local price converted from USD using reference exchange rates.";
+ shippingMessage.textContent="Shipping available for this destination.";
 }
 function populateCountries(){
  countrySelect.innerHTML='<option value="">Select your country</option>';
