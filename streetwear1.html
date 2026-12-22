@@ -108,7 +108,6 @@
         <div class="rule"></div>
         <p class="price-label">Your price</p>
         <div class="price" id="productPrice" aria-live="polite">Select size and country</div>
-        <p class="price-note">Choose a size and destination to see your price. Displayed price includes product cost, shipping and your $20 product margin.</p>
         <div class="rule"></div>
         <label class="field-label" for="size">SELECT SIZE</label>
         <select class="size-select" id="size" required>
@@ -193,7 +192,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="USA shipping for "+sizeSelect.options[sizeSelect.selectedIndex].text+": $"+shipUSD.toFixed(2)+". Shipping included in displayed price; reference exchange rates are used.";
+ shippingMessage.textContent="Shipping available for this destination."; reference exchange rates are used.";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
