@@ -186,7 +186,7 @@
       window.addEventListener("sacchi:country-updated", renderCart);
     }
 
-    /* PRODUCT SEARCH */
+    /* PRODUCT SEARCH — HOMEPAGE + ALL CATEGORY PAGES */
     function openSearch() {
       if (!searchOverlay) return;
       searchOverlay.classList.add("active");
@@ -203,8 +203,55 @@
     }
 
     const searchResults = document.getElementById("searchResults");
+    const categoryPages = ["fashion.html", "streetwear.html", "accessories.html"];
+    let allSearchProductsPromise;
 
-    function filterProducts(query) {
+    function getProductCardsFromDocument(doc, pageUrl) {
+      return [...doc.querySelectorAll(".product-card")].map(card => {
+        const link = card.querySelector(".product-info a[href], a[href]");
+        const title = card.querySelector(".product-info h3, h3");
+        if (!link || !title) return null;
+        const image = card.querySelector(".product-image img");
+        const description = card.querySelector(".product-info p");
+        return {
+          title: title.textContent.trim(),
+          description: description ? description.textContent.trim() : "",
+          href: new URL(link.getAttribute("href"), pageUrl).href,
+          image: image ? new URL(image.getAttribute("src"), pageUrl).href : ""
+        };
+      }).filter(Boolean);
+    }
+
+    function getAllSearchProducts() {
+      if (allSearchProductsPromise) return allSearchProductsPromise;
+
+      allSearchProductsPromise = (async () => {
+        const products = getProductCardsFromDocument(document, window.location.href);
+        const pages = await Promise.all(categoryPages.map(async page => {
+          try {
+            const pageUrl = new URL(page, window.location.href);
+            const response = await fetch(pageUrl.href, { cache: "no-cache" });
+            if (!response.ok) return [];
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            return getProductCardsFromDocument(doc, pageUrl.href);
+          } catch (error) {
+            console.warn("Could not load search category:", page, error);
+            return [];
+          }
+        }));
+
+        const unique = new Map();
+        [...products, ...pages.flat()].forEach(product => {
+          if (product.href) unique.set(product.href, product);
+        });
+        return [...unique.values()];
+      })();
+
+      return allSearchProductsPromise;
+    }
+
+    async function filterProducts(query) {
       if (!searchResults) return;
 
       const q = String(query || "").trim().toLowerCase();
@@ -213,13 +260,23 @@
       if (!q) {
         const hint = document.createElement("p");
         hint.className = "search-empty";
-        hint.textContent = "Type a product name to search Sacchi Flyier.";
+        hint.textContent = "Search across all Sacchi Flyier collections.";
         searchResults.appendChild(hint);
         return;
       }
 
-      const cards = [...document.querySelectorAll(".product-card")];
-      const matches = cards.filter(card => card.textContent.toLowerCase().includes(q));
+      const loading = document.createElement("p");
+      loading.className = "search-empty";
+      loading.textContent = "Searching products...";
+      searchResults.appendChild(loading);
+
+      const products = await getAllSearchProducts();
+      if (!searchInput || searchInput.value.trim().toLowerCase() !== q) return;
+      searchResults.replaceChildren();
+
+      const matches = products.filter(product =>
+        (product.title + " " + product.description).toLowerCase().includes(q)
+      );
 
       if (!matches.length) {
         const empty = document.createElement("p");
@@ -229,22 +286,15 @@
         return;
       }
 
-      matches.forEach(card => {
-        const productLink = card.querySelector(".product-info")?.closest("a") || card.querySelector('a[href]');
-        if (!productLink) return;
-
-        const title = card.querySelector(".product-info h3")?.textContent.trim() || "View product";
-        const description = card.querySelector(".product-info p")?.textContent.trim() || "";
-        const image = card.querySelector(".product-image img");
-
+      matches.forEach(product => {
         const result = document.createElement("a");
         result.className = "search-result";
-        result.href = productLink.getAttribute("href");
-        result.setAttribute("aria-label", "Open " + title);
+        result.href = product.href;
+        result.setAttribute("aria-label", "Open " + product.title);
 
-        if (image) {
+        if (product.image) {
           const thumbnail = document.createElement("img");
-          thumbnail.src = image.getAttribute("src");
+          thumbnail.src = product.image;
           thumbnail.alt = "";
           thumbnail.loading = "lazy";
           result.appendChild(thumbnail);
@@ -253,12 +303,12 @@
         const copy = document.createElement("span");
         copy.className = "search-result-copy";
         const name = document.createElement("strong");
-        name.textContent = title;
+        name.textContent = product.title;
         copy.appendChild(name);
 
-        if (description) {
+        if (product.description) {
           const detail = document.createElement("small");
-          detail.textContent = description;
+          detail.textContent = product.description;
           copy.appendChild(detail);
         }
 
