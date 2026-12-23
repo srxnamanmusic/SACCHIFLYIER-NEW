@@ -1198,3 +1198,75 @@ a{ text-decoration:none!important }
                     class="button"
                     style="color:#fff!important;-webkit-text-fill-color:#fff!important;"
                 >
+                        Learn More
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© <span data-current-year>2026</span> SACCHI FLYIER — FLY BEYOND LIMITS.</p>
+    </footer>
+
+    <!-- CART DRAWER -->
+    <div class="cart-panel" id="cartPanel" aria-hidden="true">
+        <div class="cart-backdrop" data-close-cart></div>
+        <section class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+            <div class="cart-head">
+                <h2 id="cartTitle">Your Cart</h2>
+                <button type="button" id="closeCart" aria-label="Close cart">×</button>
+            </div>
+            <div id="cartItems" class="cart-items" aria-live="polite"></div>
+            <div class="cart-summary">
+                <span>Subtotal</span>
+                <strong id="cartTotal">—</strong>
+            </div>
+            <button type="button" id="checkoutButton" class="cart-checkout" disabled>Proceed to Checkout</button>
+        </section>
+    </div>
+
+    <!-- PRODUCT SEARCH -->
+    <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+        <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+            <div class="search-head">
+                <h2 id="searchTitle">Search Sacchi Flyier</h2>
+                <button type="button" id="closeSearch" aria-label="Close search">×</button>
+            </div>
+            <label class="search-label" for="searchInput">What are you looking for?</label>
+            <input id="searchInput" type="search" placeholder="Search products..." autocomplete="off">
+            <p class="search-hint">Search the products shown on this homepage.</p>
+        </section>
+    </div>
+
+    <style>
+      .cart-panel,.search-overlay{position:fixed;inset:0;z-index:1000;display:none}
+      .cart-panel.active,.search-overlay.active{display:block}
+      .cart-panel{background:rgba(0,0,0,.62)}
+      .cart-backdrop{position:absolute;inset:0}
+      .cart-drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#090909;border-left:1px solid #333;padding:26px;display:flex;flex-direction:column;box-shadow:-20px 0 60px #0009;color:#fff}
+      .cart-head,.search-head{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #292929;padding-bottom:18px}
+      .cart-head h2,.search-head h2{font-size:24px;letter-spacing:1px}
+      .cart-head button,.search-head button{background:transparent;border:1px solid #444;color:#fff;width:38px;height:38px;font-size:27px;cursor:pointer}
+      .cart-items{overflow:auto;flex:1;padding:20px 0}
+      .cart-item{padding:15px 0;border-bottom:1px solid #292929}
+      .cart-item strong{display:block;font-size:14px}
+      .cart-item p,.cart-items>p{font-size:12px;color:#aaa;margin-top:7px;line-height:1.6}
+      .cart-remove{margin-top:9px;background:transparent;border:0;color:#bbb;text-decoration:underline;cursor:pointer;font-size:12px}
+      .cart-summary{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #333;padding:18px 0;font-size:14px}
+      .cart-checkout{width:100%;padding:16px;background:#f2f2ee;color:#050505;border:1px solid #fff;font-weight:800;letter-spacing:1px;cursor:pointer}
+      .cart-checkout:disabled{opacity:.45;cursor:not-allowed}
+      .search-overlay{background:rgba(0,0,0,.78);padding:8vh 18px;overflow:auto}
+      .search-dialog{width:min(620px,100%);margin:0 auto;background:#0b0b0b;border:1px solid #333;padding:26px;color:#fff;box-shadow:0 20px 70px #000b}
+      .search-label{display:block;margin:24px 0 9px;color:#aaa;font-size:12px}
+      .search-dialog input{width:100%;padding:16px;background:#050505;border:1px solid #555;color:#fff;font:inherit;outline:none}
+      .search-dialog input:focus{border-color:#fff}
+      .search-hint{font-size:11px;color:#888;margin-top:12px}
+      body:has(.cart-panel.active),body:has(.search-overlay.active){overflow:hidden}
+      @media(max-width:520px){.cart-drawer{padding:20px}.search-dialog{padding:20px}}
+    </style>
+
+    <script src="cart.js?v=20261223-cartsearch1"></script>
+    <script src="script.js?v=20261223-cartsearch1"></script>
+</body>
+</html>
