@@ -63,11 +63,11 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <div class="price" id="productPrice">Select country</div>
 <div class="rule"></div>
 <label for="color">COLOR</label>
-<select id="color"><option value="Apricot">Apricot</option><option value="Black">Black</option><option value="Light purple">Light purple</option><option value="Pink">Pink</option><option value="Red">Red</option><option value="Sky blue">Sky blue</option></select>
+<select id="color"><option value="" selected disabled>Select your color</option><option value="Apricot">Apricot</option><option value="Black">Black</option><option value="Light purple">Light purple</option><option value="Pink">Pink</option><option value="Red">Red</option><option value="Sky blue">Sky blue</option></select>
 <label for="size">SIZE</label>
-<select id="size"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL" selected>2XL</option></select>
+<select id="size"><option value="" selected disabled>Select your size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL">2XL</option></select>
 <label for="country">SHIPPING DESTINATION</label>
-<select id="country"><option value="">Loading countries…</option></select>
+<select id="country"><option value="" selected disabled>Loading countries…</option></select>
 <div class="shipping-price" id="shippingPrice">Choose your country to see the final price.</div>
 <div class="quantity-row"><span class="quantity-title">QUANTITY</span><div class="quantity-box"><button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button><span id="quantity">1</span><button type="button" id="increaseQty" aria-label="Increase quantity">+</button></div></div>
 <div class="buttons"><button type="button" class="add-cart" id="addCart" disabled>ADD TO CART</button><button type="button" class="buy-now" id="buyNow" disabled>BUY NOW</button></div>
@@ -332,7 +332,7 @@ function updatePrice(){
  shipEl.textContent=(shipping.feeIncludesDuty?"Shipping + customs duty: $":"Shipping: $")+shipping.fee.toFixed(2)+" · "+shipping.method+" · Estimated delivery: "+shipping.eta+".";
  addBtn.disabled=buyBtn.disabled=false;
 }
-function populateCountries(){const previous=api.getCountry();countrySelect.innerHTML='<option value="">Select your country</option>';Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});if(api.COUNTRIES[previous]&&previous!=="IN")countrySelect.value=previous;updatePrice()}
+function populateCountries(){countrySelect.innerHTML='<option value="" selected disabled>Select your country</option>';Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});updatePrice()}
 function item(){return {id:PRODUCT.id,productId:PRODUCT.id,name:PRODUCT.name+" — "+colorSelect.value+" — "+sizeSelect.value,sku:current[0],image:PRODUCT.image,quantity,country:selectedCode,countryName:api.COUNTRIES[selectedCode]?.name||"",currency:selectedCurrency,unitPriceUSD:unitUSD,unitPriceLocal:unitLocal,shippingCostUSD:shipUSD,productCostUSD:PRODUCT.productCostUSD,profitUSD:PRODUCT.profitUSD,variant:{color:colorSelect.value,size:sizeSelect.value,weightGrams:current[1]}}}
 countrySelect.addEventListener("change",()=>{try{api.setCountry(countrySelect.value)}catch(e){}updatePrice()});colorSelect.addEventListener("change",updatePrice);sizeSelect.addEventListener("change",updatePrice);
 document.getElementById("increaseQty").addEventListener("click",()=>{quantity=Math.min(99,quantity+1);qtyEl.textContent=quantity});document.getElementById("decreaseQty").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);qtyEl.textContent=quantity});
