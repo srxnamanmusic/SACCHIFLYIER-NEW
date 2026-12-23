@@ -83,7 +83,22 @@
   if(!validate())return;
   await renderLocal();
   if(submit.disabled)return;
-  say("Test only: your checkout passed browser validation. Shipping and payment are not connected. No order has been placed and no payment has been collected.","success");
+  submit.disabled=true;
+  const originalLabel=submit.querySelector("span");
+  if(originalLabel)originalLabel.textContent="SENDING REQUEST…";
+  const fields=Object.fromEntries(new FormData(form).entries());
+  const payload={...fields,currency,displayedTotal:totalEl.textContent,items:items.map(item=>({name:item.name,sku:item.sku||"",quantity:Number(item.quantity),unitPriceUSD:Number(item.unitPriceUSD),color:item.color||"",model:item.model||""}))};
+  try{
+   const response=await fetch("https://sacchiflyier-admin.amansransran3.workers.dev/api/order-notification",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success)throw new Error(data.error||"We could not send your checkout request. Please try again.");
+   say("Your checkout request has been emailed successfully. Reference: "+data.reference+". No payment has been collected and your order is not confirmed until Sacchi Flyier contacts you.","success");
+   if(originalLabel)originalLabel.textContent="REQUEST SENT";
+  }catch(error){
+   submit.disabled=false;
+   if(originalLabel)originalLabel.textContent="SEND ORDER REQUEST";
+   say(error.message||"Unable to send your request. Please try again.","error");
+  }
  });
  (async()=>{await api.refreshCurrencyData();populate();render();await renderLocal()})();
  window.addEventListener("sacchi:cart-updated",render);
