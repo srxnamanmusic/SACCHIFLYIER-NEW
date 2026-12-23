@@ -568,3 +568,22 @@ select:focus-visible {
     margin-top: 50px;
   }
 }
+
+
+/* CHECKOUT PHONE: COUNTRY CALLING CODE + NUMBER */
+.checkout-phone-row{
+  display:grid;
+  grid-template-columns:minmax(145px,.72fr) minmax(0,1.28fr);
+  gap:10px;
+  align-items:stretch;
+}
+.checkout-phone-row select,
+.checkout-phone-row input{
+  width:100%;
+  min-width:0;
+}
+@media(max-width:600px){
+  .checkout-phone-row{
+    grid-template-columns:minmax(125px,.8fr) minmax(0,1.2fr);
+  }
+}
