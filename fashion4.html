@@ -321,8 +321,7 @@ const SHIPPING={
 };
 function updatePrice(){
  selectedCode=countrySelect.value;current=variants[colorSelect.value]?.[sizeSelect.value]||null;skuEl.textContent=current?current[0]+" · "+colorSelect.value+" / "+sizeSelect.value:"Select a color and size";unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
- if(!current){unavailable("This color and size combination is not available.");return}
- if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Choose your country to see the final price in your currency.";return}
+ if(!current||!selectedCode){priceEl.textContent="Select size and country";shipEl.textContent="";return}
  const c=api.COUNTRIES[selectedCode];if(!c){unavailable("Country details could not be loaded. Please refresh.");return}
  const shipping=SHIPPING[selectedCode];
  if(!shipping){unavailable("Shipping is not yet verified for this destination. Please choose another country.");return}
