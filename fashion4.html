@@ -182,7 +182,11 @@ const SHIPPING={
   ER:{fee:27.41,method:"CJPacket Liquid Line",eta:"20–60 days"},
   EE:{fee:28.52,method:"PostNL",eta:"15–45 days"},
   SZ:{fee:23.88,method:"CJPacket Liquid Line",eta:"20–60 days"},
-  ET:{fee:20.91,method:"CJPacket Liquid Line",eta:"20–60 days"},};
+  ET:{fee:20.91,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  HT:{fee:28.89,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  HN:{fee:28.89,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  HK:{fee:4.96,method:"CJPacket EUB",eta:"12–50 days"},
+  HU:{fee:26.44,method:"PostNL",eta:"15–45 days"},};
 function updatePrice(){
  selectedCode=countrySelect.value;current=variants[colorSelect.value]?.[sizeSelect.value]||null;skuEl.textContent=current?current[0]+" · "+colorSelect.value+" / "+sizeSelect.value:"Select a color and size";unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
  if(!current){unavailable("This color and size combination is not available.");return}
