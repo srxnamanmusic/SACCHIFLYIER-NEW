@@ -19,11 +19,59 @@
     try{const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://sacchiflyier.in/login.html"}});if(error)throw error;if(data.session){showMessage("Your account is ready. Welcome to Sacchi Flyier.","success");window.location.href="account.html";}else{showMessage("Registration successful. Check your email and confirm your address before logging in.","success");event.target.reset();}}
     catch(error){showMessage(error.message||"Unable to create your account.","error");}finally{busy(button,false,"Create Account");}
   });
-  document.getElementById("loginForm")?.addEventListener("submit",async event=>{
-    event.preventDefault();const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value,button=document.getElementById("loginButton");
-    busy(button,true,"Logging In...");showMessage("Checking your account...");
-    try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!data.session)throw new Error("Login could not be completed. Please try again.");showMessage("Login successful. Welcome back.","success");window.location.replace("account.html");}
-    catch(error){showMessage(error.message||"Login failed. Check your email and password.","error");}finally{busy(button,false,"Log In");}
+  let pendingLoginChallenge = "";
+  const otpForm = document.getElementById("loginOtpForm");
+  const loginForm = document.getElementById("loginForm");
+  loginForm?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value,button=document.getElementById("loginButton");
+    busy(button,true,"Verifying...");
+    showMessage("Checking your email and password...");
+    try{
+      const response=await fetch("https://sacchiflyier-admin.amansransran3.workers.dev/api/customer-login/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.error||"Unable to start secure login.");
+      pendingLoginChallenge=result.challengeId;
+      loginForm.hidden=true;
+      if(otpForm)otpForm.hidden=false;
+      document.getElementById("loginOtpCode")?.focus();
+      showMessage(result.message||"Enter the 6-digit code sent to your email.","success");
+    }catch(error){showMessage(error.message||"Login failed. Please try again.","error");}
+    finally{busy(button,false,"Log In");}
+  });
+  otpForm?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const code=document.getElementById("loginOtpCode").value.trim(),button=document.getElementById("verifyOtpButton");
+    busy(button,true,"Verifying Code...");
+    showMessage("Verifying your login code...");
+    try{
+      const response=await fetch("https://sacchiflyier-admin.amansransran3.workers.dev/api/customer-login/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({challengeId:pendingLoginChallenge,code})});
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.error||"The login code could not be verified.");
+      const {error}=await client.auth.setSession({access_token:result.session.access_token,refresh_token:result.session.refresh_token});
+      if(error)throw error;
+      showMessage("Email verified. Welcome back to Sacchi Flyier.","success");
+      window.location.replace("account.html");
+    }catch(error){showMessage(error.message||"Verification failed. Please try again.","error");}
+    finally{busy(button,false,"Verify & Log In");}
+  });
+  document.getElementById("resendLoginOtp")?.addEventListener("click",async()=>{
+    const button=document.getElementById("resendLoginOtp");
+    busy(button,true,"Sending...");
+    try{
+      const response=await fetch("https://sacchiflyier-admin.amansransran3.workers.dev/api/customer-login/resend",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({challengeId:pendingLoginChallenge})});
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.error||"Unable to resend your code.");
+      showMessage(result.message||"A new code has been sent.","success");
+    }catch(error){showMessage(error.message||"Unable to resend your code.","error");}
+    finally{busy(button,false,"Resend Code");}
+  });
+  document.getElementById("backToLogin")?.addEventListener("click",()=>{
+    pendingLoginChallenge="";
+    if(otpForm)otpForm.hidden=true;
+    if(loginForm)loginForm.hidden=false;
+    document.getElementById("loginOtpCode").value="";
+    showMessage("Enter your email and password to start again.");
   });
   document.getElementById("forgotPassword")?.addEventListener("click",async()=>{const email=document.getElementById("loginEmail").value.trim();if(!email){showMessage("Enter your email address in the Login section first.","error");document.getElementById("loginEmail").focus();return;}showMessage("Sending password reset email...");try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:"https://sacchiflyier.in/reset-password.html"});if(error)throw error;showMessage("If an account exists for this email, a password reset link has been sent.","success");}catch(error){showMessage(error.message||"Unable to send the reset email.","error");}});
 
