@@ -208,6 +208,28 @@ const SHIPPING={
   LA:{fee:4.69,method:"CJPacket EUB",eta:"12–50 days"},
   LV:{fee:22.14,method:"PostNL",eta:"15–45 days"},
   LB:{fee:20.85,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  MA:{fee:10.29,method:"CJPacket EUB",eta:"12–50 days"},
+  MD:{fee:17.54,method:"CJPacket EUB",eta:"12–50 days"},
+  MG:{fee:20.99,method:"CJPacket EUB",eta:"12–50 days"},
+  MV:{fee:7.32,method:"CJPacket EUB",eta:"12–50 days"},
+  MX:{fee:14.58,method:"CJPacket EUB",eta:"12–50 days"},
+  MK:{fee:23.20,method:"CJPacket EUB",eta:"12–50 days"},
+  MM:{fee:6.26,method:"CJPacket EUB",eta:"12–50 days"},
+  MN:{fee:5.15,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  MZ:{fee:20.34,method:"CJPacket EUB",eta:"12–50 days"},
+  MR:{fee:21.64,method:"CJPacket EUB",eta:"12–50 days"},
+  MU:{fee:16.09,method:"CJPacket Liquid Line",eta:"20–90 days"},
+  MW:{fee:23.51,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  MY:{fee:5.62,method:"CJPacket EUB",eta:"12–50 days"},
+  MO:{fee:12.94,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  ME:{fee:16.35,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  MC:{fee:23.69,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  MT:{fee:21.96,method:"CJPacket EUB",eta:"14–26 days"},
+  MQ:{fee:32.65,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  MS:{fee:28.89,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  ML:{fee:24.81,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  MH:{fee:23.88,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  YT:{fee:26.07,method:"PostNL",eta:"15–45 days",feeIncludesDuty:true},
   FM:{fee:105.82,method:"DHL Official",eta:"3–7 days"},};
 function updatePrice(){
  selectedCode=countrySelect.value;current=variants[colorSelect.value]?.[sizeSelect.value]||null;skuEl.textContent=current?current[0]+" · "+colorSelect.value+" / "+sizeSelect.value:"Select a color and size";unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
@@ -219,7 +241,7 @@ function updatePrice(){
  shipUSD=shipping.fee;const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2)),converted=api.convertUSD(total,c.currency);
  if(converted===null){unavailable("Reference exchange rate for "+c.currency+" is unavailable.");return}
  selectedCurrency=c.currency;unitUSD=total;unitLocal=Number(converted.toFixed(2));priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping: $"+shipping.fee.toFixed(2)+" · "+shipping.method+" · Estimated delivery: "+shipping.eta+".";
+ shipEl.textContent=(shipping.feeIncludesDuty?"Shipping + customs duty: $":"Shipping: $")+shipping.fee.toFixed(2)+" · "+shipping.method+" · Estimated delivery: "+shipping.eta+".";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){const previous=api.getCountry();countrySelect.innerHTML='<option value="">Select your country</option>';Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});if(api.COUNTRIES[previous]&&previous!=="IN")countrySelect.value=previous;updatePrice()}
