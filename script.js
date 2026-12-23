@@ -80,9 +80,39 @@
           ? cartAPI.formatMoney(amount, currency)
           : cartAPI.formatMoney(Number(item.unitPriceUSD) || 0, "USD");
 
-        details.textContent = price + " × " + Number(item.quantity || 1) +
+        details.textContent = price +
           (item.color ? " · " + item.color : "") +
           (item.model ? " · " + item.model : "");
+
+        const controls = document.createElement("div");
+        controls.className = "cart-quantity";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.className = "cart-quantity-button";
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", "Decrease quantity of " + (item.name || "product"));
+        minus.disabled = Number(item.quantity || 1) <= 1;
+        minus.addEventListener("click", () => {
+          cartAPI.updateQuantity(item.id, Math.max(1, Number(item.quantity || 1) - 1));
+        });
+
+        const quantity = document.createElement("span");
+        quantity.className = "cart-quantity-value";
+        quantity.textContent = String(Number(item.quantity || 1));
+        quantity.setAttribute("aria-live", "polite");
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.className = "cart-quantity-button";
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", "Increase quantity of " + (item.name || "product"));
+        plus.disabled = Number(item.quantity || 1) >= 99;
+        plus.addEventListener("click", () => {
+          cartAPI.updateQuantity(item.id, Math.min(99, Number(item.quantity || 1) + 1));
+        });
+
+        controls.append(minus, quantity, plus);
 
         const remove = document.createElement("button");
         remove.type = "button";
@@ -97,7 +127,7 @@
           renderCart();
         });
 
-        row.append(name, details, remove);
+        row.append(name, details, controls, remove);
         cartItemsElement.appendChild(row);
       });
 
