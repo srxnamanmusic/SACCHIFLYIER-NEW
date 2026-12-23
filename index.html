@@ -1234,7 +1234,8 @@ a{ text-decoration:none!important }
             </div>
             <label class="search-label" for="searchInput">What are you looking for?</label>
             <input id="searchInput" type="search" placeholder="Search products..." autocomplete="off">
-            <p class="search-hint">Search the products shown on this homepage.</p>
+            <p class="search-hint">Start typing a product name to see matching products.</p>
+            <div id="searchResults" class="search-results" aria-live="polite"></div>
         </section>
     </div>
 
@@ -1266,6 +1267,16 @@ a{ text-decoration:none!important }
       .search-dialog input{width:100%;padding:16px;background:#050505;border:1px solid #555;color:#fff;font:inherit;outline:none}
       .search-dialog input:focus{border-color:#fff}
       .search-hint{font-size:11px;color:#888;margin-top:12px}
+      .search-results{display:grid;gap:10px;margin-top:18px;max-height:52vh;overflow:auto}
+      .search-result{display:flex;align-items:center;gap:13px;padding:10px;background:#141414;border:1px solid #333;color:#fff;text-decoration:none;transition:border-color .2s,background .2s}
+      .search-result:hover{background:#1b1b1b;border-color:#c7ad7a}
+      .search-result img{width:58px;height:68px;object-fit:cover;background:#222;flex:0 0 auto}
+      .search-result-copy{display:grid;gap:5px;min-width:0}
+      .search-result-copy strong{font-size:13px;line-height:1.35}
+      .search-result-copy small{font-size:11px;color:#aaa}
+      .search-result-arrow{margin-left:auto;color:#c7ad7a;font-size:20px}
+      .search-empty{font-size:12px;color:#aaa;padding:12px 2px}
+
       body:has(.cart-panel.active),body:has(.search-overlay.active){overflow:hidden}
       @media(max-width:520px){.cart-drawer{padding:20px}.search-dialog{padding:20px}}
     </style>
