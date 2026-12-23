@@ -186,7 +186,15 @@ const SHIPPING={
   HT:{fee:28.89,method:"CJPacket Liquid Line",eta:"20–60 days"},
   HN:{fee:28.89,method:"CJPacket Liquid Line",eta:"20–60 days"},
   HK:{fee:4.96,method:"CJPacket EUB",eta:"12–50 days"},
-  HU:{fee:26.44,method:"PostNL",eta:"15–45 days"},};
+  HU:{fee:26.44,method:"PostNL",eta:"15–45 days"},
+  IS:{fee:17.15,method:"CJPacket Liquid Line",eta:"8–13 days"},
+  ID:{fee:10.90,method:"CJPacket Liquid Line",eta:"15–30 days"},
+  IR:{fee:20.91,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  IQ:{fee:27.50,method:"PostNL",eta:"15–45 days"},
+  IE:{fee:20.97,method:"CJPacket EUB",eta:"12–50 days"},
+  IM:{fee:14.05,method:"CJPacket Liquid Line",eta:"7–11 days"},
+  IL:{fee:12.55,method:"CJPacket EUB",eta:"12–50 days"},
+  IT:{fee:14.09,method:"CJPacket Euro Ordinary",eta:"12–18 days"},};
 function updatePrice(){
  selectedCode=countrySelect.value;current=variants[colorSelect.value]?.[sizeSelect.value]||null;skuEl.textContent=current?current[0]+" · "+colorSelect.value+" / "+sizeSelect.value:"Select a color and size";unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
  if(!current){unavailable("This color and size combination is not available.");return}
