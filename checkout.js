@@ -80,7 +80,7 @@
   if(items.some(x=>x.country!==countrySelect.value)){say("The checkout country must match the delivery country selected on the product page. Please return and select the same destination.","error");return false}
   return true;
  }
- countrySelect.addEventListener("change",async()=>{clear();try{api.setCountry(countrySelect.value);await renderLocal()}catch(e){say(e.message,"error")}});
+ countrySelect.addEventListener("change",async()=>{clear();if(phoneCodes[countrySelect.value]&&phoneCodeSelect)phoneCodeSelect.value=phoneCodes[countrySelect.value];try{api.setCountry(countrySelect.value);await renderLocal()}catch(e){say(e.message,"error")}});
  form.addEventListener("submit",async e=>{
   e.preventDefault();clear();if(!form.checkValidity()){form.reportValidity();return}
   if(!validate())return;
