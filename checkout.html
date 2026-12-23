@@ -42,8 +42,9 @@
             <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
           </div>
           <div class="checkout-field">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" placeholder="Your phone number" autocomplete="tel" required>
+            <label for="phone">Phone Number (include country code)</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 202 555 0123" autocomplete="tel" inputmode="tel" pattern="\+[1-9][0-9\s().-]{6,19}" title="Enter your country calling code followed by your phone number, for example +1 202 555 0123." aria-describedby="phone-country-code-note" required>
+            <p class="checkout-field-note" id="phone-country-code-note">Include the international calling code starting with + (for example, +1, +44 or +61).</p>
           </div>
         </section>
 
