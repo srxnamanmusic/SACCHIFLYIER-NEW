@@ -257,6 +257,7 @@ const SHIPPING={
   PR:{fee:38.46,method:"CJPacket Postal",eta:"12–50 days"},
   PT:{fee:14.57,method:"CJPacket Euro Ordinary",eta:"12–18 days"},
   PY:{fee:32.25,method:"PostNL",eta:"15–45 days"},
+  QA:{fee:25.83,method:"CJPacket Sensitive",eta:"10–15 days"},
   FM:{fee:105.82,method:"DHL Official",eta:"3–7 days"},};
 function updatePrice(){
  selectedCode=countrySelect.value;current=variants[colorSelect.value]?.[sizeSelect.value]||null;skuEl.textContent=current?current[0]+" · "+colorSelect.value+" / "+sizeSelect.value:"Select a color and size";unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
