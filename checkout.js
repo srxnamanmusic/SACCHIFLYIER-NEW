@@ -5,6 +5,8 @@
  "use strict";
  const api=window.SacchiCart,form=document.getElementById("checkout-form");
  const countrySelect=document.getElementById("country"),itemsBox=document.getElementById("checkout-items");
+ const phoneCodeSelect=document.getElementById("phoneCode"),phoneNumberInput=document.getElementById("phoneNumber");
+ const phoneCodes={US:"+1",CA:"+1",GB:"+44",AU:"+61",NZ:"+64",FR:"+33",DE:"+49",IT:"+39",ES:"+34",NL:"+31",BE:"+32",SE:"+46",NO:"+47",DK:"+45",CH:"+41",AT:"+43",PT:"+351",IE:"+353",PL:"+48",JP:"+81",KR:"+82",SG:"+65",MY:"+60",TH:"+66",PH:"+63",ID:"+62",VN:"+84",AE:"+971",SA:"+966",QA:"+974",KW:"+965",BH:"+973",EG:"+20",ZA:"+27",NG:"+234",KE:"+254",BR:"+55",MX:"+52",AR:"+54",CL:"+56",CO:"+57",TR:"+90",IL:"+972",UA:"+380",KZ:"+7",RU:"+7"};
  const quantityEl=document.getElementById("checkout-quantity"),quantitySummary=document.getElementById("checkout-quantity-summary"),subtotalEl=document.getElementById("checkout-subtotal");
  const currencyNote=document.getElementById("checkout-currency-note"),rateDateEl=document.getElementById("checkout-rate-date");
  const shippingEl=document.getElementById("checkout-shipping"),totalEl=document.getElementById("checkout-total");
@@ -23,6 +25,7 @@
    if(code==="IN")return;const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o);
   });
   if(list[selected])countrySelect.value=selected;
+  if(phoneCodes[selected]&&phoneCodeSelect)phoneCodeSelect.value=phoneCodes[selected];
  }
  function render(){
   items=api.getCheckoutItems();
@@ -87,7 +90,10 @@
   const originalLabel=submit.querySelector("span");
   if(originalLabel)originalLabel.textContent="SENDING REQUEST…";
   const fields=Object.fromEntries(new FormData(form).entries());
-  const payload={...fields,currency,displayedTotal:totalEl.textContent,items:items.map(item=>({name:item.name,sku:item.sku||"",quantity:Number(item.quantity),unitPriceUSD:Number(item.unitPriceUSD),color:item.color||"",model:item.model||""}))};
+  const completePhone=(fields.phoneCode+" "+fields.phoneNumber).trim();
+  const payload={...fields,phone:completePhone,currency,displayedTotal:totalEl.textContent,items:items.map(item=>({name:item.name,sku:item.sku||"",quantity:Number(item.quantity),unitPriceUSD:Number(item.unitPriceUSD),color:item.color||"",model:item.model||""}))};
+  delete payload.phoneCode;
+  delete payload.phoneNumber;
   try{
    const response=await fetch("https://sacchiflyier-admin.amansransran3.workers.dev/api/order-notification",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
    const data=await response.json().catch(()=>({}));
