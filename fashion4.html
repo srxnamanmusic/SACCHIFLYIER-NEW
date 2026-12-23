@@ -230,6 +230,20 @@ const SHIPPING={
   ML:{fee:24.81,method:"CJPacket Liquid Line",eta:"20–60 days"},
   MH:{fee:23.88,method:"CJPacket Liquid Line",eta:"20–60 days"},
   YT:{fee:26.07,method:"PostNL",eta:"15–45 days",feeIncludesDuty:true},
+
+  NA:{fee:31.74,method:"PostNL",eta:"15–45 days"},
+  NR:{fee:57.40,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  NP:{fee:16.97,method:"CJPacket EUB",eta:"12–50 days"},
+  NL:{fee:13.39,method:"CJPacket Euro Ordinary",eta:"12–18 days"},
+  NC:{fee:35.38,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  NZ:{fee:16.02,method:"CJPacket Special Line",eta:"12–25 days"},
+  NI:{fee:27.41,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  NE:{fee:23.51,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  NG:{fee:26.59,method:"CJPacket Postal",eta:"12–50 days"},
+  NU:{fee:30.13,method:"PostNL",eta:"15–45 days"},
+  NF:{fee:29.84,method:"PostNL",eta:"15–45 days"},
+  MP:{fee:25.36,method:"CJPacket Liquid Line",eta:"20–60 days"},
+  NO:{fee:17.93,method:"CJPacket EUB Special Line",eta:"8–12 days"},
   FM:{fee:105.82,method:"DHL Official",eta:"3–7 days"},};
 function updatePrice(){
  selectedCode=countrySelect.value;current=variants[colorSelect.value]?.[sizeSelect.value]||null;skuEl.textContent=current?current[0]+" · "+colorSelect.value+" / "+sizeSelect.value:"Select a color and size";unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
