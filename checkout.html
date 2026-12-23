@@ -42,9 +42,57 @@
             <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
           </div>
           <div class="checkout-field">
-            <label for="phone">Phone Number (include country code)</label>
-            <input type="tel" id="phone" name="phone" placeholder="+1 202 555 0123" autocomplete="tel" inputmode="tel" pattern="\+[1-9][0-9\s().-]{6,19}" title="Enter your country calling code followed by your phone number, for example +1 202 555 0123." aria-describedby="phone-country-code-note" required>
-            <p class="checkout-field-note" id="phone-country-code-note">Include the international calling code starting with + (for example, +1, +44 or +61).</p>
+            <label for="phoneNumber">Phone Number</label>
+            <div class="checkout-phone-row">
+              <select id="phoneCode" name="phoneCode" autocomplete="tel-country-code" aria-label="Country calling code" required>
+                <option value="+1">United States / Canada (+1)</option>
+                <option value="+44">United Kingdom (+44)</option>
+                <option value="+61">Australia (+61)</option>
+                <option value="+64">New Zealand (+64)</option>
+                <option value="+33">France (+33)</option>
+                <option value="+49">Germany (+49)</option>
+                <option value="+39">Italy (+39)</option>
+                <option value="+34">Spain (+34)</option>
+                <option value="+31">Netherlands (+31)</option>
+                <option value="+32">Belgium (+32)</option>
+                <option value="+46">Sweden (+46)</option>
+                <option value="+47">Norway (+47)</option>
+                <option value="+45">Denmark (+45)</option>
+                <option value="+41">Switzerland (+41)</option>
+                <option value="+43">Austria (+43)</option>
+                <option value="+351">Portugal (+351)</option>
+                <option value="+353">Ireland (+353)</option>
+                <option value="+48">Poland (+48)</option>
+                <option value="+81">Japan (+81)</option>
+                <option value="+82">South Korea (+82)</option>
+                <option value="+65">Singapore (+65)</option>
+                <option value="+60">Malaysia (+60)</option>
+                <option value="+66">Thailand (+66)</option>
+                <option value="+63">Philippines (+63)</option>
+                <option value="+62">Indonesia (+62)</option>
+                <option value="+84">Vietnam (+84)</option>
+                <option value="+971">United Arab Emirates (+971)</option>
+                <option value="+966">Saudi Arabia (+966)</option>
+                <option value="+974">Qatar (+974)</option>
+                <option value="+965">Kuwait (+965)</option>
+                <option value="+973">Bahrain (+973)</option>
+                <option value="+20">Egypt (+20)</option>
+                <option value="+27">South Africa (+27)</option>
+                <option value="+234">Nigeria (+234)</option>
+                <option value="+254">Kenya (+254)</option>
+                <option value="+55">Brazil (+55)</option>
+                <option value="+52">Mexico (+52)</option>
+                <option value="+54">Argentina (+54)</option>
+                <option value="+56">Chile (+56)</option>
+                <option value="+57">Colombia (+57)</option>
+                <option value="+90">Türkiye (+90)</option>
+                <option value="+972">Israel (+972)</option>
+                <option value="+380">Ukraine (+380)</option>
+                <option value="+7">Kazakhstan / Russia (+7)</option>
+              </select>
+              <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Phone number" autocomplete="tel-national" inputmode="tel" pattern="[0-9\\s().-]{6,18}" title="Enter your phone number without the country calling code." required>
+            </div>
+            <p class="checkout-field-note" id="phone-country-code-note">Select the calling code first, then enter your phone number.</p>
           </div>
         </section>
 
