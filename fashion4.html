@@ -95,26 +95,40 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 "use strict";
 const PRODUCT={id:"fashion4",name:"European And American High-End Professional Suit Set",image:"fashion-4.jpg",productCostUSD:13.37,profitUSD:20};
 const variants={
-"Apricot":{S:["CJTZ353454401AZ",700,13.04],M:["CJTZ353454402BY",700,13.04],L:["CJTZ353454403CX",700,13.04],XL:["CJTZ353454404DW",700,13.04],"2XL":["CJTZ353454405EV",700,13.04]},
-"Black":{S:["CJTZ353454411KP",700,13.04],M:["CJTZ353454412LO",700,13.04],L:["CJTZ353454413MN",700,13.04],XL:["CJTZ353454414NM",700,13.04],"2XL":["CJTZ353454415OL",700,13.04]},
-"Light purple":{S:["CJTZ353454421UF",700,13.04],M:["CJTZ353454422VE",700,13.04],L:["CJTZ353454423WD",700,13.04],XL:["CJTZ353454424XC",700,13.04],"2XL":["CJTZ353454425YB",700,13.04]},
-"Pink":{S:["CJTZ353454426ZA",700,13.04],M:["CJTZ353454427AZ",700,13.04],L:["CJTZ353454428BY",700,13.04],XL:["CJTZ353454429CX",700,13.04],"2XL":["CJTZ353454430DW",700,13.04]},
-"Red":{S:["CJTZ353454406FU",700,13.04],M:["CJTZ353454407GT",700,13.04],L:["CJTZ353454408HS",700,13.04],XL:["CJTZ353454409IR",700,13.04],"2XL":["CJTZ353454410JQ",700,13.04]},
-"Sky blue":{S:["CJTZ353454416PK",700,13.04],M:["CJTZ353454417QJ",700,13.04],L:["CJTZ353454418RI",700,13.04],XL:["CJTZ353454419SH",700,13.04],"2XL":["CJTZ353454420TG",700,13.04]}
+"Apricot":{S:["CJTZ353454401AZ",700],M:["CJTZ353454402BY",700],L:["CJTZ353454403CX",700],XL:["CJTZ353454404DW",700],"2XL":["CJTZ353454405EV",700]},
+"Black":{S:["CJTZ353454411KP",700],M:["CJTZ353454412LO",700],L:["CJTZ353454413MN",700],XL:["CJTZ353454414NM",700],"2XL":["CJTZ353454415OL",700]},
+"Light purple":{S:["CJTZ353454421UF",700],M:["CJTZ353454422VE",700],L:["CJTZ353454423WD",700],XL:["CJTZ353454424XC",700],"2XL":["CJTZ353454425YB",700]},
+"Pink":{S:["CJTZ353454426ZA",700],M:["CJTZ353454427AZ",700],L:["CJTZ353454428BY",700],XL:["CJTZ353454429CX",700],"2XL":["CJTZ353454430DW",700]},
+"Red":{S:["CJTZ353454406FU",700],M:["CJTZ353454407GT",700],L:["CJTZ353454408HS",700],XL:["CJTZ353454409IR",700],"2XL":["CJTZ353454410JQ",700]},
+"Sky blue":{S:["CJTZ353454416PK",700],M:["CJTZ353454417QJ",700],L:["CJTZ353454418RI",700],XL:["CJTZ353454419SH",700],"2XL":["CJTZ353454420TG",700]}
 };
 const api=window.SacchiCart,countrySelect=document.getElementById("country"),priceEl=document.getElementById("productPrice"),shipEl=document.getElementById("shippingPrice"),qtyEl=document.getElementById("quantity"),addBtn=document.getElementById("addCart"),buyBtn=document.getElementById("buyNow"),colorSelect=document.getElementById("color"),sizeSelect=document.getElementById("size"),skuEl=document.getElementById("skuValue");
 let quantity=1,selectedCode="",selectedCurrency="",unitUSD=null,unitLocal=null,shipUSD=null,current=null;
 function unavailable(msg){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=msg;addBtn.disabled=buyBtn.disabled=true}
+const SHIPPING={
+ AF:{fee:24.99,method:"CJPacket Liquid Line",eta:"20–60 days"},
+ AL:{fee:19.95,method:"CJPacket EUB",eta:"12–50 days"},
+ DZ:{fee:24.75,method:"CJPacket Liquid Line",eta:"20–60 days"},
+ AD:{fee:17.89,method:"CJPacket Liquid Line",eta:"20–60 days"},
+ AO:{fee:24.81,method:"CJPacket Liquid Line",eta:"20–60 days"},
+ AG:{fee:23.51,method:"CJPacket Liquid Line",eta:"20–60 days"},
+ AR:{fee:17.80,method:"CJPacket EUB",eta:"12–50 days"},
+ AM:{fee:23.20,method:"CJPacket EUB",eta:"12–50 days"},
+ AU:{fee:14.55,method:"CJPacket EUB",eta:"12–50 days"},
+ AT:{fee:14.06,method:"CJPacket Euro Ordinary",eta:"12–18 days"},
+ AZ:{fee:18.27,method:"CJPacket EUB",eta:"12–50 days"}
+};
 function updatePrice(){
  selectedCode=countrySelect.value;current=variants[colorSelect.value]?.[sizeSelect.value]||null;skuEl.textContent=current?current[0]+" · "+colorSelect.value+" / "+sizeSelect.value:"Select a color and size";unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
  if(!current){unavailable("This color and size combination is not available.");return}
  if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Choose your country to see the final price in your currency.";return}
  const c=api.COUNTRIES[selectedCode];if(!c){unavailable("Country details could not be loaded. Please refresh.");return}
- if(selectedCode!=="US"){unavailable("Shipping rate is currently confirmed only for the United States. Please select United States to continue.");return}
- shipUSD=current[2];const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2)),converted=api.convertUSD(total,c.currency);
+ const shipping=SHIPPING[selectedCode];
+ if(!shipping){unavailable("Shipping is not yet verified for this destination. Please choose another country.");return}
+ shipUSD=shipping.fee;const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2)),converted=api.convertUSD(total,c.currency);
  if(converted===null){unavailable("Reference exchange rate for "+c.currency+" is unavailable.");return}
  selectedCurrency=c.currency;unitUSD=total;unitLocal=Number(converted.toFixed(2));priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shipEl.textContent="Shipping available for this destination."; delivery: 5–11 days for 62% of orders.";
+ shipEl.textContent="Shipping: $"+shipping.fee.toFixed(2)+" · "+shipping.method+" · Estimated delivery: "+shipping.eta+".";
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){const previous=api.getCountry();countrySelect.innerHTML='<option value="">Select your country</option>';Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});if(api.COUNTRIES[previous]&&previous!=="IN")countrySelect.value=previous;updatePrice()}
