@@ -202,11 +202,71 @@
       filterProducts("");
     }
 
-    function filterProducts(query) {
-      const q = String(query || "").trim().toLowerCase();
+    const searchResults = document.getElementById("searchResults");
 
-      document.querySelectorAll(".product-card").forEach(card => {
-        card.hidden = Boolean(q) && !card.textContent.toLowerCase().includes(q);
+    function filterProducts(query) {
+      if (!searchResults) return;
+
+      const q = String(query || "").trim().toLowerCase();
+      searchResults.replaceChildren();
+
+      if (!q) {
+        const hint = document.createElement("p");
+        hint.className = "search-empty";
+        hint.textContent = "Type a product name to search Sacchi Flyier.";
+        searchResults.appendChild(hint);
+        return;
+      }
+
+      const cards = [...document.querySelectorAll(".product-card")];
+      const matches = cards.filter(card => card.textContent.toLowerCase().includes(q));
+
+      if (!matches.length) {
+        const empty = document.createElement("p");
+        empty.className = "search-empty";
+        empty.textContent = "No products found. Try another product name.";
+        searchResults.appendChild(empty);
+        return;
+      }
+
+      matches.forEach(card => {
+        const productLink = card.querySelector(".product-info")?.closest("a") || card.querySelector('a[href]');
+        if (!productLink) return;
+
+        const title = card.querySelector(".product-info h3")?.textContent.trim() || "View product";
+        const description = card.querySelector(".product-info p")?.textContent.trim() || "";
+        const image = card.querySelector(".product-image img");
+
+        const result = document.createElement("a");
+        result.className = "search-result";
+        result.href = productLink.getAttribute("href");
+        result.setAttribute("aria-label", "Open " + title);
+
+        if (image) {
+          const thumbnail = document.createElement("img");
+          thumbnail.src = image.getAttribute("src");
+          thumbnail.alt = "";
+          thumbnail.loading = "lazy";
+          result.appendChild(thumbnail);
+        }
+
+        const copy = document.createElement("span");
+        copy.className = "search-result-copy";
+        const name = document.createElement("strong");
+        name.textContent = title;
+        copy.appendChild(name);
+
+        if (description) {
+          const detail = document.createElement("small");
+          detail.textContent = description;
+          copy.appendChild(detail);
+        }
+
+        const arrow = document.createElement("span");
+        arrow.className = "search-result-arrow";
+        arrow.textContent = "→";
+        result.append(copy, arrow);
+        searchResults.appendChild(result);
       });
     }
 
