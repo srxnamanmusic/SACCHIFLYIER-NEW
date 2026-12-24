@@ -122,7 +122,21 @@ countrySelect.addEventListener("change",()=>{try{api.setCountry(countrySelect.va
 document.getElementById("increaseQty").addEventListener("click",()=>{quantity=Math.min(99,quantity+1);qtyEl.textContent=quantity});document.getElementById("decreaseQty").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);qtyEl.textContent=quantity});
 addBtn.addEventListener("click",()=>{if(unitUSD===null)return;try{api.add(item());alert("Product added to your cart.")}catch(e){alert(e.message||"Unable to add this product.")}});
 buyBtn.addEventListener("click",()=>{if(unitUSD===null)return;try{api.buyNow(item())}catch(e){alert(e.message||"Unable to continue to checkout.")}});
-(async()=>{await api.refreshCurrencyData();populateCountries()})();
+if(!api||typeof api.loadCountries!=="function"||typeof api.refreshCurrencyData!=="function"){
+ countrySelect.innerHTML='<option value="" selected disabled>Country list unavailable — please refresh</option>';
+}else{
+ // Load the built-in country directory first; do not make the dropdown wait for the FX network request.
+ Promise.resolve(api.loadCountries()).then(()=>{
+  populateCountries();
+  return api.refreshCurrencyData();
+ }).then(()=>{
+  updatePrice();
+ }).catch(error=>{
+  console.error("Fashion5 country/currency initialization:",error);
+  populateCountries();
+  updatePrice();
+ });
+}
 </script>
 </body>
 </html>
