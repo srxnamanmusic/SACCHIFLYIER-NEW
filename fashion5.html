@@ -109,8 +109,10 @@ function updatePrice(){
  unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
  if(!current||!selectedCode){priceEl.textContent="Select size and country";shipEl.textContent="";return}
  const c=api.COUNTRIES[selectedCode];if(!c){unavailable("Country details could not be loaded. Please refresh.");return}
- if(selectedCode!=="US"){unavailable("Shipping rate is currently confirmed only for the United States. Please select United States to continue.");return}
- shipUSD=current[2];const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2)),converted=api.convertUSD(total,c.currency);
+ if(selectedCode==="US"){shipUSD=current[2]}
+ else if(selectedCode==="AF"){const afRates={S:9.55,M:9.88,L:10.23,XL:10.56,"2XL":10.90,"3XL":11.23};shipUSD=afRates[sizeSelect.value]}
+ else{unavailable("Shipping rate is not currently verified for this destination. Please choose another country.");return}
+ const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2)),converted=api.convertUSD(total,c.currency);
  if(converted===null){unavailable("Reference exchange rate for "+c.currency+" is unavailable.");return}
  selectedCurrency=c.currency;unitUSD=total;unitLocal=Number(converted.toFixed(2));priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
  shipEl.textContent="Shipping available for this destination.";
