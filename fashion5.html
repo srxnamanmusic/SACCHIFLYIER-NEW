@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}.topline{height:3px;background:linear-gradi
 .rule{height:1px;background:var(--line);margin:25px 0}.field-label,label{display:block;font-size:12px;letter-spacing:1px;color:#ccc;margin:0 0 10px}
 select{width:100%;height:50px;background:#101010;border:1px solid #444;border-radius:10px;color:#fff;padding:0 14px;font-size:14px;outline:none;margin:0 0 16px}select:focus{border-color:#fff}
 .price{font-size:34px;font-weight:800;letter-spacing:-1px;margin:0}.price-note{font-size:12px;color:#888;line-height:1.6;margin:8px 0 0}
-.shipping-price{font-size:12px;color:#999;line-height:1.65;margin-top:12px;margin-bottom:0;min-height:38px}
+.shipping-price{display:none;font-size:12px;color:#999;line-height:1.65;margin-top:12px;margin-bottom:0;min-height:38px}
 .quantity-row{display:flex;align-items:center;justify-content:space-between;margin-top:25px}.quantity-title{font-size:12px;color:#ccc;letter-spacing:1px;margin:0}
 .quantity-box{height:44px;display:flex;align-items:center;border:1px solid #444;border-radius:9px;overflow:hidden;margin:0}.quantity-box button{width:42px;height:44px;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer}
 .quantity-box button:hover{background:#292929}.quantity-box span{width:38px;text-align:center;font-size:14px}
@@ -63,11 +63,11 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <div class="price" id="productPrice">Select country</div>
 <div class="rule"></div>
 <label for="color">COLOR</label>
-<select id="color"><option value="Black">Black</option><option value="Gray">Gray</option><option value="Green">Green</option><option value="Khaki">Khaki</option></select>
+<select id="color"><option value="" selected disabled>Select your color</option><option value="Black">Black</option><option value="Gray">Gray</option><option value="Green">Green</option><option value="Khaki">Khaki</option></select>
 <label for="size">SIZE</label>
-<select id="size"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL" selected>2XL</option><option value="3XL">3XL</option></select>
+<select id="size"><option value="" selected disabled>Select your size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option></select>
 <label for="country">SHIPPING DESTINATION</label>
-<select id="country"><option value="">Loading countries…</option></select>
+<select id="country"><option value="" selected disabled>Loading countries…</option></select>
 <div class="shipping-price" id="shippingPrice">Choose your country to see the final price.</div>
 <div class="quantity-row"><span class="quantity-title">QUANTITY</span><div class="quantity-box"><button type="button" id="decreaseQty" aria-label="Decrease quantity">−</button><span id="quantity">1</span><button type="button" id="increaseQty" aria-label="Increase quantity">+</button></div></div>
 <div class="buttons"><button type="button" class="add-cart" id="addCart" disabled>ADD TO CART</button><button type="button" class="buy-now" id="buyNow" disabled>BUY NOW</button></div>
@@ -107,8 +107,7 @@ function updatePrice(){
  selectedCode=countrySelect.value;current=variants[colorSelect.value]?.[sizeSelect.value]||null;
  skuEl.textContent=current?current[0]+" · "+colorSelect.value+" / "+sizeSelect.value:"Select a color and size";
  unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
- if(!current){unavailable("This color and size combination is not available.");return}
- if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Choose your country to see the final price in your currency.";return}
+ if(!current||!selectedCode){priceEl.textContent="Select size and country";shipEl.textContent="";return}
  const c=api.COUNTRIES[selectedCode];if(!c){unavailable("Country details could not be loaded. Please refresh.");return}
  if(selectedCode!=="US"){unavailable("Shipping rate is currently confirmed only for the United States. Please select United States to continue.");return}
  shipUSD=current[2];const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2)),converted=api.convertUSD(total,c.currency);
@@ -117,7 +116,7 @@ function updatePrice(){
  shipEl.textContent="Shipping available for this destination."; delivery: 5–11 days for 62% of orders.";
  addBtn.disabled=buyBtn.disabled=false;
 }
-function populateCountries(){const previous=api.getCountry();countrySelect.innerHTML='<option value="">Select your country</option>';Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});if(api.COUNTRIES[previous]&&previous!=="IN")countrySelect.value=previous;updatePrice()}
+function populateCountries(){countrySelect.innerHTML='<option value="" selected disabled>Select your country</option>';Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});updatePrice()}
 function item(){return {id:PRODUCT.id,productId:PRODUCT.id,name:PRODUCT.name+" — "+colorSelect.value+" — "+sizeSelect.value,sku:current[0],image:PRODUCT.image,quantity,country:selectedCode,countryName:api.COUNTRIES[selectedCode]?.name||"",currency:selectedCurrency,unitPriceUSD:unitUSD,unitPriceLocal:unitLocal,shippingCostUSD:shipUSD,productCostUSD:PRODUCT.productCostUSD,profitUSD:PRODUCT.profitUSD,variant:{color:colorSelect.value,size:sizeSelect.value,weightGrams:current[1]}}}
 countrySelect.addEventListener("change",()=>{try{api.setCountry(countrySelect.value)}catch(e){}updatePrice()});colorSelect.addEventListener("change",updatePrice);sizeSelect.addEventListener("change",updatePrice);
 document.getElementById("increaseQty").addEventListener("click",()=>{quantity=Math.min(99,quantity+1);qtyEl.textContent=quantity});document.getElementById("decreaseQty").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);qtyEl.textContent=quantity});
