@@ -134,6 +134,7 @@ else if(selectedCode==="BJ"){const bjRates={S:10.03,M:10.35,L:10.67,XL:10.99,"2X
  else if(selectedCode==="BR"){const brRates={S:8.63,M:8.83,L:9.01,XL:9.20,"2XL":9.39,"3XL":9.57};shipUSD=brRates[sizeSelect.value]}
 else if(selectedCode==="IO"){const ioRates={S:13.09,M:13.51,L:13.92,XL:14.33,"2XL":14.75,"3XL":15.16};shipUSD=ioRates[sizeSelect.value]}
 else if(selectedCode==="VG"){const vgRates={S:9.37,M:9.70,L:10.03,XL:10.38,"2XL":10.71,"3XL":11.04};shipUSD=vgRates[sizeSelect.value]}
+else if(selectedCode==="BN"){const bnRates={S:5.06,M:5.16,L:5.25,XL:5.35,"2XL":5.44,"3XL":5.54};shipUSD=bnRates[sizeSelect.value]}
  else{unavailable("Shipping rate is not currently verified for this destination. Please choose another country.");return}
  const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2)),converted=api.convertUSD(total,c.currency);
  if(converted===null){unavailable("Reference exchange rate for "+c.currency+" is unavailable.");return}
