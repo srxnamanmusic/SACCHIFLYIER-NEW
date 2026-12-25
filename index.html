@@ -1203,11 +1203,93 @@ a{ text-decoration:none!important }
             </div>
         </section>
 
+        <!-- ================= CONTACT US ================= -->
+        <section id="contact" class="section contact-section">
+            <div class="section-heading">
+                <p class="section-label">WE'RE HERE TO HELP</p>
+                <h2>Contact Us</h2>
+                <p>Questions about an order or product? Reach out to the Sacchi Flyier support team.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-details">
+                    <p class="section-label">SACCHI FLYIER SUPPORT</p>
+                    <h3>Let's Talk.</h3>
+                    <p>For order assistance, product enquiries, shipping questions, returns or general support, contact us using the details below.</p>
+
+                    <div class="contact-item sf-contact-detail">
+                        <span class="sf-contact-symbol" aria-hidden="true">✉</span>
+                        <div><strong>Email</strong><p><a href="mailto:info@sacchiflyier.in">info@sacchiflyier.in</a></p></div>
+                    </div>
+                    <div class="contact-item sf-contact-detail">
+                        <span class="sf-contact-symbol" aria-hidden="true">☎</span>
+                        <div><strong>Phone</strong><p><a href="tel:+917973797706">+91 79737 97706</a></p></div>
+                    </div>
+                    <div class="contact-item sf-contact-detail">
+                        <span class="sf-contact-symbol" aria-hidden="true">⌖</span>
+                        <div><strong>Business Location</strong><p>Kabbar Wacha, Ferozpur,<br>Punjab 142060, India</p></div>
+                    </div>
+                    <div class="contact-item sf-contact-detail">
+                        <span class="sf-contact-symbol" aria-hidden="true">◎</span>
+                        <div><strong>Website</strong><p><a href="https://sacchiflyier.in/">sacchiflyier.in</a></p></div>
+                    </div>
+                </div>
+
+                <form class="contact-form" action="mailto:info@sacchiflyier.in" method="post" enctype="text/plain">
+                    <p class="section-label">SEND AN ENQUIRY</p>
+                    <label for="sf-contact-name">Your name</label>
+                    <input id="sf-contact-name" name="Name" type="text" placeholder="Enter your name" autocomplete="name" required>
+                    <label for="sf-contact-email">Email address</label>
+                    <input id="sf-contact-email" name="Email" type="email" placeholder="Enter your email" autocomplete="email" required>
+                    <label for="sf-contact-subject">Subject</label>
+                    <input id="sf-contact-subject" name="Subject" type="text" placeholder="How can we help?" required>
+                    <label for="sf-contact-message">Message</label>
+                    <textarea id="sf-contact-message" name="Message" rows="6" placeholder="Write your message..." required></textarea>
+                    <button class="button" type="submit">Send Enquiry</button>
+                    <p class="sf-contact-form-note">This form opens your default email application to send the enquiry to info@sacchiflyier.in.</p>
+                </form>
+            </div>
+        </section>
+
     </main>
 
+    
     <footer class="site-footer">
-        <p>© <span data-current-year>2026</span> SACCHI FLYIER — FLY BEYOND LIMITS.</p>
+        <div class="footer-grid sf-footer-grid">
+            <div class="footer-brand">
+                <h2>SACCHI FLYIER</h2>
+                <p>FLY BEYOND LIMITS.</p>
+                <p>Built for those who dream bigger, move different and create their own way.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#shop">Shop</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="index.html#our-story">Our Story</a>
+                <a href="index.html#contact">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <a href="contact.html">Contact &amp; Support</a>
+                <a href="shipping.html">Shipping Policy</a>
+                <a href="refund.html">Return &amp; Refund Policy</a>
+                <a href="cancellation.html">Cancellation Policy</a>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="cookie.html">Cookie Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+        <div class="footer-bottom sf-footer-bottom">
+            <p>© <span data-current-year>2026</span> SACCHI FLYIER — FLY BEYOND LIMITS.</p>
+            <p><a href="mailto:info@sacchiflyier.in">info@sacchiflyier.in</a></p>
+        </div>
     </footer>
+
 
     <!-- CART DRAWER -->
     <div class="cart-panel" id="cartPanel" aria-hidden="true">
@@ -1279,6 +1361,35 @@ a{ text-decoration:none!important }
 
       body:has(.cart-panel.active),body:has(.search-overlay.active){overflow:hidden}
       @media(max-width:520px){.cart-drawer{padding:20px}.search-dialog{padding:20px}}
+    
+      .contact-section .contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;max-width:1200px;margin:0 auto}
+      .contact-section .contact-details,.contact-section .contact-form{background:linear-gradient(145deg,#151515,#090909);border:1px solid rgba(199,173,122,.2);padding:clamp(22px,3vw,38px);min-width:0}
+      .contact-section .contact-details h3{font-size:32px;margin:8px 0 12px;color:#f4f2ed}
+      .contact-section .contact-details>p:not(.section-label){color:#aaa;line-height:1.8}
+      .contact-section .sf-contact-detail{display:flex;gap:14px;align-items:flex-start;padding:17px 0;border-bottom:1px solid #292929}
+      .contact-section .sf-contact-detail:last-child{border-bottom:0}
+      .contact-section .sf-contact-symbol{width:40px;height:40px;flex:0 0 40px;border:1px solid #555;border-radius:50%;display:grid;place-items:center;color:#eee}
+      .contact-section .sf-contact-detail strong{display:block;color:#eee;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin:2px 0 5px}
+      .contact-section .sf-contact-detail p{margin:0;color:#aaa;font-size:14px;line-height:1.7}
+      .contact-section .sf-contact-detail a{color:#ddd}
+      .contact-section .contact-form{display:grid;gap:10px}
+      .contact-section .contact-form label{font-size:12px;color:#bbb;margin-top:5px}
+      .contact-section .contact-form input,.contact-section .contact-form textarea{width:100%;padding:14px;background:#080808;color:#fff;border:1px solid #444;border-radius:2px;font:inherit}
+      .contact-section .contact-form input:focus,.contact-section .contact-form textarea:focus{outline:1px solid #c7ad7a;border-color:#c7ad7a}
+      .contact-section .contact-form textarea{resize:vertical}
+      .contact-section .contact-form button{justify-self:start;cursor:pointer}
+      .sf-contact-form-note{font-size:11px;color:#888;line-height:1.6}
+      .sf-footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:28px;padding-bottom:30px}
+      .sf-footer-grid h2{color:#f4f2ed;font-size:22px;letter-spacing:2px;margin-bottom:10px}
+      .sf-footer-grid h3{color:#f4f2ed;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:15px}
+      .sf-footer-grid p{color:#999;font-size:12px;line-height:1.8;margin:8px 0}
+      .sf-footer-grid a{display:block;color:#999;font-size:12px;margin:10px 0;text-decoration:none}
+      .sf-footer-grid a:hover,.sf-footer-bottom a:hover{color:#fff}
+      .sf-footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #292929;padding-top:22px}
+      .sf-footer-bottom p,.sf-footer-bottom a{font-size:11px;color:#888}
+      @media(max-width:800px){.contact-section .contact-grid{grid-template-columns:1fr}.sf-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:520px){.sf-footer-grid{grid-template-columns:1fr}.sf-footer-bottom{flex-direction:column}}
+
     </style>
 
     <script src="cart.js?v=20261223-cartsearch1"></script>
