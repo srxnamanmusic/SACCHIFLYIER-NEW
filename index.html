@@ -1236,18 +1236,22 @@ a{ text-decoration:none!important }
                     </div>
                 </div>
 
-                <form class="contact-form" action="mailto:info@sacchiflyier.in" method="post" enctype="text/plain">
+                <form id="contactForm" class="contact-form">
                     <p class="section-label">SEND AN ENQUIRY</p>
                     <label for="sf-contact-name">Your name</label>
-                    <input id="sf-contact-name" name="Name" type="text" placeholder="Enter your name" autocomplete="name" required>
+                    <input id="sf-contact-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
                     <label for="sf-contact-email">Email address</label>
-                    <input id="sf-contact-email" name="Email" type="email" placeholder="Enter your email" autocomplete="email" required>
+                    <input id="sf-contact-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+                    <label for="sf-contact-country-code">Country code</label>
+                    <input id="sf-contact-country-code" name="country_code" type="text" placeholder="e.g. +91" value="+91" autocomplete="tel-country-code" required>
+                    <label for="sf-contact-phone">Phone number</label>
+                    <input id="sf-contact-phone" name="phone" type="tel" placeholder="Enter your phone number" autocomplete="tel-national" required>
                     <label for="sf-contact-subject">Subject</label>
-                    <input id="sf-contact-subject" name="Subject" type="text" placeholder="How can we help?" required>
+                    <input id="sf-contact-subject" name="subject" type="text" placeholder="How can we help?">
                     <label for="sf-contact-message">Message</label>
-                    <textarea id="sf-contact-message" name="Message" rows="6" placeholder="Write your message..." required></textarea>
+                    <textarea id="sf-contact-message" name="message" rows="6" placeholder="Write your message..." required></textarea>
                     <button class="button" type="submit">Send Enquiry</button>
-                    <p class="sf-contact-form-note">This form opens your default email application to send the enquiry to info@sacchiflyier.in.</p>
+                    <p class="sf-contact-form-note">Your enquiry will be sent securely to the Sacchi Flyier support team.</p>
                 </form>
             </div>
         </section>
