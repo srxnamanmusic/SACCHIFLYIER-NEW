@@ -98,33 +98,3 @@ body{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
-
-/* Dedicated signup email-confirmation screen */
-.confirmation-mode{
-  min-height:100vh;padding:0 24px!important;justify-content:center;
-}
-.email-confirmation-screen{
-  width:100%;max-width:820px;margin:0 auto;text-align:center;
-  display:flex;flex-direction:column;align-items:center;
-}
-.email-confirmation-screen[hidden]{display:none}
-.confirmation-icon{width:64px;height:48px;color:#7555ed;margin-bottom:68px}
-.email-confirmation-screen h1{
-  margin:0 0 26px;color:#f5f5f5;
-  font:700 32px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:0;
-}
-.email-confirmation-screen p{
-  max-width:790px;margin:0 0 50px;color:#b6b6c8;
-  font:400 19px/1.6 'DM Sans',Arial,sans-serif;
-}
-.confirmation-signin{
-  display:grid;place-items:center;width:159px;height:61px;border-radius:15px;
-  background:#fff;color:#111;text-decoration:none;font-size:17px;font-weight:600;
-  transition:background .2s,transform .2s;
-}
-.confirmation-signin:hover{background:#e8e8e8;transform:translateY(-2px)}
-@media(max-width:600px){
-  .confirmation-icon{margin-bottom:52px}
-  .email-confirmation-screen h1{font-size:27px}
-  .email-confirmation-screen p{font-size:16px;margin-bottom:38px}
-}
