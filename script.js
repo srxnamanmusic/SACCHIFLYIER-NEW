@@ -531,7 +531,7 @@
                   name: row.name || row.country || "",
                   code: row.dial_code || row.dialCode || ""
                 }))
-                .filter(row => row.name && /^\\+[0-9]{1,4}$/.test(row.code))
+                .filter(row => row.name && /^\+[0-9]{1,4}$/.test(row.code))
                 .sort((a, b) => a.name.localeCompare(b.name))
                 .forEach(row => {
                   const key = row.name + "|" + row.code;
