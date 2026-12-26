@@ -512,8 +512,44 @@
           selector.dataset.loaded = "true";
         })
         .catch(error => {
-          console.warn("Could not load the complete country calling-code list:", error);
-          /* Keep the India (+91) option available if the list service is unreachable. */
+          console.warn("Primary country calling-code source failed; trying backup:", error);
+          return fetch("https://countriesnow.space/api/v0.1/countries/codes")
+            .then(response => {
+              if (!response.ok) throw new Error("Backup country list unavailable");
+              return response.json();
+            })
+            .then(result => {
+              const rows = Array.isArray(result.data) ? result.data : [];
+              const fragment = document.createDocumentFragment();
+              const india = document.createElement("option");
+              india.value = "+91";
+              india.textContent = "India (+91)";
+              fragment.appendChild(india);
+              const seen = new Set(["India|+91"]);
+              rows
+                .map(row => ({
+                  name: row.name || row.country || "",
+                  code: row.dial_code || row.dialCode || ""
+                }))
+                .filter(row => row.name && /^\\+[0-9]{1,4}$/.test(row.code))
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .forEach(row => {
+                  const key = row.name + "|" + row.code;
+                  if (seen.has(key)) return;
+                  seen.add(key);
+                  const option = document.createElement("option");
+                  option.value = row.code;
+                  option.textContent = row.name + " (" + row.code + ")";
+                  fragment.appendChild(option);
+                });
+              selector.replaceChildren(fragment);
+              selector.value = selectedCode;
+              if (selector.value !== selectedCode) selector.value = "+91";
+              selector.dataset.loaded = "true";
+            })
+            .catch(backupError => {
+              console.warn("Both country calling-code sources failed:", backupError);
+            });
         });
     })();
 
