@@ -35,7 +35,7 @@
       loginForm.hidden=true;
       if(otpForm)otpForm.hidden=false;
       document.getElementById("loginOtpCode")?.focus();
-      showMessage(result.message||"Enter the 6-digit code sent to your email.","success");
+      showMessage("Your code has been sent to your email address. Please check your inbox and enter the 6-digit code.","success");
     }catch(error){showMessage(error.message||"Login failed. Please try again.","error");}
     finally{busy(button,false,"Log In");}
   });
