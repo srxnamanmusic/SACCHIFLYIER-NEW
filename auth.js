@@ -16,7 +16,7 @@
     event.preventDefault();const name=document.getElementById("fullName").value.trim(),email=document.getElementById("signupEmail").value.trim(),password=document.getElementById("signupPassword").value,confirm=document.getElementById("confirmPassword").value,button=document.getElementById("signupButton");
     if(password.length<8){showMessage("Password must contain at least 8 characters.","error");return;}if(password!==confirm){showMessage("Your passwords do not match.","error");return;}
     busy(button,true,"Creating Account...");showMessage("Creating your account...");
-    try{const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://sacchiflyier.in/login.html"}});if(error)throw error;if(data.session){showMessage("Your account is ready. Welcome to Sacchi Flyier.","success");window.location.href="account.html";}else{showMessage("Registration successful. Check your email and confirm your address before logging in.","success");event.target.reset();}}
+    try{const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://sacchiflyier.in/login.html"}});if(error)throw error;if(data.session){showMessage("Your account is ready. Welcome to Sacchi Flyier.","success");window.location.href="account.html";}else{showMessage("Email has been sent. Please confirm your email address using the link sent to your inbox before logging in.","success");event.target.reset();}}
     catch(error){showMessage(error.message||"Unable to create your account.","error");}finally{busy(button,false,"Create Account");}
   });
   let pendingLoginChallenge = "";
