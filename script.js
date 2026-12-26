@@ -465,6 +465,58 @@
       });
     }
 
+
+    /* Populate the contact country-code selector with the full country/territory list. */
+    (function populateAllCallingCodes(){
+      const selector = document.getElementById("sf-contact-country-code");
+      if (!selector || selector.dataset.loaded === "true") return;
+      const selectedCode = selector.value || "+91";
+      fetch("https://restcountries.com/v3.1/all?fields=name,cca2,idd")
+        .then(response => {
+          if (!response.ok) throw new Error("Country list unavailable");
+          return response.json();
+        })
+        .then(countries => {
+          const entries = [];
+          countries.forEach(country => {
+            const root = country.idd && country.idd.root ? country.idd.root : "";
+            const suffixes = country.idd && Array.isArray(country.idd.suffixes) ? country.idd.suffixes : [];
+            if (!root) return;
+            const codes = suffixes.length ? suffixes.map(suffix => root + suffix) : [root];
+            codes.forEach(code => {
+              if (!/^\+[0-9]{1,4}$/.test(code)) return;
+              const name = country.name && country.name.common ? country.name.common : country.cca2;
+              entries.push({name, code, iso: country.cca2 || ""});
+            });
+          });
+          const unique = new Map();
+          entries.sort((a,b) => a.name.localeCompare(b.name));
+          entries.forEach(entry => {
+            const key = entry.iso + "|" + entry.code;
+            if (!unique.has(key)) unique.set(key, entry);
+          });
+          const fragment = document.createDocumentFragment();
+          const india = document.createElement("option");
+          india.value = "+91";
+          india.textContent = "India (+91)";
+          fragment.appendChild(india);
+          Array.from(unique.values()).filter(entry => !(entry.name === "India" && entry.code === "+91")).forEach(entry => {
+            const option = document.createElement("option");
+            option.value = entry.code;
+            option.textContent = entry.name + " (" + entry.code + ")";
+            fragment.appendChild(option);
+          });
+          selector.replaceChildren(fragment);
+          selector.value = selectedCode;
+          if (selector.value !== selectedCode) selector.value = "+91";
+          selector.dataset.loaded = "true";
+        })
+        .catch(error => {
+          console.warn("Could not load the complete country calling-code list:", error);
+          /* Keep the India (+91) option available if the list service is unreachable. */
+        });
+    })();
+
     /* CONTACT ENQUIRIES — SUPABASE */
     const contactForm = document.getElementById("contactForm");
     if (contactForm) {
