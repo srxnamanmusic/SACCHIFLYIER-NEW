@@ -201,7 +201,7 @@
 
   <footer>© 2026 SACCHI FLYIER — FLY BEYOND LIMITS</footer>
 
-  <script src="cart.js"></script>
+  <script src="cart.js?v=20261227-lcountries"></script>
   <script src="reviews.js"></script>
   <script>
     "use strict";
@@ -520,7 +520,9 @@
     }
     function populateCountries(){
       countrySelect.innerHTML='<option value="">Select your country</option>';
-      const L_COUNTRY_CODES=new Set(["LA","LV","LB","LS","LR","LY","LI","LT","LU"]);
+      const L_COUNTRIES={LA:{name:"Laos",currency:"LAK"},LV:{name:"Latvia",currency:"EUR"},LB:{name:"Lebanon",currency:"LBP"},LS:{name:"Lesotho",currency:"LSL"},LR:{name:"Liberia",currency:"LRD"},LY:{name:"Libya",currency:"LYD"},LI:{name:"Liechtenstein",currency:"EUR"},LT:{name:"Lithuania",currency:"EUR"},LU:{name:"Luxembourg",currency:"EUR"}};
+      Object.entries(L_COUNTRIES).forEach(([code,c])=>{if(!api.COUNTRIES[code])api.COUNTRIES[code]=c});
+      const L_COUNTRY_CODES=new Set(Object.keys(L_COUNTRIES));
       const entries=Object.entries(api.COUNTRIES).filter(([code,c])=>code!=="IN"&&(L_COUNTRY_CODES.has(code)||getShippingRate(c.name)!=null)).sort((a,b)=>a[1].name.localeCompare(b[1].name));
       entries.forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});
       countrySelect.value="";
