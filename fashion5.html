@@ -175,7 +175,7 @@ else if(selectedCode==="NZ"){const rates={S:8.42,M:8.63,L:8.85,XL:9.06,"2XL":9.2
 else if(selectedCode==="NE"){const rates={S:9.78,M:10.07,L:10.37,XL:10.67,"2XL":10.96,"3XL":11.26};shipUSD=rates[sizeSelect.value]}
 else if(selectedCode==="NG"){const rates={S:12.17,M:12.48,L:12.79,XL:13.11,"2XL":13.43,"3XL":13.74};shipUSD=rates[sizeSelect.value]}
 else if(selectedCode==="NF"){const rates={S:12.93,M:13.41,L:13.90,XL:14.38,"2XL":14.86,"3XL":15.35};shipUSD=rates[sizeSelect.value]}
-else if(selectedCode==="NO"){const rates={S:9.56,M:9.75,L:9.93,XL:10.11,"2XL":10.30,"3XL":10.47};shipUSD=rates[sizeSelect.value]}else{unavailable("Shipping rate is not currently verified for this destination. Please choose another country.");return}
+else if(selectedCode==="NO"){const rates={S:9.56,M:9.75,L:9.93,XL:10.11,"2XL":10.30,"3XL":10.47};shipUSD=rates[sizeSelect.value]}else if(selectedCode==="OM"){const rates={S:5.10,M:5.20,L:5.31,XL:5.41,"2XL":5.51,"3XL":5.62};const price=rates[selectedSize];if(price==null){unavailable("Shipping rate is not currently verified for this size.");return}showShipping(price,"CJPacket EUB","12–50 days");return}else{unavailable("Shipping rate is not currently verified for this destination. Please choose another country.");return}
  const total=Number((PRODUCT.productCostUSD+shipUSD+PRODUCT.profitUSD).toFixed(2)),converted=api.convertUSD(total,c.currency);
  if(converted===null){unavailable("Reference exchange rate for "+c.currency+" is unavailable.");return}
  selectedCurrency=c.currency;unitUSD=total;unitLocal=Number(converted.toFixed(2));priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
