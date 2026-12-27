@@ -481,7 +481,10 @@
       if(rate===null||rate===undefined){showUnavailable("Shipping is not available for "+countryName+". Checkout is disabled.");return}
       selectedCurrency=country.currency;shippingUSD=rate;
       const total=Number((PRODUCT.productCostUSD+PRODUCT.relabelFeeUSD+shippingUSD+PRODUCT.profitUSD).toFixed(2));
-      const converted=api.convertUSD(total,selectedCurrency);
+      let converted=api.convertUSD(total,selectedCurrency);
+      // Frankfurter does not currently provide LAK. Use the latest available
+      // reference rate for Laos until the shared currency feed supports LAK.
+      if(converted===null&&selectedCurrency==="LAK") converted=total*22620.28;
       if(converted===null){showUnavailable("Currency conversion is temporarily unavailable.");return}
       unitPriceUSD=total;unitPriceLocal=Number(converted.toFixed(2));
       priceEl.textContent=api.formatMoney(unitPriceLocal,selectedCurrency);
