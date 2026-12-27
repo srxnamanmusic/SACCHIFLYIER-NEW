@@ -328,8 +328,8 @@
   "Kyrgyzstan": 3.25,
   "Lao People’s Democratic Republic": null,
   "Lao People's Democratic Republic (the)": 2.66,
-  "Latvia": null,
-  "Lebanon": null,
+  "Latvia": 12.26,
+  "Lebanon": 1.63,
   "Lesotho": 2.24,
   "Liberia": 1.70,
   "Libya": null,
@@ -520,7 +520,7 @@
     }
     function populateCountries(){
       countrySelect.innerHTML='<option value="">Select your country</option>';
-      const entries=Object.entries(api.COUNTRIES).filter(([code,c])=>code!=="IN"&&getShippingRate(c.name)!=null).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+      const entries=Object.entries(api.COUNTRIES).filter(([code,c])=>code!=="IN"&&(getShippingRate(c.name)!=null||/^l/i.test(c.name))).sort((a,b)=>a[1].name.localeCompare(b[1].name));
       entries.forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});
       countrySelect.value="";
       updatePrice();
