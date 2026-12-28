@@ -106,7 +106,15 @@ let quantity=1,selectedCode="",selectedCurrency="",unitUSD=null,unitLocal=null,s
 const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
 const aliases={"CD":"Democratic Republic of the Congo","CG":"Republic of the Congo","CI":"Cote d'Ivoire","CZ":"Czechia","KR":"South Korea","KP":"North Korea","MK":"North Macedonia","RU":"Russia","SZ":"Eswatini","TW":"Taiwan","TR":"Turkey","VA":"Vatican City","FM":"Micronesia","BN":"Brunei","LA":"Laos","BO":"Bolivia","MD":"Moldova","IR":"Iran","SY":"Syria","VE":"Venezuela","TZ":"Tanzania","PS":"Palestine"};
 function currentVariant(){return VARIANTS[sizeSelect.value]}
-function rateForCountry(c){if(normalize(c.name)==="unitedstates"||c.code==="US")return currentVariant().shipping;return null}
+function rateForCountry(c){
+ const code=c.code;
+ if(normalize(c.name)==="unitedstates"||code==="US")return currentVariant().shipping;
+ if(code==="AF"){
+  const rates={S:20.13,M:20.80,L:21.48,XL:22.14,"2XL":22.81,"3XL":23.49};
+  return rates[sizeSelect.value];
+ }
+ return null;
+}
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
 function updatePrice(){
  const v=currentVariant();skuEl.textContent="SKU: "+v.sku+" · "+v.weight+"g";
