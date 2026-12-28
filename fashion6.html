@@ -133,6 +133,10 @@ function rateForCountry(c){
   const rates={S:15.46,M:15.78,L:16.10,XL:16.43,"2XL":16.75,"3XL":17.07};
   return rates[sizeSelect.value];
  }
+ if(code==="AU"){
+  const rates={S:13.80,M:14.14,L:14.47,XL:14.81,"2XL":15.13,"3XL":15.46};
+  return rates[sizeSelect.value];
+ }
  if(code==="AW"){
   const rates={S:20.47,M:21.18,L:21.87,XL:22.57,"2XL":23.27,"3XL":23.96};
   return rates[sizeSelect.value];
