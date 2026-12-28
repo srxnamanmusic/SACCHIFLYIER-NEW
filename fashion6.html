@@ -113,6 +113,10 @@ function rateForCountry(c){
   const rates={S:20.13,M:20.80,L:21.48,XL:22.14,"2XL":22.81,"3XL":23.49};
   return rates[sizeSelect.value];
  }
+ if(code==="AL"){
+  const rates={S:16.05,M:16.59,L:17.13,XL:17.67,"2XL":18.20,"3XL":18.74};
+  return rates[sizeSelect.value];
+ }
  return null;
 }
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
