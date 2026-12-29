@@ -329,6 +329,39 @@ function rateForCountry(c){
   const rates={S:20.47,M:21.18,L:21.87,XL:22.57,"2XL":23.27,"3XL":23.96};
   return rates[sizeSelect.value];
  }
+
+ if(code==="EC"){
+  const rates={S:26.22,M:27.05,L:27.88,XL:28.72,"2XL":29.55,"3XL":30.38};
+  return rates[sizeSelect.value];
+ }
+ if(code==="EG"){
+  const rates={S:7.84,M:8.05,L:8.26,XL:8.48,"2XL":8.70,"3XL":8.92};
+  return rates[sizeSelect.value];
+ }
+ if(code==="SV"){
+  const rates={S:22.00,M:22.75,L:23.49,XL:24.24,"2XL":24.98,"3XL":25.73};
+  return rates[sizeSelect.value];
+ }
+ if(code==="GQ"){
+  const rates={S:20.68,M:21.36,L:22.03,XL:22.69,"2XL":23.37,"3XL":24.04};
+  return rates[sizeSelect.value];
+ }
+ if(code==="ER"){
+  const rates={S:22.00,M:22.75,L:23.49,XL:24.24,"2XL":24.98,"3XL":25.73};
+  return rates[sizeSelect.value];
+ }
+ if(code==="EE"){
+  const rates={S:19.30,M:19.77,L:20.24,XL:20.72,"2XL":21.19,"3XL":21.66};
+  return rates[sizeSelect.value];
+ }
+ if(code==="SZ"){
+  const rates={S:19.28,M:19.92,L:20.56,XL:21.19,"2XL":21.82,"3XL":22.45};
+  return rates[sizeSelect.value];
+ }
+ if(code==="ET"){
+  const rates={S:16.85,M:17.42,L:17.98,XL:18.53,"2XL":19.09,"3XL":19.66};
+  return rates[sizeSelect.value];
+ }
  return null;
 }
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
