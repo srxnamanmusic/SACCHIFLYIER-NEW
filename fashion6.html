@@ -452,6 +452,22 @@ function rateForCountry(c){
   const rates={S:26.22,M:27.05,L:27.88,XL:28.72,"2XL":29.55,"3XL":30.38};
   return rates[sizeSelect.value];
  }
+ if(code==="HT"){
+  const rates={S:23.21,M:23.99,L:24.79,XL:25.57,"2XL":26.35,"3XL":27.13};
+  return rates[sizeSelect.value];
+ }
+ if(code==="HN"){
+  const rates={S:23.21,M:23.99,L:24.79,XL:25.57,"2XL":26.35,"3XL":27.13};
+  return rates[sizeSelect.value];
+ }
+ if(code==="HK"){
+  const rates={S:4.40,M:4.48,L:4.56,XL:4.63,"2XL":4.71,"3XL":4.79};
+  return rates[sizeSelect.value];
+ }
+ if(code==="HU"){
+  const rates={S:21.51,M:22.25,L:22.97,XL:23.71,"2XL":24.44,"3XL":25.18};
+  return rates[sizeSelect.value];
+ }
  return null;
 }
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
