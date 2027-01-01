@@ -509,6 +509,28 @@ function rateForCountry(c){
   const rates={S:22.22,M:22.96,L:23.68,XL:24.41,"2XL":25.13,"3XL":25.87};
   return rates[sizeSelect.value];
  }
+
+ if(code==="KZ"){
+  const rates={S:5.34,M:5.50,L:5.65,XL:5.80,"2XL":5.95,"3XL":6.10};
+  return rates[sizeSelect.value];
+ }
+ if(code==="KE"){
+  const rates={S:20.39,M:20.99,L:21.60,XL:22.20,"2XL":22.80,"3XL":23.41};
+  return rates[sizeSelect.value];
+ }
+ if(code==="KI"){
+  const rates={S:25.51,M:26.14,L:26.79,XL:27.42,"2XL":28.06,"3XL":28.70};
+  return rates[sizeSelect.value];
+ }
+ if(code==="KW"){
+  const rates={S:25.49,M:26.16,L:26.81,XL:27.48,"2XL":28.15,"3XL":28.81};
+  return rates[sizeSelect.value];
+ }
+ if(code==="KG"){
+  const rates={S:7.63,M:7.84,L:8.04,XL:8.25,"2XL":8.46,"3XL":8.66};
+  return rates[sizeSelect.value];
+ }
+ if(code==="XK")return null;
  if(code==="IQ"||code==="IL")return null;
  return null;
 }
