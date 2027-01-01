@@ -603,7 +603,7 @@ document.getElementById("increaseQty").addEventListener("click",()=>{quantity=Ma
 document.getElementById("decreaseQty").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);qtyEl.textContent=quantity});
 addBtn.addEventListener("click",()=>{if(unitUSD===null)return;try{api.add(item());alert("Product added to your cart.")}catch(e){alert(e.message||"Unable to add this product.")}});
 buyBtn.addEventListener("click",()=>{if(unitUSD===null)return;try{api.buyNow(item())}catch(e){alert(e.message||"Unable to continue to checkout.")}});
-(async()=>{await api.refreshCurrencyData();populateCountries()})();
+(async()=>{try{await api.loadCountries();populateCountries();api.loadRates().then(updatePrice).catch(()=>updatePrice())}catch(error){countrySelect.innerHTML='<option value="">Countries unavailable — refresh page</option>';showUnavailable("Country list could not be loaded. Please refresh the page.")}})();
 </script>
 </body>
 </html>
