@@ -8,7 +8,7 @@
   const COUNTRY_KEY="sacchiFlyierCountry";
   const FX_KEY="sacchiFlyierFxCache", COUNTRY_CACHE_KEY="sacchiFlyierCountryCache";
   const DEFAULT_COUNTRY="US";
-  const BLOCKED_DESTINATIONS=new Set(["IR","IL"]);
+  const BLOCKED_DESTINATIONS=new Set(["IR","IL","AF","BF","CM","CF","TD","CD","ET","HT","LB","ML","MM","NE","NG","PK","SO","SS","SD","UA","YE"]);
   let countries={}, rates={}, fxDate="", countriesPromise=null, ratesPromise=null;
 
   function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
