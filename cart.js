@@ -8,6 +8,7 @@
   const COUNTRY_KEY="sacchiFlyierCountry";
   const FX_KEY="sacchiFlyierFxCache", COUNTRY_CACHE_KEY="sacchiFlyierCountryCache";
   const DEFAULT_COUNTRY="US";
+  const BLOCKED_DESTINATIONS=new Set(["IR","IL"]);
   let countries={}, rates={}, fxDate="", countriesPromise=null, ratesPromise=null;
 
   function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
@@ -25,10 +26,10 @@
     window.dispatchEvent(new CustomEvent("sacchi:cart-updated",{detail:{cart:items}}));
     return items;
   }
-  function getCountry(){const code=localStorage.getItem(COUNTRY_KEY)||DEFAULT_COUNTRY;return code==="IN"||!countries[code]&&Object.keys(countries).length?DEFAULT_COUNTRY:code}
+  function getCountry(){const code=localStorage.getItem(COUNTRY_KEY)||DEFAULT_COUNTRY;return code==="IN"||BLOCKED_DESTINATIONS.has(code)||!countries[code]&&Object.keys(countries).length?DEFAULT_COUNTRY:code}
   function setCountry(code){
     code=String(code||"").toUpperCase();
-    if(code==="IN"||(Object.keys(countries).length&&!countries[code])) throw new Error("Delivery to this country is not available.");
+    if(code==="IN"||BLOCKED_DESTINATIONS.has(code)||(Object.keys(countries).length&&!countries[code])) throw new Error("Delivery to this country is not available.");
     localStorage.setItem(COUNTRY_KEY,code);
     window.dispatchEvent(new CustomEvent("sacchi:country-updated",{detail:{country:code,currency:getCurrency()}}));
     return countries[code]||null;
@@ -42,7 +43,7 @@
     const next={};
     Object.entries(BUILTIN_CURRENCY_GROUPS).forEach(([currency,codes])=>{
       codes.forEach(code=>{
-        if(code==="IN")return;
+        if(code==="IN"||BLOCKED_DESTINATIONS.has(code))return;
         let name=code;
         try{name=REGION_NAMES.of(code)||code}catch(error){name=code}
         next[code]={name,currency};
