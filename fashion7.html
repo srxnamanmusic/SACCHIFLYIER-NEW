@@ -130,7 +130,8 @@ const verifiedShipping={
  "BT":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[17.40,17.80,18.20,18.59,18.99,19.38,19.78,20.18]},
  "BS":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[25.40,26.11,26.81,27.52,28.24,28.94,29.65,30.36]},
  "BY":{method:"CJPacket EUB",eta:"12–50 days",rates:[13.83,14.15,14.46,14.78,15.10,15.41,15.74,16.06]},
- "BZ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[28.11,28.89,29.67,30.46,31.24,32.02,32.80,33.58]}
+ "BZ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[28.11,28.89,29.67,30.46,31.24,32.02,32.80,33.58]},
+ "BJ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[23.99,24.63,25.26,25.89,26.52,27.16,27.80,28.43]}
 };
 function currentVariant(){return variants[sizeSelect.value]||null}
 function rateForCountry(code){const option=verifiedShipping[code];if(!option)return null;const sizeIndex=Object.keys(variants).indexOf(sizeSelect.value);return sizeIndex<0?null:option.rates[sizeIndex]}
