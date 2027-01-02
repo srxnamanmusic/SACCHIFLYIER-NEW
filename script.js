@@ -480,7 +480,7 @@
         ["Falkland Islands","+500"],["Faroe Islands","+298"],["Fiji","+679"],["Finland","+358"],["France","+33"],["French Guiana","+594"],["French Polynesia","+689"],
         ["Gabon","+241"],["Gambia","+220"],["Georgia","+995"],["Germany","+49"],["Ghana","+233"],["Gibraltar","+350"],["Greece","+30"],["Greenland","+299"],["Grenada","+1"],["Guadeloupe","+590"],["Guam","+1"],["Guatemala","+502"],["Guinea","+224"],["Guinea-Bissau","+245"],["Guyana","+592"],
         ["Haiti","+509"],["Honduras","+504"],["Hong Kong","+852"],["Hungary","+36"],
-        ["Iceland","+354"],["India","+91"],["Indonesia","+62"],["Iran","+98"],["Iraq","+964"],["Ireland","+353"],["Israel","+972"],["Italy","+39"],
+        ["Iceland","+354"],["India","+91"],["Indonesia","+62"],["Iraq","+964"],["Ireland","+353"],["Italy","+39"],
         ["Jamaica","+1"],["Japan","+81"],["Jordan","+962"],
         ["Kazakhstan","+7"],["Kenya","+254"],["Kiribati","+686"],["Kosovo","+383"],["Kuwait","+965"],["Kyrgyzstan","+996"],
         ["Laos","+856"],["Latvia","+371"],["Lebanon","+961"],["Lesotho","+266"],["Liberia","+231"],["Libya","+218"],["Liechtenstein","+423"],["Lithuania","+370"],["Luxembourg","+352"],
