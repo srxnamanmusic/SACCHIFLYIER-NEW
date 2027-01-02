@@ -674,7 +674,6 @@ function rateForCountry(c){
  if(code==="NU")return ({S:25.51,M:26.14,L:26.79,XL:27.42,"2XL":28.06,"3XL":28.70})[sizeSelect.value];
  if(code==="NF")return ({S:20.59,M:21.15,L:21.72,XL:22.29,"2XL":22.86,"3XL":23.42})[sizeSelect.value];
  if(code==="NO")return ({S:13.25,M:13.59,L:13.92,XL:14.24,"2XL":14.58,"3XL":14.91})[sizeSelect.value];
- if(code==="KP")return null; // North Korea: no suitable verified non-DHL option.
  return null;
 }
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
