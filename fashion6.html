@@ -741,6 +741,14 @@ function rateForCountry(c){
  if(code==="TV")return ({S:25.51,M:26.14,L:26.79,XL:27.42,"2XL":28.06,"3XL":28.70})[sizeSelect.value]; // PostNL, 15-45d
  if(code==="TM")return null;
 
+ // V-country verified CJ shipping rates (USD), sizes S/M/L/XL/2XL/3XL.
+ if(code==="VU")return ({S:25.51,M:26.14,L:26.79,XL:27.42,"2XL":28.06,"3XL":28.70})[sizeSelect.value]; // PostNL, 15-45d
+ if(code==="VE")return ({S:20.97,M:21.68,L:22.38,XL:23.10,"2XL":23.81,"3XL":24.51})[sizeSelect.value]; // CJPacket Liquid Line, 20-60d
+ if(code==="VN")return ({S:2.94,M:2.98,L:3.04,XL:3.09,"2XL":3.14,"3XL":3.19})[sizeSelect.value]; // CJPacket Liquid Line, 15-30d
+ if(code==="VG")return ({S:19.95,M:20.61,L:21.28,XL:21.96,"2XL":22.63,"3XL":23.30})[sizeSelect.value]; // CJPacket Liquid Line, 20-60d
+ if(code==="VI")return ({S:21.58,M:22.10,L:22.63,XL:23.14,"2XL":23.67,"3XL":24.19})[sizeSelect.value]; // CJPacket Liquid Line, 20-60d
+
+
  // U-country verified CJ shipping rates (USD), sizes S/M/L/XL/2XL/3XL.
  if(code==="UG")return ({S:15.94,M:16.48,L:17.01,XL:17.55,"2XL":18.08,"3XL":18.62})[sizeSelect.value]; // CJPacket EUB, 12-50d
  if(code==="UA")return ({S:10.88,M:11.23,L:11.57,XL:11.92,"2XL":12.26,"3XL":12.61})[sizeSelect.value]; // CJPacket Liquid Line, 20-60d
