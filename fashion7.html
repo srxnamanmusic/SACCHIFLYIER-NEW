@@ -106,8 +106,24 @@ const api=window.SacchiCart, sizeSelect=document.getElementById("size"), skuEl=d
 let quantity=1,selectedCode="",selectedCurrency="",unitUSD=null,unitLocal=null,shipUSD=null;
 const normalize=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
 const aliases={"CD":"Democratic Republic of the Congo","CG":"Republic of the Congo","CI":"Cote d'Ivoire","CZ":"Czechia","KR":"South Korea","KP":"North Korea","MK":"North Macedonia","RU":"Russia","SZ":"Eswatini","TW":"Taiwan","TR":"Turkey","VA":"Vatican City","FM":"Micronesia","BN":"Brunei","LA":"Laos","BO":"Bolivia","MD":"Moldova","IR":"Iran","SY":"Syria","VE":"Venezuela","TZ":"Tanzania","PS":"Palestine"};
+const verifiedShipping={
+ "AF":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[24.33,24.99,25.66,26.34,27.01,27.69,28.35,29.02]},
+ "AL":{method:"CJPacket EUB",eta:"12–50 days",rates:[22.44,23.06,23.69,24.32,24.95,25.57,26.20,26.82]},
+ "DZ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[24.07,24.75,25.43,26.11,26.78,27.46,28.13,28.80]},
+ "AS":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[24.20,24.70,25.19,25.68,26.18,26.67,27.17,27.66]},
+ "AD":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[18.57,18.95,19.32,19.72,20.10,20.47,20.85,21.25]},
+ "AO":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[24.14,24.81,25.48,26.16,26.82,27.49,28.17,28.84]},
+ "AI":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[28.11,28.89,29.67,30.46,31.24,32.02,32.80,33.58]},
+ "AG":{method:"CJPacket Liquid Line",eta:"20–60 days",phoneRequired:true,rates:[22.88,23.51,24.14,24.78,25.42,26.05,26.68,27.32]},
+ "AR":{method:"CJPacket EUB",eta:"12–50 days",rates:[19.96,20.37,20.80,21.22,21.65,22.07,22.49,22.91]},
+ "AM":{method:"CJPacket EUB",eta:"12–50 days",rates:[22.44,23.06,23.69,24.32,24.95,25.57,26.20,26.82]},
+ "AW":{method:"CJPacket EUB",eta:"12–50 days",rates:[17.88,18.34,18.80,19.26,19.72,20.18,20.64,21.10]},
+ "AU":{method:"CJPacket FJTY EUB Special Line",eta:"15–25 days",rates:[15.87,16.21,16.53,16.86,17.20,17.52,17.85,18.19]},
+ "AT":{method:"CJPacket Euro Ordinary",eta:"12–18 days",rates:[13.81,14.06,14.32,14.57,14.82,15.07,15.32,15.58]},
+ "AZ":{method:"CJPacket EUB",eta:"12–50 days",rates:[17.39,17.88,18.35,18.83,19.31,19.78,20.27,20.74]}
+};
 function currentVariant(){return variants[sizeSelect.value]||null}
-function rateForCountry(c){const candidates=[c.name,aliases[c.code]].filter(Boolean);for(const n of candidates){const key=Object.keys({"United States":1}).find(k=>normalize(k)===normalize(n));if(key)return currentVariant()?.shippingUSD??null}return null}
+function rateForCountry(code){const option=verifiedShipping[code];if(!option)return null;const sizeIndex=Object.keys(variants).indexOf(sizeSelect.value);return sizeIndex<0?null:option.rates[sizeIndex]}
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
 function updatePrice(){
  const variant=currentVariant();if(!variant){showUnavailable("Please select an available size.");return}
@@ -123,7 +139,7 @@ function updatePrice(){
  if(converted===null){showUnavailable("Live reference exchange rate for "+selectedCurrency+" is unavailable.");return}
  unitUSD=total;unitLocal=Number(converted.toFixed(2));
  priceEl.textContent=api.formatMoney(unitLocal,selectedCurrency);
- shippingMessage.textContent="Shipping available for this destination.";
+ const shippingOption=verifiedShipping[selectedCode];shipEl.textContent="Shipping: "+shippingOption.method+" · Estimated delivery: "+shippingOption.eta+(shippingOption.phoneRequired?" · Recipient phone number required.":"");
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
