@@ -131,7 +131,11 @@ const verifiedShipping={
  "BS":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[25.40,26.11,26.81,27.52,28.24,28.94,29.65,30.36]},
  "BY":{method:"CJPacket EUB",eta:"12–50 days",rates:[13.83,14.15,14.46,14.78,15.10,15.41,15.74,16.06]},
  "BZ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[28.11,28.89,29.67,30.46,31.24,32.02,32.80,33.58]},
- "BJ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[23.99,24.63,25.26,25.89,26.52,27.16,27.80,28.43]}
+ "BJ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[23.99,24.63,25.26,25.89,26.52,27.16,27.80,28.43]},
+ "BM":{method:"PostNL",eta:"15–45 days",rates:[30.54,31.34,32.15,32.95,33.76,34.56,35.37,36.17]},
+ "BW":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[24.14,24.81,25.48,26.16,26.82,27.49,28.17,28.84]},
+ "BN":{method:"CJPacket Liquid Line",eta:"20–90 days",rates:[9.23,9.41,9.61,9.79,9.99,10.17,10.35,10.55]},
+ "BI":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[26.66,27.41,28.16,28.89,29.64,30.39,31.14,31.88]}
 };
 function currentVariant(){return variants[sizeSelect.value]||null}
 function rateForCountry(code){const option=verifiedShipping[code];if(!option)return null;const sizeIndex=Object.keys(variants).indexOf(sizeSelect.value);return sizeIndex<0?null:option.rates[sizeIndex]}
