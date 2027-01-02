@@ -203,6 +203,12 @@ const verifiedShipping={
  "JP":{method:"CJPacket Ordinary",eta:"4–5 days",phoneRequired:true,zipRequired:true,houseNumberRequired:true,rates:[8.17,8.17,8.17,8.17,8.17,8.17,8.17,8.17]},
  "JE":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[13.83,14.05,14.28,14.51,14.72,14.95,15.18,15.41]},
  "JO":{method:"CJPacket Liquid Line",eta:"20–60 days",phoneRequired:true,rates:[20.36,20.91,21.48,22.04,22.59,23.15,23.72,24.27]},
+  "KZ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[6.30,6.44,6.59,6.76,6.90,7.05,7.20,7.36]},
+  "KE":{method:"CJPacket Liquid Line",eta:"20–60 days",zipRequired:true,rates:[20.36,20.91,21.48,22.04,22.59,23.15,23.72,24.27]},
+  "KI":{method:"PostNL",eta:"15–45 days",rates:[29.49,30.13,30.77,31.41,32.04,32.69,33.32,33.96]},
+  "KW":{method:"CJPacket Sensitive",eta:"10–15 days",phoneRequired:true,rates:[23.14,23.14,24.45,24.45,24.45,24.45,24.45,25.78]},
+  "KG":{method:"CJPacket EUB",eta:"12–50 days",rates:[8.93,9.14,9.34,9.55,9.76,9.96,10.17,10.38]},
+  "KR":{method:"CJPacket EUB",eta:"12–50 days",rates:[4.63,4.71,4.78,4.85,4.92,4.98,5.05,5.12]},
 };
 function currentVariant(){return variants[sizeSelect.value]||null}
 function rateForCountry(code){const option=verifiedShipping[code];if(!option)return null;const sizeIndex=Object.keys(variants).indexOf(sizeSelect.value);return sizeIndex<0?null:option.rates[sizeIndex]}
