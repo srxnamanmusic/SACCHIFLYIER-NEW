@@ -153,7 +153,11 @@ const verifiedShipping={
  "CI":{method:"CJPacket EUB",eta:"12–50 days",rates:[20.80,21.38,21.96,22.53,23.12,23.69,24.27,24.84]},
  "CX":{method:"PostNL",eta:"15–45 days",rates:[29.19,29.84,30.48,31.12,31.77,32.42,33.07,33.71]},
  "CC":{method:"PostNL",eta:"15–45 days",rates:[29.19,29.84,30.48,31.12,31.77,32.42,33.07,33.71]},
- "CW":{method:"CJPacket EUB",eta:"12–50 days",rates:[17.88,18.34,18.80,19.26,19.72,20.18,20.64,21.10]}
+ "CW":{method:"CJPacket EUB",eta:"12–50 days",rates:[17.88,18.34,18.80,19.26,19.72,20.18,20.64,21.10]},
+ "DK":{method:"CJPacket Euro Ordinary",eta:"12–18 days",rates:[14.39,14.68,14.97,15.26,15.54,15.83,16.11,16.40]},
+ "DJ":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[29.36,30.19,31.01,31.83,32.65,33.47,34.29,35.10]},
+ "DM":{method:"CJPacket Liquid Line",eta:"20–60 days",rates:[28.11,28.89,29.67,30.46,31.24,32.02,32.80,33.58]},
+ "DO":{method:"CJPacket EUB",eta:"12–50 days",rates:[18.32,18.80,19.28,19.76,20.23,20.72,21.19,21.67]}
 };
 function currentVariant(){return variants[sizeSelect.value]||null}
 function rateForCountry(code){const option=verifiedShipping[code];if(!option)return null;const sizeIndex=Object.keys(variants).indexOf(sizeSelect.value);return sizeIndex<0?null:option.rates[sizeIndex]}
