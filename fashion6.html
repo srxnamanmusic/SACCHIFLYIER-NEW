@@ -739,7 +739,17 @@ function rateForCountry(c){
  if(code==="TR")return ({S:19.36,M:19.85,L:20.35,XL:20.84,"2XL":21.34,"3XL":21.83})[sizeSelect.value]; // PostNL, 15-45d
  if(code==="TC")return ({S:24.25,M:25.06,L:25.88,XL:26.71,"2XL":27.52,"3XL":28.34})[sizeSelect.value]; // CJPacket Liquid Line, 20-60d
  if(code==="TV")return ({S:25.51,M:26.14,L:26.79,XL:27.42,"2XL":28.06,"3XL":28.70})[sizeSelect.value]; // PostNL, 15-45d
- if(code==="TM")return null; // No suitable verified non-DHL option.
+ if(code==="TM")return null;
+
+ // U-country verified CJ shipping rates (USD), sizes S/M/L/XL/2XL/3XL.
+ if(code==="UG")return ({S:15.94,M:16.48,L:17.01,XL:17.55,"2XL":18.08,"3XL":18.62})[sizeSelect.value]; // CJPacket EUB, 12-50d
+ if(code==="UA")return ({S:10.88,M:11.23,L:11.57,XL:11.92,"2XL":12.26,"3XL":12.61})[sizeSelect.value]; // CJPacket Liquid Line, 20-60d
+ if(code==="AE")return ({S:8.49,M:8.71,L:8.93,XL:9.15,"2XL":9.38,"3XL":9.60})[sizeSelect.value]; // CJPacket EUB, 12-50d
+ if(code==="GB")return ({S:8.27,M:8.45,L:8.63,XL:8.82,"2XL":9.00,"3XL":9.18})[sizeSelect.value]; // YunExpress Clothing Line, 4-6d
+ if(code==="US")return ({S:10.11,M:10.39,L:10.67,XL:10.96,"2XL":11.24,"3XL":11.52})[sizeSelect.value]; // LuWei Ordinary US, 4-8d
+ if(code==="UY")return ({S:13.77,M:14.18,L:14.60,XL:15.01,"2XL":15.43,"3XL":15.84})[sizeSelect.value]; // CJPacket EUB, 12-50d
+ if(code==="UZ")return ({S:22.83,M:23.53,L:24.25,XL:24.95,"2XL":25.66,"3XL":26.37})[sizeSelect.value]; // PostNL, 15-45d
+ // No suitable verified non-DHL option.
  if(code==="BL"||code==="MF"||code==="SJ"||code==="SY")return null; // No suitable verified non-DHL option.
  if(code==="PW"||code==="PS")return null;
  return null;
