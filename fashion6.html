@@ -63,7 +63,7 @@ footer{border-top:1px solid #222;text-align:center;padding:25px 15px;color:#777;
 <div class="price" id="productPrice">Select country</div>
 <div class="rule"></div>
 <label for="size">SIZE · BLACK</label>
-<select id="size"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option></select>
+<select id="size"><option value="" selected disabled>Select size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option></select>
 <label for="country">SHIPPING DESTINATION</label>
 <select id="country"><option value="">Loading countries…</option></select>
 <div class="shipping-price" id="shippingPrice">Choose your country to see the final price.</div>
@@ -775,8 +775,10 @@ function rateForCountry(c){
 }
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
 function updatePrice(){
- const v=currentVariant();skuEl.textContent="SKU: "+v.sku+" · "+v.weight+"g";
+ const v=currentVariant();
  selectedCode=countrySelect.value;unitUSD=unitLocal=shipUSD=null;addBtn.disabled=buyBtn.disabled=true;
+ if(!v){skuEl.textContent="Select a size";priceEl.textContent="Select size and country";shipEl.textContent="Choose a size and shipping destination to see the final price.";return}
+ skuEl.textContent="SKU: "+v.sku+" · "+v.weight+"g";
  if(!selectedCode){priceEl.textContent="Select country";shipEl.textContent="Choose your country to see the final price in your currency.";return}
  const c=api.COUNTRIES[selectedCode];if(!c){showUnavailable("Country details could not be loaded. Please refresh the page.");return}
  const rate=rateForCountry({name:c.name,code:selectedCode});
@@ -791,9 +793,9 @@ function updatePrice(){
  addBtn.disabled=buyBtn.disabled=false;
 }
 function populateCountries(){
- const previous=api.getCountry();countrySelect.innerHTML='<option value="">Select your country</option>';
+ countrySelect.innerHTML='<option value="" selected>Select your country</option>';
  Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});
- if(api.COUNTRIES[previous]&&previous!=="IN")countrySelect.value=previous;
+ countrySelect.value="";sizeSelect.value="";
  updatePrice();
 }
 function item(){const v=currentVariant();return {id:PRODUCT.id,productId:PRODUCT.id,name:PRODUCT.name+" — Black / "+sizeSelect.value,sku:v.sku,image:PRODUCT.image,quantity,country:selectedCode,countryName:api.COUNTRIES[selectedCode]?.name||"",currency:selectedCurrency,unitPriceUSD:unitUSD,unitPriceLocal:unitLocal,shippingCostUSD:shipUSD,productCostUSD:PRODUCT.productCostUSD,profitUSD:PRODUCT.profitUSD,color:"Black",size:sizeSelect.value,weightGrams:v.weight}}
