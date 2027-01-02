@@ -154,7 +154,7 @@ function updatePrice(){
 }
 function populateCountries(){
  const previous=api.getCountry();countrySelect.innerHTML='<option value="">Select your country</option>';
- Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN").sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});
+ Object.entries(api.COUNTRIES).filter(([code])=>code!=="IN"&&verifiedShipping[code]&&Array.isArray(verifiedShipping[code].rates)&&verifiedShipping[code].rates.length===8&&verifiedShipping[code].rates.every(rate=>Number.isFinite(Number(rate))&&Number(rate)>0)).sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([code,c])=>{const o=document.createElement("option");o.value=code;o.textContent=c.name+" ("+c.currency+")";countrySelect.appendChild(o)});
  if(api.COUNTRIES[previous]&&previous!=="IN")countrySelect.value=previous;
  updatePrice();
 }
