@@ -660,6 +660,8 @@ function rateForCountry(c){
   return rates[sizeSelect.value];
  }
  if(code==="XK")return null;
+ // Oman (OM) — CJPacket EUB, verified live rates, USD.
+ if(code==="OM")return ({S:9.03,M:9.27,L:9.52,XL:9.77,"2XL":10.01,"3XL":10.25})[sizeSelect.value];
  if(code==="IQ"||code==="IL")return null;
  // N-country verified CJ shipping rates (USD), sizes S/M/L/XL/2XL/3XL.
  if(code==="NA")return ({S:25.75,M:26.58,L:27.41,XL:28.24,"2XL":29.05,"3XL":29.88})[sizeSelect.value];
