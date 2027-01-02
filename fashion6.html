@@ -661,6 +661,20 @@ function rateForCountry(c){
  }
  if(code==="XK")return null;
  if(code==="IQ"||code==="IL")return null;
+ // N-country verified CJ shipping rates (USD), sizes S/M/L/XL/2XL/3XL.
+ if(code==="NA")return ({S:25.75,M:26.58,L:27.41,XL:28.24,"2XL":29.05,"3XL":29.88})[sizeSelect.value];
+ if(code==="NR")return ({S:46.05,M:47.61,L:49.18,XL:50.74,"2XL":52.31,"3XL":53.88})[sizeSelect.value];
+ if(code==="NP")return ({S:12.34,M:12.75,L:13.15,XL:13.56,"2XL":13.97,"3XL":14.37})[sizeSelect.value];
+ if(code==="NL")return ({S:11.71,M:11.94,L:12.17,XL:12.41,"2XL":12.64,"3XL":12.86})[sizeSelect.value];
+ if(code==="NC")return ({S:28.36,M:29.33,L:30.30,XL:31.27,"2XL":32.24,"3XL":33.21})[sizeSelect.value];
+ if(code==="NZ")return ({S:13.90,M:14.18,L:14.48,XL:14.76,"2XL":14.99,"3XL":15.22})[sizeSelect.value];
+ if(code==="NI")return ({S:22.00,M:22.75,L:23.49,XL:24.24,"2XL":24.98,"3XL":25.73})[sizeSelect.value];
+ if(code==="NE")return ({S:19.19,M:19.78,L:20.37,XL:20.97,"2XL":21.57,"3XL":22.17})[sizeSelect.value];
+ if(code==="NG")return ({S:22.05,M:22.67,L:23.30,XL:23.92,"2XL":24.56,"3XL":25.18})[sizeSelect.value];
+ if(code==="NU")return ({S:25.51,M:26.14,L:26.79,XL:27.42,"2XL":28.06,"3XL":28.70})[sizeSelect.value];
+ if(code==="NF")return ({S:20.59,M:21.15,L:21.72,XL:22.29,"2XL":22.86,"3XL":23.42})[sizeSelect.value];
+ if(code==="NO")return ({S:13.25,M:13.59,L:13.92,XL:14.24,"2XL":14.58,"3XL":14.91})[sizeSelect.value];
+ if(code==="KP")return null; // North Korea: no suitable verified non-DHL option.
  return null;
 }
 function showUnavailable(message){unitUSD=unitLocal=shipUSD=null;priceEl.textContent="Price unavailable";shipEl.textContent=message;addBtn.disabled=buyBtn.disabled=true}
